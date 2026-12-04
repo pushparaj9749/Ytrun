@@ -1,0 +1,10 @@
+2026-12-04T12:15:35.4147974Z Granted scopes: https://www.googleapis.com/auth/youtube.upload
+2026-12-04T12:15:35.4148923Z WARN channels.list HTTP 403 - identity check unavailable, continuing
+2026-12-04T12:15:35.4149629Z Authorized channel: (unavailable - upload scope only)
+2026-12-04T12:15:35.4150195Z Existing uploads checked for duplicates: 0
+2026-12-04T12:15:35.4150930Z OLD-RESULT {"id": "6ZloiHIabGE", "action": "LEFT_PUBLIC", "delete_http": 403, "unlist_http": 403}
+2026-12-04T12:15:35.4151900Z OLD-RESULT {"id": "kBj5K7DgMi8", "action": "LEFT_PUBLIC", "delete_http": 403, "unlist_http": 403}
+2026-12-04T12:15:35.4152906Z OLD-RESULT {"id": "8T9tnAH1FyY", "action": "LEFT_PUBLIC", "delete_http": 403, "unlist_http": 403}
+2026-12-04T12:15:35.4154237Z OLD-RESULT {"id": "Fz_UIYDB4go", "action": "LEFT_PUBLIC", "delete_http": 403, "unlist_http": 403}
+2026-12-04T12:15:35.4155153Z OLD-RESULT {"id": "LsgmO7eb2aA", "action": "LEFT_PUBLIC", "delete_http": 403, "unlist_http": 403}
+2026-12-04T12:15:35.4157543Z FINAL-STATUS NO-UPLOADS [{"key": "old:6ZloiHIabGE", "status": "LEFT_PUBLIC", "video_id": "6ZloiHIabGE"}, {"key": "old:kBj5K7DgMi8", "status": "LEFT_PUBLIC", "video_id": "kBj5K7DgMi8"}, {"key": "old:8T9tnAH1FyY", "status": "LEFT_PUBLIC", "video_id": "8T9tnAH1FyY"}, {"key": "old:Fz_UIYDB4go", "status": "LEFT_PUBLIC", "video_id": "Fz_UIYDB4go"}, {"key": "old:LsgmO7eb2aA", "status": "LEFT_PUBLIC", "video_id": "LsgmO7eb2aA"}]
