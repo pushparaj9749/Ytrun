@@ -1,0 +1,30 @@
+name: Publish videos to YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Must be exactly PUBLISH (fail-closed gate)
+        required: true
+      items:
+        description: Which renders to publish
+        required: true
+        default: all
+        type: choice
+        options: [all, long, shorts]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Publish (secrets via env only, never printed)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/publish_youtube.py --confirm "${{ inputs.confirm }}" --items "${{ inputs.items }}"
