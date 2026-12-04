@@ -47,7 +47,7 @@ LONG_TAGS = ['black hole', 'M87', 'Event Horizon Telescope', 'space mystery',
 SHORTS = [
     {
         'key': 'short-01',
-        'path': 'production/01-m87-black-hole/final/short-01-FINAL-1080x1920.mp4',
+        'path': 'production/01-m87-black-hole/final/short-01-FINAL-v2-1080x1920.mp4',
         'title': 'Black Hole Ki Photo Mein Asal Mein Kya Hai? #Shorts',
         'description': ('Black hole ki pehli tasveer mein jo kaala hissa hai, wo seedhe event horizon '
                         'ki boundary nahi hai! Shadow aur horizon ka farq samjho.\n\n'
@@ -58,7 +58,7 @@ SHORTS = [
     },
     {
         'key': 'short-02',
-        'path': 'production/01-m87-black-hole/final/short-02-FINAL-1080x1920.mp4',
+        'path': 'production/01-m87-black-hole/final/short-02-FINAL-v2-1080x1920.mp4',
         'title': 'Dharti Kaise Bani Ek Telescope? #Shorts',
         'description': ('Scientists ne poori dharti jitna telescope banaya - lekin virtual! '
                         '8 radio facilities, precise timing, ek hi target: M87.\n\n'
@@ -69,7 +69,7 @@ SHORTS = [
     },
     {
         'key': 'short-03',
-        'path': 'production/01-m87-black-hole/final/short-03-FINAL-1080x1920.mp4',
+        'path': 'production/01-m87-black-hole/final/short-03-FINAL-v2-1080x1920.mp4',
         'title': 'Black Hole Ki Photo Kitni Purani Hai? #Shorts',
         'description': ('2019 mein release hui image ka data 2017 ka hai - aur radio waves ka safar '
                         'to lagbhag 55 million saal pehle shuru hua tha. Light-year time nahi, '
@@ -81,7 +81,7 @@ SHORTS = [
     },
     {
         'key': 'short-04',
-        'path': 'production/01-m87-black-hole/final/short-04-FINAL-1080x1920.mp4',
+        'path': 'production/01-m87-black-hole/final/short-04-FINAL-v2-1080x1920.mp4',
         'title': 'Kya Ye Black Hole Ki Real Photo Hai? #Shorts',
         'description': ('Har shaandaar black hole image telescope ki photo nahi hoti - kuch '
                         'illustrations ya simulations hoti hain. Observation vs illustration '
@@ -94,12 +94,36 @@ SHORTS = [
 ]
 LONG_ITEM = {
     'key': 'long',
-    'path': 'production/01-m87-black-hole/final/m87-black-hole-FINAL-1080p.mp4',
+    'path': 'production/01-m87-black-hole/final/m87-black-hole-FINAL-v2-1080p.mp4',
     'title': LONG_TITLE,
     'description': LONG_DESC,
     'tags': LONG_TAGS,
     'thumbnail': 'production/01-m87-black-hole/thumbnail.jpg',
 }
+
+
+OLD_IDS = ['6ZloiHIabGE', 'kBj5K7DgMi8', '8T9tnAH1FyY', 'Fz_UIYDB4go', 'LsgmO7eb2aA']
+
+
+def retire_old(pub):
+    """Delete superseded uploads; if the token cannot delete, hide them."""
+    out = []
+    for video_id in OLD_IDS:
+        status, _, payload = _request('DELETE', REST + '/videos?id=' + video_id,
+                                      headers=pub._auth())
+        if status in (200, 204):
+            out.append({'id': video_id, 'action': 'DELETED'})
+            continue
+        body = json.dumps({'id': video_id, 'status': {'privacyStatus': 'unlisted'}}).encode()
+        status2, _, payload2 = _request(
+            'PUT', REST + '/videos?part=status',
+            body, dict(pub._auth(), **{'Content-Type': 'application/json'}))
+        if status2 == 200:
+            out.append({'id': video_id, 'action': 'UNLISTED', 'delete_http': status})
+        else:
+            out.append({'id': video_id, 'action': 'LEFT_PUBLIC',
+                        'delete_http': status, 'unlist_http': status2})
+    return out
 
 
 def build_metadata(item, privacy='public'):
@@ -261,6 +285,7 @@ def main():
     parser.add_argument('--confirm', required=True)
     parser.add_argument('--items', default='all', choices=['all', 'long', 'shorts'])
     parser.add_argument('--privacy', default='public', choices=['public', 'unlisted', 'private'])
+    parser.add_argument('--retire-old', action='store_true')
     args = parser.parse_args()
     if args.confirm != 'PUBLISH':
         print('Refusing to publish: confirm input was not PUBLISH (fail-closed).')
@@ -331,6 +356,11 @@ def _run(args):
                     line += ' ' + record['url']
                 fh.write(line + '\n')
     ok = any(r['status'].startswith('UPLOADED') for r in results)
+    if ok and args.retire_old:
+        for record in retire_old(pub):
+            print('OLD-RESULT', json.dumps(record), flush=True)
+            results.append({'key': 'old:' + record['id'], 'status': record['action'],
+                            'video_id': record['id']})
     print('FINAL-STATUS', 'OK' if ok else 'NO-UPLOADS', json.dumps(results), flush=True)
     return 0 if ok else 1
 

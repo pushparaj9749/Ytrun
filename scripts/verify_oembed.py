@@ -10,11 +10,18 @@ import subprocess
 import sys
 import time
 
-IDS = sys.argv[1:] or ['6ZloiHIabGE', 'kBj5K7DgMi8', '8T9tnAH1FyY', 'Fz_UIYDB4go', 'LsgmO7eb2aA']
+args = sys.argv[1:]
+gone = []
+if '--expect-gone' in args:
+    split = args.index('--expect-gone')
+    gone = args[split + 1:]
+    args = args[:split]
+IDS = args or ['6ZloiHIabGE', 'kBj5K7DgMi8', '8T9tnAH1FyY', 'Fz_UIYDB4go', 'LsgmO7eb2aA']
 OUT = 'production/publish-results/oembed-verification.json'
 
 results = []
-for video_id in IDS:
+for video_id in IDS + gone:
+    expect_gone = video_id in gone
     url = 'https://www.youtube.com/oembed?url=https://youtu.be/%s&format=json' % video_id
     code = subprocess.run(
         ['curl', '-s', '-o', '/tmp/oe.json', '-w', '%{http_code}', url],
@@ -26,6 +33,8 @@ for video_id in IDS:
                       author_url=data.get('author_url'), thumbnail=data.get('thumbnail_url'))
     else:
         record['public'] = False
+    record['expected'] = 'gone' if expect_gone else 'public'
+    record['pass'] = record['public'] != expect_gone
     results.append(record)
     print(json.dumps(record, ensure_ascii=False), flush=True)
     time.sleep(1)
