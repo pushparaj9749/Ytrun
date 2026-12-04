@@ -1,0 +1,94 @@
+{
+  "channel": {
+    "name": "RAAZVERSE",
+    "name_status": "proposed",
+    "tagline": "Har Raaz Ke Peeche Ek Sach Hai.",
+    "language": "Hinglish",
+    "audience": "India",
+    "personality": [
+      "mysterious",
+      "intelligent",
+      "cinematic",
+      "entertaining",
+      "educational"
+    ],
+    "content_categories": [
+      "Space and Science Mysteries",
+      "Historical Mysteries",
+      "Human Brain and Psychology",
+      "Strange Nature and Animal Facts",
+      "Unsolved Mysteries",
+      "Amazing Scientific Discoveries"
+    ]
+  },
+  "formats": {
+    "short": {
+      "min_seconds": 30,
+      "max_seconds": 60
+    },
+    "long": {
+      "min_seconds": 360,
+      "max_seconds": 600
+    }
+  },
+  "content_pillars": [
+    "amazing facts",
+    "mystery"
+  ],
+  "publishing_frequency": {
+    "shorts_per_week": 3,
+    "long_videos_per_week": 1,
+    "timezone": "Asia/Kolkata"
+  },
+  "topic_scoring_weights": {
+    "relevance": 0.3,
+    "evidence": 0.3,
+    "originality": 0.25,
+    "interest": 0.15
+  },
+  "research": {
+    "min_independent_sources_per_important_claim": 2,
+    "require_claim_labels": true
+  },
+  "scriptwriting": {
+    "hook_first_seconds": 2,
+    "humour_interval_seconds": [
+      45,
+      90
+    ],
+    "never_joke_about_victims": true,
+    "tagline": "Har Raaz Ke Peeche Ek Sach Hai."
+  },
+  "quality": {
+    "min_script_score": 80,
+    "mandatory_gates": [
+      "research_evidence",
+      "factual_accuracy",
+      "originality",
+      "duplicate_detection",
+      "copyright_licensing",
+      "audio_video_integrity",
+      "thumbnail_metadata",
+      "upload_recovery"
+    ]
+  },
+  "retries": {
+    "max_attempts": 3,
+    "backoff_seconds": 30
+  },
+  "storage": {
+    "database_path": "outputs/factory.sqlite3",
+    "artifact_dir": "outputs"
+  },
+  "automation": {
+    "testing_mode": true,
+    "auto_publish": false
+  },
+  "trend_scoring_weights": {
+    "viral_performance": 0.35,
+    "freshness": 0.25,
+    "audience_interest": 0.2,
+    "niche_relevance": 0.15,
+    "production_feasibility": 0.05
+  }
+}

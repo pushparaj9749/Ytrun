@@ -1,0 +1,2 @@
+# Optional thumbnail generation; core pipeline remains standard-library only.
+Pillow>=10,<12

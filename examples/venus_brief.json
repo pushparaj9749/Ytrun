@@ -1,0 +1,14 @@
+{
+  "topic": "Venus: rotation versus year",
+  "question": "Is a Venus day really longer than its year?",
+  "researcher": "Example research", "reviewer": "", "review_status": "draft",
+  "review_notes": "Illustrative research notes only. A human must verify the sources and approve this brief before generating a script.",
+  "sources": [
+    {"id": "S1", "title": "Venus Fact Sheet", "institution": "NASA NSSDCA", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html", "accessed": "2026-12-04", "notes": "Lists sidereal rotation, orbital period and length of solar day separately."},
+    {"id": "S2", "title": "Venus and Earth: worlds apart", "institution": "European Space Agency", "url": "https://blogs.esa.int/venustransit/venus-and-earth-worlds-apart-transit-of-venus-blog.html", "accessed": "2026-12-04", "notes": "Explains approximately 243-day rotation, 225-day year and 117-day noon-to-noon solar day."}
+  ],
+  "claims": [
+    {"id": "C1", "text": "Venus takes about 243 Earth days to rotate once relative to distant stars and about 225 Earth days to orbit the Sun.", "status": "established", "important": true, "source_ids": ["S1", "S2"], "notes": "Compare sidereal rotation, not sunrise-to-sunrise, with the orbital period; rounded values."},
+    {"id": "C2", "text": "A solar day on Venus is approximately 117 Earth days, not 243.", "status": "established", "important": true, "source_ids": ["S1", "S2"], "notes": "Solar day is the interval between successive noons or sunrises; it differs from sidereal rotation because the planet also orbits the Sun."}
+  ]
+}

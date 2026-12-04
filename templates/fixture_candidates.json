@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Venus: rotation versus year",
+    "video_id": "fixture-1", "channel_name": "Fixture channel", "channel_id": "fixture-channel",
+    "video_url": "https://example.com/fixture-1", "published_at": "2026-12-01T00:00:00Z",
+    "views": 9000, "likes": null, "comments": null, "duration_seconds": 45,
+    "channel_baseline_views_per_day": 500, "baseline_sample_size": 5,
+    "audience_interest": 0.8, "niche_relevance": 0.9, "production_feasibility": 0.8
+  }
+]
