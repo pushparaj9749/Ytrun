@@ -1,0 +1,6 @@
+{
+  "topic": "", "question": "", "researcher": "", "reviewer": "",
+  "review_status": "draft", "review_notes": "",
+  "sources": [{"id": "S1", "title": "", "institution": "", "url": "", "accessed": "", "notes": ""}],
+  "claims": [{"id": "C1", "text": "", "status": "established", "important": true, "source_ids": ["S1"], "notes": ""}]
+}

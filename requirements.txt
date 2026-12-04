@@ -1,0 +1,2 @@
+# Foundation uses Python 3.10+ standard library only.
+# Future adapters (e.g. Pillow or YouTube client) will be versioned when implemented.

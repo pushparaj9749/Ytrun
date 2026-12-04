@@ -1,0 +1,4 @@
+video_id,format,hook_style,structure,humour_style,intro_30_pct,avg_view_seconds,viewed_pct,retention_notes,feedback
+example-1,long,question,mystery-evidence,light,55,215,,"Dip near 01:20; inspect the scene", "Viewers requested a diagram"
+example-2,long,question,mystery-evidence,light,60,240,,"Spike near 03:00; could be rewatching", "Some viewers found the terminology difficult"
+example-3,short,paradox,twist,none,,35,68,"Opening dip; inspect first seconds", "Example feedback"
