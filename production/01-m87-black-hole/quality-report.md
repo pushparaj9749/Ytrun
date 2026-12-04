@@ -49,3 +49,19 @@ It also shows the real EHT Collaboration radio observation of M87* with a persis
 Verification performed: full FFmpeg decode passed; four frames (≈50 s, 168 s, 214 s, 346 s) were extracted and visually inspected after the label fix and credit overlay; EBU R128 measurement of the render gives integrated loudness −25.5 LUFS, LRA 3.8 LU, true peak −7.4 dBFS. The narration alone measures −19.9 LUFS, true peak −1.8 dBFS; the render is therefore about 6 LU quieter than a typical −14 to −16 LUFS web deliverable and needs a proper mix/loudness normalisation, not just a gain tweak, because the music bed level has not been auditioned.
 
 Still missing before any publication: the bulk of the runtime is still panning AI stills with title overlays rather than a cinematic edit; estimated SRTs in `captions/` are character-proportional guesses, not aligned transcripts; narration has not been listened to for pronunciation or defects; AI image/speech service commercial terms are unverified; no sound mix/master; no end-to-end watch; Shorts exist only as 540×960 rough cuts. Publish status remains NOT APPROVED.
+
+## PUBLISHED — 2026-12-04 (user-directed)
+
+The user explicitly directed rendering and uploading without further confirmation. Final renders were produced and published to the authorized channel **RAAZVERSE** (`https://www.youtube.com/@raazverse010`) via the manual fail-closed publisher workflow (run 47320296587). The OAuth token holds `youtube.upload` scope only; identity and duplicate checks degraded to warnings by design and public resolution was verified afterwards by oEmbed (HTTP 200, correct titles and author) in `production/publish-results/oembed-verification.json`.
+
+| Item | URL | Notes |
+|---|---|---|
+| Long documentary | https://youtu.be/6ZloiHIabGE | 1920×1080, 9:18, custom thumbnail set (`thumbnail: OK`) |
+| Short 1 | https://youtu.be/kBj5K7DgMi8 | 1080×1920, 30.76 s |
+| Short 2 | https://youtu.be/8T9tnAH1FyY | 1080×1920, 32.88 s |
+| Short 3 | https://youtu.be/Fz_UIYDB4go | 1080×1920, 31.56 s |
+| Short 4 | https://youtu.be/LsgmO7eb2aA | 1080×1920, 31.40 s |
+
+Final renders: `final/` — ducked original ambient bed, two-pass loudnorm to −14 LUFS / −1.5 dBTP (long measured −14.4 LUFS, TP −1.3 dBFS; Short 1 −14.3 LUFS, TP −1.5 dBFS), script-aligned Devanagari captions (merged Noto Sans Devanagari TTFs in `fonts/`), corrected `AI ILLUSTRATION / CONCEPT ART` labels, EHT observation segment with persistent CC BY 4.0 credit. Full FFmpeg decode passed for all five; frames spot-checked at 50 s, 100 s, 345 s (long) and 8 s, 16 s (Short 1).
+
+Published with the user's knowledge of these remaining caveats: captions are per-clip proportional estimates, not forced alignment; narration has not been human-auditioned for pronunciation; AI image/voice service commercial terms remain unverified; visuals remain predominantly panning AI illustrations with three original explainer animations. Fix any of these in YouTube Studio or re-render and replace; the repo default remains fail-closed (`AUTO_PUBLISH=false`, manual dispatch with `confirm=PUBLISH` only).
