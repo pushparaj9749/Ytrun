@@ -65,3 +65,19 @@ The user explicitly directed rendering and uploading without further confirmatio
 Final renders: `final/` — ducked original ambient bed, two-pass loudnorm to −14 LUFS / −1.5 dBTP (long measured −14.4 LUFS, TP −1.3 dBFS; Short 1 −14.3 LUFS, TP −1.5 dBFS), script-aligned Devanagari captions (merged Noto Sans Devanagari TTFs in `fonts/`), corrected `AI ILLUSTRATION / CONCEPT ART` labels, EHT observation segment with persistent CC BY 4.0 credit. Full FFmpeg decode passed for all five; frames spot-checked at 50 s, 100 s, 345 s (long) and 8 s, 16 s (Short 1).
 
 Published with the user's knowledge of these remaining caveats: captions are per-clip proportional estimates, not forced alignment; narration has not been human-auditioned for pronunciation; AI image/voice service commercial terms remain unverified; visuals remain predominantly panning AI illustrations with three original explainer animations. Fix any of these in YouTube Studio or re-render and replace; the repo default remains fail-closed (`AUTO_PUBLISH=false`, manual dispatch with `confirm=PUBLISH` only).
+
+## V2 CINEMATIC RE-EDIT PUBLISHED — 2026-12-04 (user feedback: editing too sparse)
+
+Re-edit for the user's criticism that the edit was stingy: eight new original programmatic explainers (`create_explainers_v2.py`: accretion disk with doppler beaming, gravitational light bending, interferometry + fringes, sparse-data reconstruction, rotating facility globe, sun-mass comparison, 55-million-year light travel, relativistic jet), 11 full-frame animated inserts across the runtime, parallax-style Ken Burns stills with vignette/grain/grade, 0.35 s dip transitions with whoosh SFX at every scene cut, riser into the EHT reveal plus soft impacts, animated lower-thirds that hide during inserts, a global progress bar, and the same script-aligned captions and −14 LUFS mix (measured −14.4 LUFS, TP −1.4 dBFS). Shorts v2 get a verticalized explainer middle act (`render_shorts_v2.py`). Full decode passed; frames spot-checked at 2/12/46/106/213/345/428/536 s.
+
+Published (run 47332350058, oEmbed-verified public on RAAZVERSE):
+
+| Item | URL |
+|---|---|
+| Long documentary v2 | https://youtu.be/hLsrCrjWh5g |
+| Short 1 v2 | https://youtu.be/eO7vC_rb1ok |
+| Short 2 v2 | https://youtu.be/2O6ZPpnpevY |
+| Short 3 v2 | https://youtu.be/OcBTn2RtS6Q |
+| Short 4 v2 | https://youtu.be/hw5hu7SzLD4 |
+
+Superseded v1 uploads (6ZloiHIabGE, kBj5K7DgMi8, 8T9tnAH1FyY, Fz_UIYDB4go, LsgmO7eb2aA) could NOT be retired: the authorized token holds only `youtube.upload` scope; videos.delete and status updates both returned 403 (run 47332554298). They remain public until deleted manually in YouTube Studio. Same caveats as before apply to v2 (estimated captions, unauditioned narration, unverified AI-service terms).
