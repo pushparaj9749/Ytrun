@@ -9,31 +9,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: oEmbed verification of public video URLs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: oEmbed verification
+        run: python scripts/verify_oembed.py
+      - name: Commit report
         run: |
-          set -e
-          mkdir -p production/publish-results
-          OUT=production/publish-results/oembed-verification.json
-          echo "[" > "$OUT"
-          first=1
-          for id in 6ZloiHIabGE kBj5K7DgMi8 8T9tnAH1FyY Fz_UIYDB4go LsgmO7eb2aA; do
-            code=$(curl -s -o /tmp/oe.json -w '%{http_code}' "https://www.youtube.com/oembed?url=https://youtu.be/$id&format=json" || true)
-            if [ "$code" = "200" ]; then
-              python3 - "$id" <<'PY' >> "$OUT"
-import json, sys
-d = json.load(open('/tmp/oe.json'))
-print((',' if False else '') + json.dumps({'id': sys.argv[1], 'public': True, 'title': d.get('title'), 'author': d.get('author_name'), 'author_url': d.get('author_url'), 'thumbnail': d.get('thumbnail_url')}, ensure_ascii=False))
-PY
-            else
-              printf '{"id": "%s", "public": false, "oembed_http": "%s"}' "$id" "$code" >> "$OUT"
-            fi
-            first=0
-            [ "$id" = "LsgmO7eb2aA" ] || echo "," >> "$OUT"
-          done
-          echo "]" >> "$OUT"
-          python3 -c "import json;print(json.dumps(json.load(open('$OUT')),indent=1,ensure_ascii=False))" | tee /tmp/pretty.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$OUT"
+          git add production/publish-results/oembed-verification.json
           git commit -m "oEmbed verification of published M87 videos [skip ci]"
           git push
