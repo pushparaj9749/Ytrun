@@ -159,31 +159,50 @@ class Publisher:
         return {'Authorization': 'Bearer ' + self.token}
 
     def scopes(self):
-        status, _, payload = _request(
-            'GET', 'https://oauth2.googleapis.com/tokeninfo?access_token=' + self.token)
-        if status != 200:
+        try:
+            status, _, payload = _request(
+                'GET', 'https://oauth2.googleapis.com/tokeninfo?access_token=' + self.token)
+            if status != 200:
+                return []
+            return json.loads(payload).get('scope', '').split()
+        except OSError:
             return []
-        return json.loads(payload).get('scope', '').split()
 
     def channel(self):
-        status, _, payload = _request(
-            'GET', REST + '/channels?part=snippet,contentDetails&mine=true', headers=self._auth())
-        if status != 200:
-            raise RuntimeError('channels.list failed with HTTP %d: %s' % (status, payload[:300]))
-        items = json.loads(payload).get('items', [])
-        if not items:
-            raise RuntimeError('No channel is authorized for this token')
-        snippet = items[0]['snippet']
-        return snippet['title'], items[0]['contentDetails']['relatedPlaylists']['uploads']
+        """Best-effort identity lookup; token may hold upload-only scopes."""
+        try:
+            status, _, payload = _request(
+                'GET', REST + '/channels?part=snippet,contentDetails&mine=true',
+                headers=self._auth())
+            if status != 200:
+                print('WARN channels.list HTTP', status, '- identity check unavailable, continuing')
+                return None, None
+            items = json.loads(payload).get('items', [])
+            if not items:
+                print('WARN no channel returned - identity check unavailable, continuing')
+                return None, None
+            snippet = items[0]['snippet']
+            return snippet['title'], items[0]['contentDetails']['relatedPlaylists']['uploads']
+        except OSError as exc:
+            print('WARN channels.list network error:', exc)
+            return None, None
 
     def existing_titles(self, uploads_playlist):
+        """Best-effort duplicate scan; empty when identity/scope unavailable."""
         titles = []
-        url = (REST + '/playlistItems?part=snippet&maxResults=50&playlistId=' + uploads_playlist)
-        status, _, payload = _request('GET', url, headers=self._auth())
-        if status != 200:
-            raise RuntimeError('playlistItems.list failed with HTTP %d' % status)
-        for entry in json.loads(payload).get('items', []):
-            titles.append(entry['snippet'].get('title', ''))
+        if not uploads_playlist:
+            return titles
+        try:
+            url = (REST + '/playlistItems?part=snippet&maxResults=50&playlistId='
+                   + uploads_playlist)
+            status, _, payload = _request('GET', url, headers=self._auth())
+            if status != 200:
+                print('WARN playlistItems.list HTTP', status, '- duplicate scan unavailable')
+                return titles
+            for entry in json.loads(payload).get('items', []):
+                titles.append(entry['snippet'].get('title', ''))
+        except OSError as exc:
+            print('WARN playlistItems network error:', exc)
         return titles
 
     def upload(self, item, privacy='public'):
@@ -247,6 +266,14 @@ def main():
         print('Refusing to publish: confirm input was not PUBLISH (fail-closed).')
         return 2
 
+    try:
+        return _run(args)
+    except Exception as exc:  # noqa: BLE001
+        print('FINAL-STATUS FATAL', type(exc).__name__, str(exc)[:300], flush=True)
+        return 1
+
+
+def _run(args):
     pub = Publisher(os.environ.get('YOUTUBE_CLIENT_ID', ''),
                     os.environ.get('YOUTUBE_CLIENT_SECRET', ''),
                     os.environ.get('YOUTUBE_REFRESH_TOKEN', ''))
@@ -256,7 +283,7 @@ def main():
         print('BLOCKER: token lacks youtube.upload scope; no upload attempted.')
         return 3
     title, uploads = pub.channel()
-    print('Authorized channel:', title)
+    print('Authorized channel:', title or '(unavailable - upload scope only)')
     existing = pub.existing_titles(uploads)
     print('Existing uploads checked for duplicates:', len(existing))
 
@@ -304,6 +331,7 @@ def main():
                     line += ' ' + record['url']
                 fh.write(line + '\n')
     ok = any(r['status'].startswith('UPLOADED') for r in results)
+    print('FINAL-STATUS', 'OK' if ok else 'NO-UPLOADS', json.dumps(results), flush=True)
     return 0 if ok else 1
 
 
