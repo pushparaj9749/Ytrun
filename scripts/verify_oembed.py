@@ -11,12 +11,12 @@ import sys
 import time
 
 args = sys.argv[1:]
-gone = []
+gone = ['6ZloiHIabGE', 'kBj5K7DgMi8', '8T9tnAH1FyY', 'Fz_UIYDB4go', 'LsgmO7eb2aA']
 if '--expect-gone' in args:
     split = args.index('--expect-gone')
     gone = args[split + 1:]
     args = args[:split]
-IDS = args or ['6ZloiHIabGE', 'kBj5K7DgMi8', '8T9tnAH1FyY', 'Fz_UIYDB4go', 'LsgmO7eb2aA']
+IDS = args or ['hLsrCrjWh5g', 'eO7vC_rb1ok', '2O6ZPpnpevY', 'OcBTn2RtS6Q', 'hw5hu7SzLD4']
 OUT = 'production/publish-results/oembed-verification.json'
 
 results = []
