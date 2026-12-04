@@ -1,0 +1,11 @@
+01-hook.mp3: start 00:00, duration 26.60 seconds
+02-horizon.mp3: start 00:26, duration 59.88 seconds
+03-m87.mp3: start 01:26, duration 56.36 seconds
+03b-distance.mp3: start 02:22, duration 53.44 seconds
+04-telescopes.mp3: start 03:16, duration 78.28 seconds
+04b-data.mp3: start 04:34, duration 62.24 seconds
+05-shadow.mp3: start 05:36, duration 71.72 seconds
+06-discovery.mp3: start 06:48, duration 59.36 seconds
+06b-uncertainty.mp3: start 07:47, duration 53.16 seconds
+07-payoff.mp3: start 08:41, duration 37.32 seconds
+Total approximate: 558.36 seconds (9.31 minutes). Timing requires review; encoder gaps possible.
