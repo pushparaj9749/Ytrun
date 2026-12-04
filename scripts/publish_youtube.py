@@ -1,0 +1,311 @@
+"""Manual, fail-closed YouTube publisher for the finished M87 renders.
+
+Runs inside GitHub Actions where the OAuth client secrets and refresh token are
+provided as environment variables. Stdlib only. Never prints tokens.
+
+Flow per item: duplicate-title check against the channel's uploads -> resumable
+upload (public) -> read back status -> optional thumbnail for the long video.
+Any failure marks that item failed and continues with the next; quota exhaustion
+stops remaining items. The workflow dispatch input must equal PUBLISH.
+"""
+import argparse
+import json
+import mimetypes
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+import uuid
+
+API = 'https://www.googleapis.com/upload/youtube/v3'
+REST = 'https://www.googleapis.com/youtube/v3'
+TOKEN_URL = 'https://oauth2.googleapis.com/token'
+
+LONG_TITLE = 'Black Hole Ki Pehli Tasveer: Andhare Ki Photo Kaise Li?'
+LONG_DESC = (
+    'Black hole se roshni bhi escape nahi kar sakti - phir uski image kaise bani? '
+    'Is RAAZVERSE episode mein hum M87*, Event Horizon Telescope aur shadow vs event horizon '
+    'ka farq samajhte hain: Earth-sized virtual telescope, 2017 ka data aur 2019 ki image, '
+    'aur observation vs illustration.\n\n'
+    'CREDITS\n'
+    'M87* radio observation image: EHT Collaboration, CC BY 4.0, via ESO - '
+    'https://www.eso.org/public/images/eso1907a/ (licence: https://www.eso.org/public/copyright/)\n'
+    'Baaki visuals: is video ke liye banaye gaye AI-generated illustrations aur original '
+    'conceptual animations hain; ye actual observations nahi hain. Narration: AI-generated voice.\n\n'
+    'SOURCES\n'
+    'EHT press release (2019): https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole\n'
+    'ESO/EHT: https://www.eso.org/public/science/EHT-MilkyWay/\n'
+    'NASA visualization: https://www.nasa.gov/universe/nasa-visualization-shows-a-black-holes-warped-world/\n'
+    'NASA black hole FAQ: https://science.nasa.gov/solar-system/10-questions-you-might-have-about-black-holes/\n\n'
+    '#BlackHole #M87 #EventHorizonTelescope #SpaceMystery #RAAZVERSE'
+)
+LONG_TAGS = ['black hole', 'M87', 'Event Horizon Telescope', 'space mystery',
+             'science facts', 'Hinglish', 'RAAZVERSE', 'black hole in hindi',
+             'black hole ki photo', 'space documentary']
+
+SHORTS = [
+    {
+        'key': 'short-01',
+        'path': 'production/01-m87-black-hole/final/short-01-FINAL-1080x1920.mp4',
+        'title': 'Black Hole Ki Photo Mein Asal Mein Kya Hai? #Shorts',
+        'description': ('Black hole ki pehli tasveer mein jo kaala hissa hai, wo seedhe event horizon '
+                        'ki boundary nahi hai! Shadow aur horizon ka farq samjho.\n\n'
+                        'Visuals: AI-generated conceptual illustrations, actual observation nahi. '
+                        'Narration: AI voice. Full video: {LONG_URL}\n\n'
+                        '#BlackHole #Shorts #RAAZVERSE'),
+        'tags': ['black hole', 'shadow', 'event horizon', 'shorts', 'RAAZVERSE', 'space facts'],
+    },
+    {
+        'key': 'short-02',
+        'path': 'production/01-m87-black-hole/final/short-02-FINAL-1080x1920.mp4',
+        'title': 'Dharti Kaise Bani Ek Telescope? #Shorts',
+        'description': ('Scientists ne poori dharti jitna telescope banaya - lekin virtual! '
+                        '8 radio facilities, precise timing, ek hi target: M87.\n\n'
+                        'Visuals: AI-generated conceptual illustrations, actual observation nahi. '
+                        'Narration: AI voice. Full video: {LONG_URL}\n\n'
+                        '#EventHorizonTelescope #Shorts #RAAZVERSE'),
+        'tags': ['Event Horizon Telescope', 'virtual telescope', 'shorts', 'RAAZVERSE', 'M87'],
+    },
+    {
+        'key': 'short-03',
+        'path': 'production/01-m87-black-hole/final/short-03-FINAL-1080x1920.mp4',
+        'title': 'Black Hole Ki Photo Kitni Purani Hai? #Shorts',
+        'description': ('2019 mein release hui image ka data 2017 ka hai - aur radio waves ka safar '
+                        'to lagbhag 55 million saal pehle shuru hua tha. Light-year time nahi, '
+                        'doori ki ikai hai.\n\n'
+                        'Visuals: AI-generated conceptual illustrations, actual observation nahi. '
+                        'Narration: AI voice. Full video: {LONG_URL}\n\n'
+                        '#BlackHole #Shorts #RAAZVERSE'),
+        'tags': ['black hole', 'light years', 'M87', 'shorts', 'RAAZVERSE'],
+    },
+    {
+        'key': 'short-04',
+        'path': 'production/01-m87-black-hole/final/short-04-FINAL-1080x1920.mp4',
+        'title': 'Kya Ye Black Hole Ki Real Photo Hai? #Shorts',
+        'description': ('Har shaandaar black hole image telescope ki photo nahi hoti - kuch '
+                        'illustrations ya simulations hoti hain. Observation vs illustration '
+                        'kaise pehchanein?\n\n'
+                        'Visuals: AI-generated conceptual illustrations, actual observation nahi. '
+                        'Narration: AI voice. Full video: {LONG_URL}\n\n'
+                        '#BlackHole #Shorts #RAAZVERSE'),
+        'tags': ['black hole', 'real or ai', 'illustration vs photo', 'shorts', 'RAAZVERSE'],
+    },
+]
+LONG_ITEM = {
+    'key': 'long',
+    'path': 'production/01-m87-black-hole/final/m87-black-hole-FINAL-1080p.mp4',
+    'title': LONG_TITLE,
+    'description': LONG_DESC,
+    'tags': LONG_TAGS,
+    'thumbnail': 'production/01-m87-black-hole/thumbnail.jpg',
+}
+
+
+def build_metadata(item, privacy='public'):
+    title = item['title'].strip()
+    if not (3 <= len(title) <= 100):
+        raise ValueError('Title must be 3-100 characters: ' + title)
+    description = item['description']
+    if len(description) > 5000:
+        raise ValueError('Description too long')
+    return {
+        'snippet': {
+            'title': title,
+            'description': description,
+            'tags': item.get('tags', []),
+            'categoryId': '28',
+            'defaultLanguage': 'hi',
+        },
+        'status': {
+            'privacyStatus': privacy,
+            'selfDeclaredMadeForKids': False,
+            'embeddable': True,
+            'publicStatsViewable': True,
+            'license': 'youtube',
+        },
+    }
+
+
+def is_duplicate(existing_titles, title):
+    needle = ' '.join(title.lower().split())
+    return any(' '.join(t.lower().split()) == needle for t in existing_titles)
+
+
+def _request(method, url, data=None, headers=None, timeout=120):
+    req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, dict(r.headers), r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers or {}), e.read()
+
+
+class Publisher:
+    def __init__(self, client_id, client_secret, refresh_token):
+        if not (client_id and client_secret and refresh_token):
+            raise RuntimeError('Missing YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN')
+        body = json.dumps({
+            'client_id': client_id, 'client_secret': client_secret,
+            'refresh_token': refresh_token, 'grant_type': 'refresh_token',
+        }).encode()
+        status, _, payload = _request('POST', TOKEN_URL, body,
+                                      {'Content-Type': 'application/json'})
+        if status != 200:
+            raise RuntimeError('Token refresh failed with HTTP %d' % status)
+        self.token = json.loads(payload)['access_token']
+
+    def _auth(self):
+        return {'Authorization': 'Bearer ' + self.token}
+
+    def scopes(self):
+        status, _, payload = _request(
+            'GET', 'https://oauth2.googleapis.com/tokeninfo?access_token=' + self.token)
+        if status != 200:
+            return []
+        return json.loads(payload).get('scope', '').split()
+
+    def channel(self):
+        status, _, payload = _request(
+            'GET', REST + '/channels?part=snippet,contentDetails&mine=true', headers=self._auth())
+        if status != 200:
+            raise RuntimeError('channels.list failed with HTTP %d: %s' % (status, payload[:300]))
+        items = json.loads(payload).get('items', [])
+        if not items:
+            raise RuntimeError('No channel is authorized for this token')
+        snippet = items[0]['snippet']
+        return snippet['title'], items[0]['contentDetails']['relatedPlaylists']['uploads']
+
+    def existing_titles(self, uploads_playlist):
+        titles = []
+        url = (REST + '/playlistItems?part=snippet&maxResults=50&playlistId=' + uploads_playlist)
+        status, _, payload = _request('GET', url, headers=self._auth())
+        if status != 200:
+            raise RuntimeError('playlistItems.list failed with HTTP %d' % status)
+        for entry in json.loads(payload).get('items', []):
+            titles.append(entry['snippet'].get('title', ''))
+        return titles
+
+    def upload(self, item, privacy='public'):
+        metadata = build_metadata(item, privacy)
+        path = item['path']
+        size = os.path.getsize(path)
+        init_url = API + '/videos?uploadType=resumable&part=snippet,status'
+        status, headers, payload = _request(
+            'POST', init_url, json.dumps(metadata).encode(),
+            dict(self._auth(), **{'Content-Type': 'application/json; charset=UTF-8',
+                                  'X-Upload-Content-Type': 'video/mp4',
+                                  'X-Upload-Content-Length': str(size)}))
+        if status != 200:
+            raise RuntimeError('Upload session init failed HTTP %d: %s' % (status, payload[:300]))
+        location = headers.get('Location') or headers.get('location')
+        if not location:
+            raise RuntimeError('No resumable session URL returned')
+        with open(path, 'rb') as fh:
+            blob = fh.read()
+        last = b''
+        for attempt in range(3):
+            status, _, payload = _request(
+                'PUT', location, blob,
+                dict(self._auth(), **{'Content-Type': 'video/mp4',
+                                      'Content-Length': str(size)}), timeout=1800)
+            last = payload
+            if status in (200, 201):
+                resource = json.loads(payload)
+                return resource['id']
+            time.sleep(5 * (attempt + 1))
+        raise RuntimeError('Video bytes upload failed: HTTP %d %s' % (status, last[:300]))
+
+    def verify_public(self, video_id):
+        status, _, payload = _request(
+            'GET', REST + '/videos?part=status,snippet&id=' + video_id, headers=self._auth())
+        if status != 200:
+            return None
+        items = json.loads(payload).get('items', [])
+        return items[0]['status']['privacyStatus'] if items else None
+
+    def set_thumbnail(self, video_id, path):
+        boundary = 'raazverse-' + uuid.uuid4().hex
+        with open(path, 'rb') as fh:
+            blob = fh.read()
+        body = (('--%s\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{}\r\n'
+                 '--%s\r\nContent-Type: image/jpeg\r\n\r\n' % (boundary, boundary)).encode()
+                + blob + ('\r\n--%s--\r\n' % boundary).encode())
+        status, _, payload = _request(
+            'POST', API + '/thumbnails/set?videoId=' + video_id, body,
+            dict(self._auth(), **{'Content-Type': 'multipart/related; boundary=' + boundary}))
+        return status in (200, 201)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--confirm', required=True)
+    parser.add_argument('--items', default='all', choices=['all', 'long', 'shorts'])
+    parser.add_argument('--privacy', default='public', choices=['public', 'unlisted', 'private'])
+    args = parser.parse_args()
+    if args.confirm != 'PUBLISH':
+        print('Refusing to publish: confirm input was not PUBLISH (fail-closed).')
+        return 2
+
+    pub = Publisher(os.environ.get('YOUTUBE_CLIENT_ID', ''),
+                    os.environ.get('YOUTUBE_CLIENT_SECRET', ''),
+                    os.environ.get('YOUTUBE_REFRESH_TOKEN', ''))
+    granted = pub.scopes()
+    print('Granted scopes:', ', '.join(granted) if granted else '(tokeninfo unavailable)')
+    if granted and 'https://www.googleapis.com/auth/youtube.upload' not in granted:
+        print('BLOCKER: token lacks youtube.upload scope; no upload attempted.')
+        return 3
+    title, uploads = pub.channel()
+    print('Authorized channel:', title)
+    existing = pub.existing_titles(uploads)
+    print('Existing uploads checked for duplicates:', len(existing))
+
+    plan = ([LONG_ITEM] if args.items in ('all', 'long') else []) + \
+           (SHORTS if args.items in ('all', 'shorts') else [])
+    results = []
+    long_url = ''
+    for item in plan:
+        record = {'key': item['key'], 'title': item['title']}
+        if is_duplicate(existing, item['title']):
+            record.update(status='SKIPPED_DUPLICATE')
+            results.append(record)
+            print('RESULT', json.dumps(record))
+            continue
+        description = item['description']
+        if '{LONG_URL}' in description:
+            description = description.replace('{LONG_URL}', long_url or '(see channel)')
+            item = dict(item, description=description)
+        try:
+            video_id = pub.upload(item, args.privacy)
+            privacy = pub.verify_public(video_id)
+            record.update(video_id=video_id, privacy=privacy,
+                          url='https://youtu.be/' + video_id,
+                          status='UPLOADED' if privacy == args.privacy else 'UPLOADED_UNVERIFIED')
+            if item.get('thumbnail'):
+                record['thumbnail'] = 'OK' if pub.set_thumbnail(video_id, item['thumbnail']) else 'FAILED'
+            if item['key'] == 'long':
+                long_url = record['url']
+        except Exception as exc:  # noqa: BLE001 - per-item isolation, reported below
+            record.update(status='FAILED', error=str(exc)[:500])
+            if 'quota' in str(exc).lower():
+                results.append(record)
+                print('RESULT', json.dumps(record))
+                break
+        results.append(record)
+        print('RESULT', json.dumps(record), flush=True)
+
+    summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+    if summary_path:
+        with open(summary_path, 'a', encoding='utf-8') as fh:
+            fh.write('## Publication results\n')
+            for record in results:
+                line = '- **%s** (%s): %s' % (record['key'], record['status'], record.get('error', ''))
+                if record.get('url'):
+                    line += ' ' + record['url']
+                fh.write(line + '\n')
+    ok = any(r['status'].startswith('UPLOADED') for r in results)
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

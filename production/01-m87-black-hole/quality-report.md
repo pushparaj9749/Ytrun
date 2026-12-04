@@ -29,3 +29,23 @@ Four draft Shorts have now been rendered in `draft-shorts/`, using `render_short
 - Automated FFmpeg full-decode test passed for all four; each contains H.264 video and AAC audio. Approximate durations: 30.76s, 32.88s, 31.56s, 31.40s.
 - Full visual/audio review, captions and synchronization are missing. On-screen English headlines are not transcription captions. AI visuals and speech commercial terms are still unverified. A technical decode is not proof of quality, audio intelligibility, factual accuracy or rights clearance.
 - Long-form video is still not rendered. No video, draft or otherwise, has been uploaded or published. Final production and publishing gates remain failed.
+
+## Long-form review render — NOT PUBLICATION READY
+
+`draft-long-REVIEW-ONLY.mp4` was rendered at 1920×1080, 24 fps, H.264/AAC, approximately 9:18, and passed a full FFmpeg decode. `render_long_draft.py` is the reproducible source. Three still frames were extracted for spot checks; the entire video and narration have not been watched/listened to. The visual treatment is panning AI-generated stills with simple title overlays, not the requested cinematic documentary edit. It has no transcript subtitles, no checked media licences, no verified AI service usage rights and no professional sound mix. This review render fails the user's explicit no-basic-slideshow and final-QC requirements. It must not be uploaded.
+
+The prior approved OAuth refresh check does not establish which channel is authorized or whether upload scopes are present. No publishing or channel changes were attempted.
+
+## Revised motion review render — STILL NOT PUBLICATION READY
+
+`motion-review-REVIEW-ONLY.mp4` (1920×1080, 24 fps, H.264/AAC, 9:18.36, 18.6 MB, reproducible via `compose_motion_review.py`) replaces three still segments of the earlier long render with original silent 1080p animated explainers from `motion/` (created by `create_explainers.py`):
+
+- "Shadow is not the event horizon" (conceptual diagram, labelled NOT TO SCALE; after review the label was corrected from "SHADOW" to "SHADOW EDGE" to avoid implying the bright ring is the shadow boundary itself).
+- "A virtual Earth-sized telescope" (8 facilities combined with precise timing; labelled conceptual).
+- "Light travels / science takes time" (~55 million years signal travel, 2017 observations, 2019 release).
+
+It also shows the real EHT Collaboration radio observation of M87* with a persistent visible credit `Credit - EHT Collaboration - CC BY 4.0`; details in `asset-rights.md`. AI illustrations elsewhere in the cut remain labelled or contextualised as conceptual and are never passed off as observations.
+
+Verification performed: full FFmpeg decode passed; four frames (≈50 s, 168 s, 214 s, 346 s) were extracted and visually inspected after the label fix and credit overlay; EBU R128 measurement of the render gives integrated loudness −25.5 LUFS, LRA 3.8 LU, true peak −7.4 dBFS. The narration alone measures −19.9 LUFS, true peak −1.8 dBFS; the render is therefore about 6 LU quieter than a typical −14 to −16 LUFS web deliverable and needs a proper mix/loudness normalisation, not just a gain tweak, because the music bed level has not been auditioned.
+
+Still missing before any publication: the bulk of the runtime is still panning AI stills with title overlays rather than a cinematic edit; estimated SRTs in `captions/` are character-proportional guesses, not aligned transcripts; narration has not been listened to for pronunciation or defects; AI image/speech service commercial terms are unverified; no sound mix/master; no end-to-end watch; Shorts exist only as 540×960 rough cuts. Publish status remains NOT APPROVED.

@@ -1,0 +1,23 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Noto Sans Devanagari,78,&H00FFFFFF,&H00FFFFFF,&H96000000,&H96000000,0,0,0,0,100,100,0,0,1,3,1.4,2,60,60,470,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.22,Caption,,0,0,0,,एक black hole की झलक पाने के लिए scientists ने पूरी पृथ्वी
+Dialogue: 0,0:00:04.22,0:00:06.02,Caption,,0,0,0,,जितना telescope बनाया?
+Dialogue: 0,0:00:06.02,0:00:07.55,Caption,,0,0,0,,हाँ—लेकिन virtual!
+Dialogue: 0,0:00:07.55,0:00:11.95,Caption,,0,0,0,,2017 में दुनिया भर की आठ radio telescope facilities ने एक ही
+Dialogue: 0,0:00:11.95,0:00:15.36,Caption,,0,0,0,,target, M87, से आने वाले signals रिकॉर्ड किए।
+Dialogue: 0,0:00:15.36,0:00:20.03,Caption,,0,0,0,,Precise clocks और computer processing से उनका data जोड़ा गया।
+Dialogue: 0,0:00:20.03,0:00:23.90,Caption,,0,0,0,,यह एक giant solid dish नहीं थी, बल्कि बहुत दूर-दूर की
+Dialogue: 0,0:00:23.90,0:00:26.14,Caption,,0,0,0,,observatories का network था।
+Dialogue: 0,0:00:26.14,0:00:30.63,Caption,,0,0,0,,मतलब group project में सबने सही समय पर काम किया—और result आया
+Dialogue: 0,0:00:30.63,0:00:32.88,Caption,,0,0,0,,black hole की shadow की image!
