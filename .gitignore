@@ -2,3 +2,5 @@ __pycache__/
 *.py[cod]
 .venv/
 outputs/
+# Intermediate base render for compose_motion_review.py (37 MB); regenerate with render_long_draft.py
+production/01-m87-black-hole/draft-long-REVIEW-ONLY.mp4
