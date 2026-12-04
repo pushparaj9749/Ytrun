@@ -10,7 +10,7 @@ on:
         required: true
         default: all
         type: choice
-        options: [all, long, shorts]
+        options: [all, long, shorts, none]
 permissions:
   contents: read
 jobs:
@@ -27,4 +27,4 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python scripts/publish_youtube.py --confirm "${{ inputs.confirm }}" --items "${{ inputs.items }}"
+        run: python scripts/publish_youtube.py --confirm "${{ inputs.confirm }}" --items "${{ inputs.items }}" --retire-old

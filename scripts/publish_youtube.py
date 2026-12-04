@@ -283,7 +283,7 @@ class Publisher:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--confirm', required=True)
-    parser.add_argument('--items', default='all', choices=['all', 'long', 'shorts'])
+    parser.add_argument('--items', default='all', choices=['all', 'long', 'shorts', 'none'])
     parser.add_argument('--privacy', default='public', choices=['public', 'unlisted', 'private'])
     parser.add_argument('--retire-old', action='store_true')
     args = parser.parse_args()
@@ -356,13 +356,15 @@ def _run(args):
                     line += ' ' + record['url']
                 fh.write(line + '\n')
     ok = any(r['status'].startswith('UPLOADED') for r in results)
-    if ok and args.retire_old:
+    if args.retire_old and (ok or args.items == 'none'):
         for record in retire_old(pub):
             print('OLD-RESULT', json.dumps(record), flush=True)
             results.append({'key': 'old:' + record['id'], 'status': record['action'],
                             'video_id': record['id']})
-    print('FINAL-STATUS', 'OK' if ok else 'NO-UPLOADS', json.dumps(results), flush=True)
-    return 0 if ok else 1
+    retired_clean = all(r['status'] != 'LEFT_PUBLIC' for r in results if r['key'].startswith('old:'))
+    good = ok or (args.items == 'none' and retired_clean and any(r['key'].startswith('old:') for r in results))
+    print('FINAL-STATUS', 'OK' if good else 'NO-UPLOADS', json.dumps(results), flush=True)
+    return 0 if good else 1
 
 
 if __name__ == '__main__':
