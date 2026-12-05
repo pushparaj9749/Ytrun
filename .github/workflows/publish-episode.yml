@@ -1,0 +1,36 @@
+name: Publish episode to YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Must be exactly PUBLISH (fail-closed gate)
+        required: true
+      items:
+        description: Which renders to publish
+        required: true
+        default: all
+        type: choice
+        options: [all, long, shorts]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Show render sizes
+        run: |
+          ls -la production/02-mars-life/final/*.mp4 2>/dev/null || echo "no finals found"
+      - name: Publish (secrets via env only, never printed)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          AUTO_PUBLISH: 'false'
+        run: python scripts/publish_episode.py --confirm "${{ inputs.confirm }}" --items "${{ inputs.items }}"
