@@ -431,7 +431,7 @@ def main() -> int:
     vf = (f"drawbox=x=0:y=1072:w='iw*min(1,t/{total})':h=8:color=0xF2B84B@0.85:t=fill,"
           f"ass={ass}:fontsdir={FONTS}")
     run([FF, '-v', 'error', '-y', '-i', str(base), '-i', str(mix), '-vf', vf,
-         '-af', ln, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21',
+         '-af', ln, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23',
          '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac', '-b:a', '192k',
          '-ar', '48000', '-movflags', '+faststart', str(OUT)])
 

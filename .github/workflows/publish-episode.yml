@@ -11,12 +11,16 @@ on:
         default: all
         type: choice
         options: [all, long, shorts]
+      render_run_id:
+        description: Run id of the "Render episode" workflow that produced the finals
+        required: true
 permissions:
   contents: read
+  actions: read
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,9 +28,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Download rendered finals from the render run
+        uses: actions/download-artifact@v4
+        with:
+          name: episode-renders
+          run-id: ${{ inputs.render_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .
       - name: Show render sizes
         run: |
-          ls -la production/02-mars-life/final/*.mp4 2>/dev/null || echo "no finals found"
+          ls -la production/02-mars-life/final/*.mp4 2>/dev/null || echo "NO FINALS DOWNLOADED"
       - name: Publish (secrets via env only, never printed)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}

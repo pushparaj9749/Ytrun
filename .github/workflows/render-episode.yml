@@ -73,16 +73,30 @@ jobs:
       - name: Report resolved footage
         if: always()
         run: python scripts/broll_report.py --episode "$EPISODE"
-      - name: Commit previews and finals
+      - name: Upload renders as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-renders
+          path: |
+            ${{ env.EPISODE }}/final/*.mp4
+            ${{ env.EPISODE }}/final/qc/*.jpg
+            ${{ env.EPISODE }}/final/render-report.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Commit small provenance files only
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A "$EPISODE" .gitignore
-          git status --short | head -n 40
+          # Finals are delivered as a workflow artifact, never committed: real footage
+          # pushes the long render past GitHub's 100 MB per-file limit.
+          git add -A "$EPISODE/broll/preview" "$EPISODE/broll/manifest.json" \
+                   "$EPISODE/captions" "$EPISODE/final/qc" "$EPISODE/final/render-report.json" \
+                   "$EPISODE/motion" .gitignore
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
-            git commit -m "Episode render: licensed NASA B-roll, original explainers, finals [skip ci]"
+            git commit -m "Episode render provenance: B-roll manifest, previews, captions, QC frames [skip ci]"
             git push
           fi
