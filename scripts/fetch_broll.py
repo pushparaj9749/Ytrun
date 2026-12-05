@@ -28,6 +28,7 @@ import os
 import shutil
 import subprocess
 import sys
+import traceback
 import time
 import urllib.error
 import urllib.parse
@@ -241,7 +242,14 @@ def main() -> int:
     results = []
     for slot in slots:
         print(f"[{slot['id']}] {slot.get('note', '')}", flush=True)
-        results.append(resolve_slot(slot, outdir, preview_dir))
+        try:
+            results.append(resolve_slot(slot, outdir, preview_dir))
+        except Exception as exc:  # noqa: BLE001 - one bad slot must not sink the run
+            tb = traceback.format_exc()
+            print(f"    ERROR {type(exc).__name__}: {exc}", flush=True)
+            results.append({'slot': slot['id'], 'status': 'error',
+                            'error': f'{type(exc).__name__}: {exc}',
+                            'traceback': tb[-900:], 'kind': slot.get('kind', 'video')})
         time.sleep(0.4)  # be polite to the public API
 
     manifest = {

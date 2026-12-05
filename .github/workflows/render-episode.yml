@@ -18,6 +18,10 @@ on:
         description: 'Render the long-form video'
         type: boolean
         default: true
+      render_shorts:
+        description: 'Render the four vertical Shorts'
+        type: boolean
+        default: true
       commit:
         description: 'Commit previews, manifest and finals back to the branch'
         type: boolean
@@ -60,6 +64,9 @@ jobs:
       - name: Render long-form video
         if: ${{ inputs.render_long }}
         run: python "$EPISODE/render_long.py"
+      - name: Render vertical Shorts
+        if: ${{ inputs.render_shorts }}
+        run: python "$EPISODE/render_shorts.py"
       - name: Report resolved footage
         if: always()
         run: |
@@ -74,7 +81,9 @@ jobs:
             for s in ok:
                 print(f"  {s['slot']:22} {s.get('duration', 0):6.1f}s  {s.get('width')}x{s.get('height')}  {s['credit']}")
             for s in bad:
-                print(f"  MISSING {s['slot']}")
+                print(f"  {s['status'].upper()} {s['slot']}: {s.get('error', '')}")
+            if (ep / 'broll' / 'fetch-error.txt').exists():
+                print((ep / 'broll' / 'fetch-error.txt').read_text(encoding='utf-8'))
             PY
           else
             echo "no manifest produced"
