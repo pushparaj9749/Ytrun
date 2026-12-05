@@ -61,8 +61,7 @@
       "id": "mars-valleys",
       "kind": "image",
       "queries": [
-        "Mars canyon",
-        "Jezero Crater",
+        "Mars surface Mastcam",
         "Perseverance Mars surface"
       ],
       "note": "dry river channels from orbit",
@@ -153,9 +152,8 @@
       "id": "rover-instruments",
       "kind": "image",
       "queries": [
-        "Mastcam-Z",
         "Perseverance selfie",
-        "Perseverance Mars surface"
+        "Three Forks sample depot"
       ],
       "note": "science instruments",
       "min_w": 700
@@ -164,9 +162,8 @@
       "id": "mars-ancient-water",
       "kind": "image",
       "queries": [
-        "Mars hemisphere",
-        "Mars northern lowlands",
-        "Jezero Crater"
+        "Jezero Crater",
+        "Perseverance traverse map"
       ],
       "note": "water-carved canyon terrain",
       "min_w": 900
