@@ -61,9 +61,9 @@
       "id": "mars-valleys",
       "kind": "image",
       "queries": [
-        "Mars valley",
-        "Mars canyon orbital",
-        "Mars channels orbital"
+        "Mars canyon",
+        "Jezero Crater",
+        "Perseverance Mars surface"
       ],
       "note": "dry river channels from orbit",
       "min_w": 480
@@ -101,9 +101,9 @@
       "id": "mars-closeup-rock",
       "kind": "image",
       "queries": [
-        "Martian rock",
-        "Mars boulder surface",
-        "Mars rocks close up"
+        "Mars surface",
+        "Perseverance Mars surface",
+        "Mars surface Mastcam"
       ],
       "note": "rock texture plate",
       "min_w": 900
@@ -142,9 +142,9 @@
       "id": "rimfax",
       "kind": "image",
       "queries": [
-        "Mars layered terrain",
-        "Mars strata",
-        "Mars crater layers"
+        "Mars crater",
+        "Mars surface Mastcam",
+        "Jezero Crater"
       ],
       "note": "layered subsurface stand-in",
       "min_w": 700
@@ -153,9 +153,9 @@
       "id": "rover-instruments",
       "kind": "image",
       "queries": [
-        "Perseverance Mastcam",
-        "Mastcam-Z image",
-        "Perseverance camera"
+        "Mastcam-Z",
+        "Perseverance selfie",
+        "Perseverance Mars surface"
       ],
       "note": "science instruments",
       "min_w": 700
@@ -164,9 +164,9 @@
       "id": "mars-ancient-water",
       "kind": "image",
       "queries": [
-        "Valles Marineris",
-        "Mars canyon",
-        "Mars canyon orbital"
+        "Mars hemisphere",
+        "Mars northern lowlands",
+        "Jezero Crater"
       ],
       "note": "water-carved canyon terrain",
       "min_w": 900
@@ -185,9 +185,8 @@
       "id": "rover-drive",
       "kind": "image",
       "queries": [
-        "Mars rover wheel",
-        "Perseverance wheel Mars",
-        "Mars rover tracks"
+        "Three Forks sample depot",
+        "Perseverance selfie"
       ],
       "note": "rover wheel / tracks",
       "min_w": 900
