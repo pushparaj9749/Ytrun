@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -48,11 +49,10 @@ def which_ffmpeg() -> str:
     if not exe:
         import imageio_ffmpeg
         exe = imageio_ffmpeg.get_ffmpeg_exe()
-    ffprobe = shutil.which('ffprobe')
-    return exe, (ffprobe or exe.replace('ffmpeg', 'ffprobe'))
+    return exe
 
 
-FF, FFPROBE = which_ffmpeg()
+FF = which_ffmpeg()
 
 
 def http_json(url: str, timeout: int = 60):
@@ -74,23 +74,26 @@ def http_download(url: str, dest: Path, timeout: int = 300) -> bool:
 
 
 def probe(path: Path) -> dict:
-    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',
-                          '-show_format', '-show_streams', str(path)],
+    """Read width/height/duration with ffmpeg only - the runner has no ffprobe."""
+    out = subprocess.run([FF, '-hide_banner', '-i', str(path)],
                          capture_output=True, text=True, timeout=120)
-    if out.returncode:
-        return {}
-    try:
-        data = json.loads(out.stdout or '{}')
-    except json.JSONDecodeError:
-        return {}
-    video = next((s for s in data.get('streams', []) if s.get('codec_type') == 'video'), {})
-    return {
-        'width': video.get('width'),
-        'height': video.get('height'),
-        'codec': video.get('codec_name'),
-        'fps': video.get('r_frame_rate'),
-        'duration': float(data.get('format', {}).get('duration') or video.get('duration') or 0),
-    }
+    text = out.stderr or ''
+    info = {'width': None, 'height': None, 'codec': None, 'fps': None, 'duration': 0.0}
+    m = re.search(r'Duration: (\d+):(\d+):(\d+\.\d+)', text)
+    if m:
+        h, mi, sec = m.groups()
+        info['duration'] = int(h) * 3600 + int(mi) * 60 + float(sec)
+    sizes = re.findall(r'(\d{2,5})x(\d{2,5})', text)
+    if sizes:
+        w, h = max(((int(a), int(b)) for a, b in sizes), key=lambda t: t[0] * t[1])
+        info['width'], info['height'] = w, h
+    cm = re.search(r'Video: (\w+)', text)
+    if cm:
+        info['codec'] = cm.group(1)
+    fm = re.search(r'(\d+(?:\.\d+)?) fps', text)
+    if fm:
+        info['fps'] = fm.group(1)
+    return info
 
 
 def nasa_search(query: str, media_type: str, page_size: int = 25) -> list[dict]:
@@ -242,6 +245,7 @@ def main() -> int:
     if only:
         slots = [s for s in slots if s['id'] in only]
 
+    (outdir / 'fetch-error.txt').unlink(missing_ok=True)
     results = []
     for slot in slots:
         print(f"[{slot['id']}] {slot.get('note', '')}", flush=True)
