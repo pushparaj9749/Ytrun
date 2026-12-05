@@ -18,6 +18,9 @@ if '--expect-gone' in args:
     args = args[:split]
 IDS = args or ['hLsrCrjWh5g', 'eO7vC_rb1ok', '2O6ZPpnpevY', 'OcBTn2RtS6Q', 'hw5hu7SzLD4']
 OUT = 'production/publish-results/oembed-verification.json'
+if '--out' in args:
+    OUT = args[args.index('--out') + 1]
+    del args[args.index('--out'):args.index('--out') + 2]
 
 results = []
 for video_id in IDS + gone:
