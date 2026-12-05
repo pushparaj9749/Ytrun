@@ -206,6 +206,9 @@ def resolve_slot(slot: dict, outdir: Path, preview_dir: Path) -> dict:
             if not http_download(url, tmp):
                 continue
             info = probe(tmp)
+            if kind == 'image' and (info.get('width') or 0) < min_w:
+                print(f"    reject: width {info.get('width')} < {min_w}", flush=True)
+                continue
             if kind == 'video':
                 if not info.get('width') or info['width'] < min_w:
                     print(f"    reject: width {info.get('width')} < {min_w}", flush=True)
@@ -262,6 +265,9 @@ def main() -> int:
         slots = [s for s in slots if s['id'] in only]
 
     (outdir / 'fetch-error.txt').unlink(missing_ok=True)
+    if preview_dir.exists():
+        for old in preview_dir.glob('*.jpg'):
+            old.unlink()
     results = []
     for slot in slots:
         print(f"[{slot['id']}] {slot.get('note', '')}", flush=True)
