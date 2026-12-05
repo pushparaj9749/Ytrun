@@ -138,6 +138,12 @@ def resolve_shot(shot: dict, vertical: bool = False):
             return make_plate(shot['slot']), True, 'ORIGINAL GRAPHIC'
         path = entry.get('local_vertical' if vertical else 'local_landscape') or \
             entry.get('local_landscape')
+        # the normalised clips are gitignored: a manifest entry without a file on disk
+        # must fall back to the labelled plate instead of failing the render
+        if not path or not Path(path).exists():
+            if shot['slot'] not in MISSING:
+                MISSING.append(shot['slot'])
+            return make_plate(shot['slot']), True, 'ORIGINAL GRAPHIC'
         return Path(path), entry.get('kind') == 'image', entry.get('credit') or 'NASA'
     if 'explainer' in shot:
         return MOTION / shot['explainer'], False, 'ORIGINAL ANIMATION'
