@@ -97,3 +97,23 @@ C8, C9.
 - Music: the same licensed/zero-budget synthesized bed family as the long video.
 - Every description links the long video and states that narration is AI-generated and
   that visuals are NASA/ESA material plus original animations.
+
+---
+
+# Narration note (production reality)
+
+The session's speech-synthesis budget ran out after the ten long-form segments, so the
+Shorts are **not** separately recorded. Each Short reuses one complete long-form narration
+segment, with a pitch-preserving tempo change only where a segment ran past 60 s:
+
+| Short | Narration source | atempo | Final length |
+|---|---|---|---|
+| short-01 | `voice/06-cheyava.mp3` | 1.05 | 58.5 s |
+| short-02 | `voice/03-mars-before.mp3` | 1.00 | 54.5 s |
+| short-03 | `voice/09-msr.mp3` | 1.09 | 58.9 s |
+| short-04 | `voice/08-delta2026.mp3` | 1.00 | 42.2 s |
+
+The `[NARRATOR]` blocks below remain the intended Short copy and were the basis for the
+matching long-form scenes. Each Short still has its own vertical shot list, its own
+explainer insert, its own caption file and its own mix — they are independently edited,
+not crops of the long video. The full long-form narration is the authoritative wording.

@@ -267,7 +267,8 @@ def build_scene(scene: dict, scene_dur: float, shots: list[dict], voice_dur: flo
         end = st + durs[k]
         chrome.append(
             f"drawtext=fontfile={FONT}:text='FOOTAGE  /  {safe(cr)}':fontsize=24:"
-            f"fontcolor=0xABD9EA:x=w-tw-65:y=42:enable='between(t,{st:.3f},{end:.3f})'")
+            f"fontcolor=0xABD9EA:x=w-tw-65:y=42:"
+            f"enable='between(t,{st:.3f},{end:.3f})*({ena})'")
     chrome.append(f"fade=t=in:st=0:d=0.30,fade=t=out:st={scene_dur - 0.30:.3f}:d=0.30,"
                   f"format=yuv420p[v]")
     f.append(f"{cur}{','.join(chrome)}")
@@ -381,7 +382,8 @@ def build_captions(durs: list[float], total: float) -> Path:
             'OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, '
             'ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, '
             'Alignment, MarginL, MarginR, MarginV, Encoding',
-            f'Style: Cap,{STYLE.split(",", 1)[1]},1', '', '[Events]',
+            'Style: Cap,Noto Sans Devanagari,42,&H00FFFFFF,&H00FFFFFF,&H96000000,'
+            '&H96000000,1,0,0,0,100,100,0,0,1,2.4,1.2,2,60,60,86,1', '', '[Events]',
             'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, '
             'Effect, Text']
     body = [f'Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{txt}' for a, b, txt in cues]
