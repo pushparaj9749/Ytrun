@@ -34,10 +34,12 @@ jobs:
           name: episode-renders
           run-id: ${{ inputs.render_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: .
-      - name: Show render sizes
+          # upload-artifact stores paths relative to the least common ancestor of the
+          # matched files, which for this artifact is .../02-mars-life/final
+          path: production/02-mars-life/final
+      - name: Show render sizes (fails loudly if the artifact landed elsewhere)
         run: |
-          ls -la production/02-mars-life/final/*.mp4 2>/dev/null || echo "NO FINALS DOWNLOADED"
+          ls -la production/02-mars-life/final/*.mp4 || { echo "NO FINALS DOWNLOADED"; exit 1; }
       - name: Publish (secrets via env only, never printed)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
