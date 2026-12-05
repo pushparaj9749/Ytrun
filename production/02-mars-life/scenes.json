@@ -1,0 +1,282 @@
+{
+  "note": "Episode 02 scene plan. `shots` are played in order inside a scene with a 0.6 s crossfade. `slot` resolves against broll/manifest.json (missing slots fall back to a labelled original plate); `explainer` resolves against motion/; `still` is a generated plate. `inserts` overlay a full-frame original animation at an absolute time measured from the start of the finished video.",
+  "episode": "02-mars-life",
+  "transition": 0.6,
+  "tail_pad": 0.55,
+  "scenes": [
+    {
+      "n": 0,
+      "name": "01-hook",
+      "voice": "01-hook.mp3",
+      "title": "EK PATHAR, KUCH DHABBE",
+      "shots": [
+        {
+          "slot": "cheeyava-falls",
+          "w": 1.0,
+          "push": true
+        },
+        {
+          "slot": "rover-drive",
+          "w": 1.0
+        },
+        {
+          "slot": "sample-tubes",
+          "w": 1.0
+        }
+      ],
+      "inserts": [
+        {
+          "clip": "leopard-spots.mp4",
+          "dur": 10.0,
+          "at_frac": 0.42
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "name": "02-mars-today",
+      "voice": "02-mars-today.mp3",
+      "title": "AAJ KA MARS",
+      "shots": [
+        {
+          "slot": "mars-orbit",
+          "w": 1.2,
+          "push": true
+        },
+        {
+          "slot": "mars-surface-still",
+          "w": 1.0
+        },
+        {
+          "slot": "mars-valleys",
+          "w": 1.0
+        }
+      ],
+      "inserts": []
+    },
+    {
+      "n": 2,
+      "name": "03-mars-before",
+      "voice": "03-mars-before.mp3",
+      "title": "JAB MARS PAR NADIYAN BEHTHI THIN",
+      "shots": [
+        {
+          "slot": "mars-delta",
+          "w": 1.0,
+          "push": true
+        },
+        {
+          "slot": "mars-ancient-water",
+          "w": 1.0
+        },
+        {
+          "slot": "maven-solar-wind",
+          "w": 1.0
+        },
+        {
+          "slot": "mars-valleys",
+          "w": 0.8
+        }
+      ],
+      "inserts": [
+        {
+          "clip": "magnetic-field.mp4",
+          "dur": 12.0,
+          "at_frac": 0.55
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "04-jezero",
+      "voice": "04-jezero.mp3",
+      "title": "JEZERO — MITTEE KI KITAAB",
+      "shots": [
+        {
+          "slot": "mars-delta",
+          "w": 1.1,
+          "push": true
+        },
+        {
+          "slot": "rover-landing",
+          "w": 1.0
+        },
+        {
+          "slot": "mars-ancient-water",
+          "w": 0.9
+        }
+      ],
+      "inserts": [
+        {
+          "clip": "delta-deposition.mp4",
+          "dur": 11.0,
+          "at_frac": 0.52
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "05-perseverance",
+      "voice": "05-perseverance.mp3",
+      "title": "ROVER WITH A DRILL",
+      "shots": [
+        {
+          "slot": "atlas-launch",
+          "w": 0.9
+        },
+        {
+          "slot": "rover-landing",
+          "w": 1.0
+        },
+        {
+          "slot": "rover-drive",
+          "w": 1.2
+        },
+        {
+          "slot": "rover-arm-drill",
+          "w": 1.0
+        },
+        {
+          "slot": "sample-tubes",
+          "w": 1.0
+        }
+      ],
+      "inserts": []
+    },
+    {
+      "n": 5,
+      "name": "06-cheyava",
+      "voice": "06-cheyava.mp3",
+      "title": "CHEYAVA FALLS — JULY 2024",
+      "shots": [
+        {
+          "slot": "mars-closeup-rock",
+          "w": 1.0
+        },
+        {
+          "slot": "cheeyava-falls",
+          "w": 1.3,
+          "push": true
+        },
+        {
+          "slot": "cheeyava-map",
+          "w": 1.1
+        },
+        {
+          "slot": "rover-selfie",
+          "w": 0.9
+        }
+      ],
+      "inserts": [
+        {
+          "clip": "leopard-spots.mp4",
+          "dur": 10.0,
+          "at_frac": 0.38
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "07-facts",
+      "voice": "07-facts.mp3",
+      "title": "FACT / HYPOTHESIS / SPECULATION",
+      "shots": [
+        {
+          "slot": "mars-surface-still",
+          "w": 1.0
+        },
+        {
+          "slot": "rover-instruments",
+          "w": 1.1
+        },
+        {
+          "slot": "rover-surface",
+          "w": 1.0
+        }
+      ],
+      "inserts": [
+        {
+          "clip": "cold-scale.mp4",
+          "dur": 9.0,
+          "at_frac": 0.34
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "08-delta2026",
+      "voice": "08-delta2026.mp3",
+      "title": "ZAMEEN KE NEECHE DOOSRA DELTA",
+      "shots": [
+        {
+          "slot": "rimfax",
+          "w": 1.0,
+          "push": true
+        },
+        {
+          "slot": "mars-traverse",
+          "w": 1.0
+        },
+        {
+          "slot": "rover-drive",
+          "w": 1.0
+        }
+      ],
+      "inserts": [
+        {
+          "clip": "radar-section.mp4",
+          "dur": 12.0,
+          "at_frac": 0.28
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "09-msr",
+      "voice": "09-msr.mp3",
+      "title": "JO MISSION CANCEL HO GAYA",
+      "shots": [
+        {
+          "slot": "msr-concept",
+          "w": 1.2,
+          "push": true
+        },
+        {
+          "slot": "sample-depot",
+          "w": 1.0
+        },
+        {
+          "slot": "sample-tubes",
+          "w": 1.0
+        },
+        {
+          "slot": "mars-surface-still",
+          "w": 1.0
+        }
+      ],
+      "inserts": []
+    },
+    {
+      "n": 9,
+      "name": "10-payoff",
+      "voice": "10-payoff.mp3",
+      "title": "RAAZ ABHI DAFAN HAI",
+      "shots": [
+        {
+          "slot": "mars-sunset",
+          "w": 1.3,
+          "push": true
+        },
+        {
+          "slot": "cheeyava-falls",
+          "w": 1.0
+        },
+        {
+          "slot": "mars-orbit",
+          "w": 1.0
+        }
+      ],
+      "inserts": []
+    }
+  ]
+}

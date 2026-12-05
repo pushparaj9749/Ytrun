@@ -11,3 +11,11 @@ production/01-m87-black-hole/final/_vert-*.mp4
 production/01-m87-black-hole/final/_short-0*-picture.mp4
 production/01-m87-black-hole/final/_short-0*-mix.wav
 production/01-m87-black-hole/final/_short-frames/
+
+# Episode 02 — Mars: downloaded licensed B-roll and render intermediates.
+# Re-download with `python scripts/fetch_broll.py --episode production/02-mars-life --slots production/02-mars-life/slots.json`.
+# Preview frames and broll/manifest.json are committed so footage can be reviewed.
+production/02-mars-life/broll/*.mp4
+production/02-mars-life/broll/*.jpg
+production/02-mars-life/broll/_raw/
+production/02-mars-life/final/_work/

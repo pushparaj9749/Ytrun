@@ -1,0 +1,89 @@
+name: Render episode (licensed B-roll)
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Episode directory inside production/'
+        required: false
+        default: 'production/02-mars-life'
+      fetch_broll:
+        description: 'Download and normalise licensed B-roll from the NASA library'
+        type: boolean
+        default: true
+      render_explainers:
+        description: 'Rebuild the original motion-graphic explainers'
+        type: boolean
+        default: true
+      render_long:
+        description: 'Render the long-form video'
+        type: boolean
+        default: true
+      commit:
+        description: 'Commit previews, manifest and finals back to the branch'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: render-episode
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      EPISODE: ${{ inputs.episode || 'production/02-mars-life' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install render dependencies
+        run: python -m pip install --upgrade pip && python -m pip install Pillow imageio-ffmpeg numpy
+      - name: Show FFmpeg
+        run: |
+          command -v ffmpeg && ffmpeg -version | head -n 1
+          command -v ffprobe && ffprobe -version | head -n 1
+      - name: Fetch licensed B-roll
+        if: ${{ inputs.fetch_broll }}
+        run: python scripts/fetch_broll.py --episode "$EPISODE" --slots "$EPISODE/slots.json"
+      - name: Render original explainers
+        if: ${{ inputs.render_explainers }}
+        run: python "$EPISODE/create_explainers.py"
+      - name: Render long-form video
+        if: ${{ inputs.render_long }}
+        run: python "$EPISODE/render_long.py"
+      - name: Report resolved footage
+        if: always()
+        run: |
+          if [ -f "$EPISODE/broll/manifest.json" ]; then
+            python - <<'PY'
+            import json, pathlib, sys
+            ep = pathlib.Path(sys.argv[1])
+            m = json.loads((ep / 'broll' / 'manifest.json').read_text(encoding='utf-8'))
+            ok = [s for s in m['slots'] if s['status'] == 'ok']
+            bad = [s for s in m['slots'] if s['status'] != 'ok']
+            print(f"resolved {len(ok)}/{len(m['slots'])}")
+            for s in ok:
+                print(f"  {s['slot']:22} {s.get('duration', 0):6.1f}s  {s.get('width')}x{s.get('height')}  {s['credit']}")
+            for s in bad:
+                print(f"  MISSING {s['slot']}")
+            PY
+          else
+            echo "no manifest produced"
+          fi
+      - name: Commit previews and finals
+        if: ${{ inputs.commit }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$EPISODE" .gitignore
+          git status --short | head -n 40
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Episode render: licensed NASA B-roll, original explainers, finals [skip ci]"
+            git push
+          fi
