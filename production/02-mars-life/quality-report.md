@@ -96,5 +96,23 @@ Published at the owner's explicit direction to channel RAAZVERSE (@raazverse010)
 and on `AUTO_PUBLISH` being unset. The repo default remains fail-closed
 (`config/settings.json`: `auto_publish: false`, `testing_mode: true`).
 
-Video IDs and the outcome of each upload are recorded in `production/publish-results/`
-after the publish run.
+Publish run 47573780618 (success). All five uploads returned `UPLOADED_UNVERIFIED` from
+the upload call itself and were then confirmed public by oEmbed (HTTP 200, author
+RAAZVERSE) in `production/publish-results/oembed-verification-ep02.json`:
+
+| Item | URL |
+|---|---|
+| Long documentary | https://youtu.be/yl3r4YP-w7g |
+| Short 01 — "Cheetah Ke Dhabbe" | https://youtu.be/rQYLXmkMBXI |
+| Short 02 — "Mars Par Pehle Nadiyan" | https://youtu.be/BnfulR-_0a8 |
+| Short 03 — "Samples Wapas Aane Wale Nahi" | https://youtu.be/1PXmC1sP1dw |
+| Short 04 — "Chhupa Doosra Delta" | https://youtu.be/YLDPRUaqEIk |
+
+A first publish attempt (run 47573617958) failed before any upload: `actions/download-artifact`
+roots the archive at the least common ancestor of the uploaded paths (`final/`), so the
+renders landed one directory too shallow and the publisher correctly refused to publish
+nothing. Fixed in PR #30; the re-run uploaded all five.
+
+Known gap carried from episode 01: the five v1 M87 videos (6ZloiHIabGE, kBj5K7DgMi8,
+8T9tnAH1FyY, Fz_UIYDB4go, LsgmO7eb2aA) are still public. The YouTube API cannot delete
+them with the upload-only scope; the owner removes them manually in YouTube Studio.
