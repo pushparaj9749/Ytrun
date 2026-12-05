@@ -1,27 +1,227 @@
 {
-  "note": "B-roll slots for episode 02. Queries hit the NASA Image and Video Library. `kind` matters: orbital/surface/rock shots are requested as images because the library holds far more high-resolution stills than usable clips, and the renderer applies drift/zoom moves to stills. Video is requested only where real motion is essential. Queries are listed in preference order; the first hit that validates wins. Anything unresolved is reported as missing and the renderer falls back to a labelled original plate.",
+  "note": "B-roll slots for episode 02 from the NASA Image and Video Library. Orbital, surface and hardware shots are requested as stills: the library holds far more high-resolution stills than usable clips, NASA video search also returns briefings and presenter footage that cannot be used as B-roll, and the renderer applies drift/zoom moves to stills anyway. Video is requested only for the launch and real surface footage. Queries are listed in preference order; the first hit that validates wins. Unresolved slots are reported missing and the renderer falls back to a labelled original plate.",
   "slots": [
-    {"id": "cheeyava-falls", "kind": "image", "queries": ["Cheyava Falls", "Perseverance leopard spots rock", "Bright Angel formation"], "min_w": 900, "note": "The actual rock, for the hook and reveal"},
-    {"id": "cheeyava-map", "kind": "image", "queries": ["Cheyava Falls PIXL mineral map", "PIA26640", "vivianite greigite Cheyava Falls"], "min_w": 800, "note": "PIXL mineral map of the same rock"},
-    {"id": "rover-selfie", "kind": "image", "queries": ["Perseverance selfie", "Perseverance rover selfie Cheyava Falls", "Perseverance selfie 2024"], "min_w": 1000, "note": "Rover selfie"},
-    {"id": "sample-depot", "kind": "image", "queries": ["Three Forks sample depot", "sample depot Three Forks", "Perseverance sample depot tubes"], "min_w": 1000, "note": "Depot on the ground"},
-    {"id": "mars-sunset", "kind": "image", "queries": ["Mars sunset Curiosity", "Curiosity sunset Gale Crater", "Mars sunset"], "min_w": 900, "note": "The blue Martian sunset"},
-    {"id": "mars-orbit", "kind": "image", "queries": ["Mars globe", "Mars full disk", "Mars planet global view"], "min_w": 900, "note": "Planet from space"},
-    {"id": "mars-valleys", "kind": "image", "queries": ["Mars valley networks", "Mars channels orbital", "Mars dendritic channels"], "min_w": 900, "note": "Dry river channels from orbit"},
-    {"id": "mars-delta", "kind": "image", "queries": ["Jezero Crater delta", "Jezero Crater", "Mars river delta orbital"], "min_w": 900, "note": "Jezero's delta from orbit"},
-    {"id": "mars-traverse", "kind": "image", "queries": ["Perseverance traverse map", "Jezero traverse map", "Mars rover traverse map"], "min_w": 900, "note": "Traverse overview"},
-    {"id": "mars-surface-still", "kind": "image", "queries": ["Mars surface panorama", "Perseverance Mars surface", "Mars landscape rocks"], "min_w": 1000, "note": "Generic surface plate"},
-    {"id": "mars-closeup-rock", "kind": "image", "queries": ["Mars rock closeup", "Mars rock texture", "Perseverance abrasion patch rock"], "min_w": 900, "note": "Rock texture plate"},
-    {"id": "rover-drive", "kind": "video", "queries": ["Perseverance rover driving Mars", "Perseverance drives", "Mars rover driving"], "min_dur": 5, "max_dur": 400, "min_w": 960, "note": "Real driving footage"},
-    {"id": "rover-landing", "kind": "video", "queries": ["Perseverance landing", "Mars 2020 entry descent landing", "Perseverance parachute landing footage"], "min_dur": 5, "max_dur": 400, "min_w": 960, "note": "Real descent/landing footage"},
-    {"id": "atlas-launch", "kind": "video", "queries": ["Mars 2020 launch Atlas V", "Atlas V launch Mars 2020", "Perseverance launch"], "min_dur": 4, "max_dur": 400, "min_w": 960, "note": "Launch footage"},
-    {"id": "rover-arm-drill", "kind": "video", "queries": ["Perseverance abrading rock", "Perseverance robotic arm sample", "Perseverance coring drill"], "min_dur": 4, "max_dur": 400, "min_w": 960, "note": "Arm / coring"},
-    {"id": "sample-tubes", "kind": "video", "queries": ["Mars sample tube", "Perseverance sample tube titanium", "sample tube sealing"], "min_dur": 4, "max_dur": 400, "min_w": 960, "note": "Tubes"},
-    {"id": "msr-concept", "kind": "video", "queries": ["Mars Sample Return animation", "Mars Ascent Vehicle animation", "Mars sample return concept"], "min_dur": 4, "max_dur": 400, "min_w": 960, "note": "Concept animation, must be labelled CONCEPT"},
-    {"id": "maven-solar-wind", "kind": "video", "queries": ["MAVEN", "MAVEN Mars atmosphere", "MAVEN solar wind"], "min_dur": 4, "max_dur": 400, "min_w": 960, "note": "Atmospheric stripping"},
-    {"id": "rimfax", "kind": "video", "queries": ["RIMFAX", "Mars ground penetrating radar", "Mars subsurface radar"], "min_dur": 4, "max_dur": 400, "min_w": 960, "note": "Radar instrument"},
-    {"id": "rover-instruments", "kind": "video", "queries": ["SuperCam instrument Mars", "Mastcam-Z", "PIXL SHERLOC instrument"], "min_dur": 4, "max_dur": 400, "min_w": 960, "note": "Science instruments"},
-    {"id": "mars-ancient-water", "kind": "video", "queries": ["ancient Mars ocean animation", "Mars water animation", "ancient Mars"], "min_dur": 4, "max_dur": 400, "min_w": 960, "note": "Reconstruction of a wet Mars"},
-    {"id": "rover-surface", "kind": "video", "queries": ["Perseverance Mars surface", "Perseverance rover Jezero surface", "Mars 2020 rover surface"], "min_dur": 4, "max_dur": 400, "min_w": 960, "note": "Rover on the surface, general coverage"}
+    {
+      "id": "cheeyava-falls",
+      "kind": "image",
+      "queries": [
+        "Cheyava Falls"
+      ],
+      "note": "the actual rock, hook and reveal",
+      "min_w": 900
+    },
+    {
+      "id": "cheeyava-map",
+      "kind": "image",
+      "queries": [
+        "Cheyava Falls PIXL mineral map"
+      ],
+      "note": "PIXL mineral map of the same rock",
+      "min_w": 800
+    },
+    {
+      "id": "rover-selfie",
+      "kind": "image",
+      "queries": [
+        "Perseverance selfie"
+      ],
+      "note": "rover selfie",
+      "min_w": 1000
+    },
+    {
+      "id": "sample-depot",
+      "kind": "image",
+      "queries": [
+        "Three Forks sample depot"
+      ],
+      "note": "depot on the ground",
+      "min_w": 1000
+    },
+    {
+      "id": "mars-sunset",
+      "kind": "image",
+      "queries": [
+        "Mars sunset Curiosity"
+      ],
+      "note": "the blue Martian sunset",
+      "min_w": 480
+    },
+    {
+      "id": "mars-orbit",
+      "kind": "image",
+      "queries": [
+        "Mars Hubble Space Telescope",
+        "Mars planet",
+        "Mars globe"
+      ],
+      "note": "planet from space",
+      "min_w": 900
+    },
+    {
+      "id": "mars-valleys",
+      "kind": "image",
+      "queries": [
+        "Mars valley networks",
+        "Mars channels"
+      ],
+      "note": "dry river channels from orbit",
+      "min_w": 480
+    },
+    {
+      "id": "mars-delta",
+      "kind": "image",
+      "queries": [
+        "Jezero Crater",
+        "Jezero delta"
+      ],
+      "note": "Jezero delta from orbit",
+      "min_w": 600
+    },
+    {
+      "id": "mars-traverse",
+      "kind": "image",
+      "queries": [
+        "Perseverance traverse map"
+      ],
+      "note": "traverse overview",
+      "min_w": 900
+    },
+    {
+      "id": "mars-surface-still",
+      "kind": "image",
+      "queries": [
+        "Perseverance Mars surface",
+        "Mars surface Mastcam"
+      ],
+      "note": "generic surface plate",
+      "min_w": 1200
+    },
+    {
+      "id": "mars-closeup-rock",
+      "kind": "image",
+      "queries": [
+        "Mars rock",
+        "Mars boulder",
+        "Mars rock surface"
+      ],
+      "note": "rock texture plate",
+      "min_w": 900
+    },
+    {
+      "id": "sample-tubes",
+      "kind": "image",
+      "queries": [
+        "Mars sample tube",
+        "Perseverance sample tube"
+      ],
+      "note": "titanium sample tubes",
+      "min_w": 600
+    },
+    {
+      "id": "msr-concept",
+      "kind": "image",
+      "queries": [
+        "Mars Sample Return",
+        "Mars Ascent Vehicle"
+      ],
+      "note": "concept art, must be labelled CONCEPT",
+      "min_w": 900
+    },
+    {
+      "id": "maven-solar-wind",
+      "kind": "image",
+      "queries": [
+        "MAVEN",
+        "MAVEN Mars"
+      ],
+      "note": "atmospheric stripping",
+      "min_w": 800
+    },
+    {
+      "id": "rimfax",
+      "kind": "image",
+      "queries": [
+        "RIMFAX",
+        "Mars ground penetrating radar"
+      ],
+      "note": "radar instrument",
+      "min_w": 700
+    },
+    {
+      "id": "rover-instruments",
+      "kind": "image",
+      "queries": [
+        "SuperCam",
+        "Mastcam-Z"
+      ],
+      "note": "science instruments",
+      "min_w": 700
+    },
+    {
+      "id": "mars-ancient-water",
+      "kind": "image",
+      "queries": [
+        "ancient Mars",
+        "Mars ocean artist concept"
+      ],
+      "note": "reconstruction of a wet Mars",
+      "min_w": 900
+    },
+    {
+      "id": "rover-arm-drill",
+      "kind": "image",
+      "queries": [
+        "Perseverance abraded rock",
+        "Mars abrasion patch"
+      ],
+      "note": "arm / abraded target",
+      "min_w": 800
+    },
+    {
+      "id": "rover-drive",
+      "kind": "image",
+      "queries": [
+        "Mars rover wheel tracks",
+        "Perseverance wheel tracks"
+      ],
+      "note": "rover tracks on the surface",
+      "min_w": 900
+    },
+    {
+      "id": "rover-landing",
+      "kind": "image",
+      "queries": [
+        "Perseverance landing",
+        "Mars 2020 parachute"
+      ],
+      "note": "descent and landing",
+      "min_w": 900
+    },
+    {
+      "id": "atlas-launch",
+      "kind": "video",
+      "queries": [
+        "Mars 2020 launch Atlas V",
+        "Atlas V Mars 2020",
+        "Perseverance launch"
+      ],
+      "note": "launch footage",
+      "min_dur": 4,
+      "max_dur": 400,
+      "min_w": 960
+    },
+    {
+      "id": "rover-surface",
+      "kind": "video",
+      "queries": [
+        "Perseverance Mars surface",
+        "Mars 2020 surface",
+        "Perseverance Jezero"
+      ],
+      "note": "rover on the surface",
+      "min_dur": 4,
+      "max_dur": 400,
+      "min_w": 960
+    }
   ]
 }
