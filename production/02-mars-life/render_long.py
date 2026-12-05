@@ -39,7 +39,7 @@ OUT = ROOT / 'final' / 'mars-life-FINAL-1080p.mp4'
 QC = ROOT / 'final' / 'qc'
 STYLE = ("FontName=Noto Sans Devanagari,FontSize=42,PrimaryColour=&H00FFFFFF,"
          "OutlineColour=&H96000000,BorderStyle=1,Outline=2.4,Shadow=1.2,"
-         "Alignment=2,MarginV=86")
+         "Alignment=2,MarginV=196")
 
 PLAN = json.loads((ROOT / 'scenes.json').read_text(encoding='utf-8'))
 XFADE = float(PLAN.get('transition', 0.6))
@@ -383,7 +383,7 @@ def build_captions(durs: list[float], total: float) -> Path:
             'ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, '
             'Alignment, MarginL, MarginR, MarginV, Encoding',
             'Style: Cap,Noto Sans Devanagari,42,&H00FFFFFF,&H00FFFFFF,&H96000000,'
-            '&H96000000,1,0,0,0,100,100,0,0,1,2.4,1.2,2,60,60,86,1', '', '[Events]',
+            '&H96000000,1,0,0,0,100,100,0,0,1,2.4,1.2,2,60,60,196,1', '', '[Events]',
             'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, '
             'Effect, Text']
     body = [f'Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{txt}' for a, b, txt in cues]

@@ -260,7 +260,7 @@ def write_captions(key: str, text: str, total: float) -> Path:
             'ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, '
             'MarginL, MarginR, MarginV, Encoding',
             'Style: Cap,Noto Sans Devanagari,68,&H00FFFFFF,&H00FFFFFF,&H96000000,'
-            '&H96000000,1,0,0,0,100,100,0,0,1,3.0,1.4,2,60,60,400,1', '',
+            '&H96000000,1,0,0,0,100,100,0,0,1,3.0,1.4,2,60,60,450,1', '',
             '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, '
             'MarginV, Effect, Text']
     body, t = [], 0.15
