@@ -72,27 +72,9 @@ jobs:
         run: python "$EPISODE/render_shorts.py"
       - name: Report resolved footage
         if: always()
-        run: |
-          if [ -f "$EPISODE/broll/manifest.json" ]; then
-            python - <<'PY'
-            import json, os, pathlib
-            ep = pathlib.Path(os.environ['EPISODE'])
-            m = json.loads((ep / 'broll' / 'manifest.json').read_text(encoding='utf-8'))
-            ok = [s for s in m['slots'] if s['status'] == 'ok']
-            bad = [s for s in m['slots'] if s['status'] != 'ok']
-            print(f"resolved {len(ok)}/{len(m['slots'])}")
-            for s in ok:
-                print(f"  {s['slot']:22} {s.get('duration', 0):6.1f}s  {s.get('width')}x{s.get('height')}  {s['credit']}")
-            for s in bad:
-                print(f"  {s['status'].upper()} {s['slot']}: {s.get('error', '')}")
-            if (ep / 'broll' / 'fetch-error.txt').exists():
-                print((ep / 'broll' / 'fetch-error.txt').read_text(encoding='utf-8'))
-            PY
-          else
-            echo "no manifest produced"
-          fi
+        run: python scripts/broll_report.py --episode "$EPISODE"
       - name: Commit previews and finals
-        if: always() && ${{ inputs.commit }}
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
