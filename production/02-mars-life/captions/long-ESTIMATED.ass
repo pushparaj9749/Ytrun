@@ -1,0 +1,144 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,FontSize=42,PrimaryColour=&H00FFFFFF,OutlineColour=&H96000000,BorderStyle=1,Outline=2.4,Shadow=1.2,Alignment=2,MarginV=86,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.88,Cap,,0,0,0,,July 2024.
+Dialogue: 0,0:00:00.94,0:00:03.58,Cap,,0,0,0,,Mars par ek rover ruk jaata hai.
+Dialogue: 0,0:00:03.64,0:00:09.66,Cap,,0,0,0,,Uske saamne ek pathar hai — laal rang ka, aur us par chhote chhote kaale
+Dialogue: 0,0:00:09.72,0:00:10.25,Cap,,0,0,0,,dhabbe.
+Dialogue: 0,0:00:10.31,0:00:14.38,Cap,,0,0,0,,Scientists ne inhe "cheetah ke dhabbe" naam diya.
+Dialogue: 0,0:00:14.44,0:00:20.63,Cap,,0,0,0,,Aaj tak Mars par mila sabse strong "zindagi ka ishara" isi pathar ke andar
+Dialogue: 0,0:00:20.69,0:00:21.14,Cap,,0,0,0,,hai.
+Dialogue: 0,0:00:21.20,0:00:25.86,Cap,,0,0,0,,Lekin thahriye — is kahani ka asli raaz pathar nahi hai.
+Dialogue: 0,0:00:25.92,0:00:32.36,Cap,,0,0,0,,Asli raaz ye hai ki us pathar ko Earth par laane wala mission cancel kar diya
+Dialogue: 0,0:00:32.42,0:00:32.86,Cap,,0,0,0,,gaya.
+Dialogue: 0,0:00:32.92,0:00:34.72,Cap,,0,0,0,,Jawaab Mila Hua Hai...
+Dialogue: 0,0:00:34.78,0:00:37.59,Cap,,0,0,0,,Par Wo Mars Par Hi Phansa Hua Hai.
+Dialogue: 0,0:00:37.90,0:00:41.41,Cap,,0,0,0,,Aaj ka Mars ek thaka hua, sookha maarg hai.
+Dialogue: 0,0:00:41.47,0:00:47.32,Cap,,0,0,0,,Yahan ka average temperature paani ke freezing point se lagbhag pandrah
+Dialogue: 0,0:00:47.38,0:00:48.56,Cap,,0,0,0,,degree kam hai.
+Dialogue: 0,0:00:48.62,0:00:54.55,Cap,,0,0,0,,Atmosphere dharati ke muqable sirf ek pratishat gaadh hai — matlab khula
+Dialogue: 0,0:00:54.61,0:00:57.04,Cap,,0,0,0,,paani wahan tik hi nahi sakta.
+Dialogue: 0,0:00:57.10,0:01:02.20,Cap,,0,0,0,,Thoda sa paani mile, to wo seedha bhaap ban kar udd jaata hai.
+Dialogue: 0,0:01:02.26,0:01:08.10,Cap,,0,0,0,,To phir sawaal ye hai — agar Mars aaj itna sookha hai, to scientists ko
+Dialogue: 0,0:01:08.16,0:01:12.00,Cap,,0,0,0,,yakeen kaise hua ki yahan kabhi paani beha tha?
+Dialogue: 0,0:01:12.06,0:01:17.49,Cap,,0,0,0,,Jawaab ke liye aapko Mars par nahi, Mars ke upar se dekhna padega.
+Dialogue: 0,0:01:17.80,0:01:22.54,Cap,,0,0,0,,Teen se char billion saal pehle Mars bilkul alag duniya tha.
+Dialogue: 0,0:01:22.60,0:01:28.54,Cap,,0,0,0,,Orbit se li gayi tasveeron mein aaj bhi sookhe nadi-nala, jheelon ke kinare
+Dialogue: 0,0:01:28.60,0:01:31.50,Cap,,0,0,0,,aur daryaa ke delta saaf dikhte hain.
+Dialogue: 0,0:01:31.56,0:01:37.50,Cap,,0,0,0,,Ek andaaza ke mutaabik Mars par kabhi itna paani ho sakta tha ki poore grah
+Dialogue: 0,0:01:37.56,0:01:42.22,Cap,,0,0,0,,ko aadhe kilometre se zyada gehra ek saman layer bhar deta.
+Dialogue: 0,0:01:42.28,0:01:45.43,Cap,,0,0,0,,Phir kuch aisa hua jisne sab badal diya.
+Dialogue: 0,0:01:45.49,0:01:51.43,Cap,,0,0,0,,Mars chhota grah hai, isliye uska andar jaldi thanda hua, aur lagbhag chaar
+Dialogue: 0,0:01:51.49,0:01:56.87,Cap,,0,0,0,,point do billion saal pehle uska global magnetic field band ho gaya.
+Dialogue: 0,0:01:56.93,0:02:02.87,Cap,,0,0,0,,Jab magnetic field ki chhat hati, tab Surya ki hawa — solar wind — ko rasta
+Dialogue: 0,0:02:02.93,0:02:03.59,Cap,,0,0,0,,mil gaya.
+Dialogue: 0,0:02:03.65,0:02:09.35,Cap,,0,0,0,,MAVEN spacecraft ne naapa: aaj bhi Mars har second lagbhag sau gram hawa
+Dialogue: 0,0:02:09.41,0:02:10.15,Cap,,0,0,0,,khota hai.
+Dialogue: 0,0:02:10.21,0:02:11.11,Cap,,0,0,0,,Hawa gayi...
+Dialogue: 0,0:02:11.17,0:02:12.55,Cap,,0,0,0,,to paani bhi gaya.
+Dialogue: 0,0:02:12.86,0:02:18.84,Cap,,0,0,0,,Isi liye scientists ne apna sabse mehnga rover ek ajeeb si jagah bheja —
+Dialogue: 0,0:02:18.90,0:02:20.02,Cap,,0,0,0,,Jezero Crater.
+Dialogue: 0,0:02:20.08,0:02:26.06,Cap,,0,0,0,,Ye lagbhag paintalis kilometre chauda ek takkar ka gadda hai, jo lagbhag
+Dialogue: 0,0:02:26.12,0:02:28.91,Cap,,0,0,0,,chaar billion saal pehle bana tha.
+Dialogue: 0,0:02:28.97,0:02:34.79,Cap,,0,0,0,,Jezero khaas is liye hai kyunki yahan ek nadi ek jheel mein girti thi.
+Dialogue: 0,0:02:34.85,0:02:40.24,Cap,,0,0,0,,Jab tez behata paani shaant jheel mein aata hai, to uske saath ka
+Dialogue: 0,0:02:40.30,0:02:43.18,Cap,,0,0,0,,mittee-balta wahin baith jaata hai.
+Dialogue: 0,0:02:43.24,0:02:49.39,Cap,,0,0,0,,Aur waqt ke saath wahi mittee patthar ban jaati hai — ek aisi kitaab jo us
+Dialogue: 0,0:02:49.45,0:02:53.00,Cap,,0,0,0,,purane zamane ka sab kuch likhe rakhti hai.
+Dialogue: 0,0:02:53.06,0:02:58.71,Cap,,0,0,0,,Dharati par aisi hi jagah par humein sabse purane fossil milte hain.
+Dialogue: 0,0:02:58.77,0:03:01.31,Cap,,0,0,0,,Jezero Mars ki wahi kitaab hai.
+Dialogue: 0,0:03:01.37,0:03:06.93,Cap,,0,0,0,,Bas farq itna hai — is kitaab ko padhna hai, to usse kholna padega.
+Dialogue: 0,0:03:07.24,0:03:09.50,Cap,,0,0,0,,Atharah February, saal 2021.
+Dialogue: 0,0:03:09.56,0:03:14.47,Cap,,0,0,0,,Ek gaadi ke size ka rover — Perseverance — Jezero mein utra.
+Dialogue: 0,0:03:14.53,0:03:20.76,Cap,,0,0,0,,Saat science instruments, ek robotic arm, aur uske andar lagbhag aadhe metre
+Dialogue: 0,0:03:20.82,0:03:23.33,Cap,,0,0,0,,gehra tak dekhne wala ek radar.
+Dialogue: 0,0:03:23.39,0:03:26.72,Cap,,0,0,0,,Lekin is rover ka asli kaam kuch aur hai.
+Dialogue: 0,0:03:26.78,0:03:32.93,Cap,,0,0,0,,Uske paas ek dabba hai jisme chandees (candle) ke size ki tubes rakhi hain.
+Dialogue: 0,0:03:32.99,0:03:39.23,Cap,,0,0,0,,Rover pathar par drill karta hai, uska ek patla sa core nikalta hai, aur use
+Dialogue: 0,0:03:39.29,0:03:42.45,Cap,,0,0,0,,hawa-proof tube mein seal kar deta hai.
+Dialogue: 0,0:03:42.51,0:03:48.58,Cap,,0,0,0,,Aaj tak usne tees se zyada samples jama kiye hain — koi aag ke patthar ka,
+Dialogue: 0,0:03:48.64,0:03:52.97,Cap,,0,0,0,,koi us mittee ka jo kabhi jheel ke neeche baithi thi.
+Dialogue: 0,0:03:53.03,0:03:55.21,Cap,,0,0,0,,Ye normal sample nahi hain.
+Dialogue: 0,0:03:55.27,0:04:01.50,Cap,,0,0,0,,Inhe asli tareeqe se padhne ke liye unhe Earth ke lab mein lana zaroori tha.
+Dialogue: 0,0:04:01.81,0:04:03.87,Cap,,0,0,0,,Atharah July, saal 2024.
+Dialogue: 0,0:04:03.93,0:04:10.42,Cap,,0,0,0,,Perseverance ek jagah par pahuncha jise team ne "Bright Angel" naam diya —
+Dialogue: 0,0:04:10.48,0:04:14.14,Cap,,0,0,0,,Neretva Vallis nadi ke kinaare ka patthar.
+Dialogue: 0,0:04:14.20,0:04:17.15,Cap,,0,0,0,,Wahin use ek ajeeb sa pathar mila.
+Dialogue: 0,0:04:17.21,0:04:21.57,Cap,,0,0,0,,Teer ke sicke jaisa shape, lagbhag ek metre lamba.
+Dialogue: 0,0:04:21.63,0:04:24.94,Cap,,0,0,0,,Us par safed dhaariyan, laal mittee...
+Dialogue: 0,0:04:25.00,0:04:27.15,Cap,,0,0,0,,aur chhote chhote dhabbe.
+Dialogue: 0,0:04:27.21,0:04:31.22,Cap,,0,0,0,,Team ne us pathar ka naam rakha Cheyava Falls.
+Dialogue: 0,0:04:31.28,0:04:37.86,Cap,,0,0,0,,Teen din baad rover ne usme drill kiya, aur jo sample nikala uska naam pada
+Dialogue: 0,0:04:37.92,0:04:39.27,Cap,,0,0,0,,Sapphire Canyon.
+Dialogue: 0,0:04:39.33,0:04:44.67,Cap,,0,0,0,,Phir das September 2025 ko ek paper aaya journal Nature mein.
+Dialogue: 0,0:04:44.73,0:04:50.78,Cap,,0,0,0,,Us pathar ke dhabbon mein do khaniyaan mili — vivianite aur greigite.
+Dialogue: 0,0:04:50.84,0:04:54.05,Cap,,0,0,0,,Aur poori mittee mein organic carbon.
+Dialogue: 0,0:04:54.11,0:05:00.33,Cap,,0,0,0,,Dharati par ye combination aksar wahin milta hai jahan microbes organic
+Dialogue: 0,0:05:00.39,0:05:03.52,Cap,,0,0,0,,matter ko khakar energy banate hain.
+Dialogue: 0,0:05:03.83,0:05:06.67,Cap,,0,0,0,,Ab yahan ruk kar saaf baat karte hain.
+Dialogue: 0,0:05:06.73,0:05:11.02,Cap,,0,0,0,,Kya pata chala hai, kya andaza hai, aur kya sirf kalpana.
+Dialogue: 0,0:05:11.08,0:05:16.59,Cap,,0,0,0,,Fact: Us pathar mein ye khaniyaan mili hain, organic carbon mila hai, aur
+Dialogue: 0,0:05:16.65,0:05:22.24,Cap,,0,0,0,,pathar kabhi itna garam nahi hua ki ye dhabbe bina jindagi ke ban jaatein.
+Dialogue: 0,0:05:22.30,0:05:25.75,Cap,,0,0,0,,Ye sab rover ke instruments ne khud naapa hai.
+Dialogue: 0,0:05:25.81,0:05:31.47,Cap,,0,0,0,,Hypothesis: Ye dhabbe microbes ke chemical reactions se bane ho sakte hain.
+Dialogue: 0,0:05:31.53,0:05:37.42,Cap,,0,0,0,,Data jo abhi tak mila hai, wo is possibility ko sabse zyada support karta hai.
+Dialogue: 0,0:05:37.48,0:05:41.77,Cap,,0,0,0,,Lekin speculation ye hoga ki "Mars par zindagi mil gayi".
+Dialogue: 0,0:05:41.83,0:05:43.98,Cap,,0,0,0,,NASA ne aisa kahin nahi kaha.
+Dialogue: 0,0:05:44.04,0:05:49.70,Cap,,0,0,0,,Ye khaniyaan bina jindagi ke bhi ban sakti hain, aur scientists abhi tak us
+Dialogue: 0,0:05:49.76,0:05:52.91,Cap,,0,0,0,,raaste ko poori tarah band nahi kar paaye.
+Dialogue: 0,0:05:52.97,0:05:58.71,Cap,,0,0,0,,NASA apne confidence scale par ise abhi kadam ek par rakhte hain — "possible
+Dialogue: 0,0:05:58.77,0:05:59.32,Cap,,0,0,0,,signal".
+Dialogue: 0,0:05:59.38,0:06:05.19,Cap,,0,0,0,,Ek cheez yaad rakhiye: rover ko jindagi dhoondhne ke liye banaya hi nahi gaya
+Dialogue: 0,0:06:05.25,0:06:05.65,Cap,,0,0,0,,tha.
+Dialogue: 0,0:06:05.71,0:06:08.17,Cap,,0,0,0,,Wo sirf ishara dhoondh sakta hai.
+Dialogue: 0,0:06:08.48,0:06:11.12,Cap,,0,0,0,,Aur kahani yahan khatam nahi hoti.
+Dialogue: 0,0:06:11.18,0:06:13.98,Cap,,0,0,0,,March 2026 mein ek naya result aaya.
+Dialogue: 0,0:06:14.04,0:06:18.43,Cap,,0,0,0,,Rover ke andar ek ground-penetrating radar hai — RIMFAX.
+Dialogue: 0,0:06:18.49,0:06:24.15,Cap,,0,0,0,,Usne Jezero ke andar chhe kilometre tak chalte hue, zameen ke neeche tak
+Dialogue: 0,0:06:24.21,0:06:24.78,Cap,,0,0,0,,jhaanka.
+Dialogue: 0,0:06:24.84,0:06:26.92,Cap,,0,0,0,,Paintalis metre tak neeche.
+Dialogue: 0,0:06:26.98,0:06:32.64,Cap,,0,0,0,,Aur wahan usse ek aur delta mila — jo upar wale delta se bhi purana hai.
+Dialogue: 0,0:06:32.70,0:06:37.57,Cap,,0,0,0,,Lagbhag teen point saat se chaar point do billion saal purana.
+Dialogue: 0,0:06:37.63,0:06:42.09,Cap,,0,0,0,,Matlab Jezero mein paani ek baar nahi, kai daur tak beha.
+Dialogue: 0,0:06:42.15,0:06:47.89,Cap,,0,0,0,,Agar yahan kabhi jindagi ke liye mauka tha, to wo mauka humse pehle jitna
+Dialogue: 0,0:06:47.95,0:06:50.91,Cap,,0,0,0,,socha jaata tha, usse kaafi lamba tha.
+Dialogue: 0,0:06:51.22,0:06:55.25,Cap,,0,0,0,,Lekin ab wo baat jo is kahani ka sabse bada raaz hai.
+Dialogue: 0,0:06:55.31,0:07:00.95,Cap,,0,0,0,,Cheyava Falls ka jawaab dene ke liye sample ko Earth par lana zaroori tha.
+Dialogue: 0,0:07:01.01,0:07:04.19,Cap,,0,0,0,,Is mission ka naam tha Mars Sample Return.
+Dialogue: 0,0:07:04.25,0:07:10.13,Cap,,0,0,0,,NASA aur ESA ka sajem plan — Mars par ek chhota rocket jo tubes ko orbit mein
+Dialogue: 0,0:07:10.19,0:07:13.99,Cap,,0,0,0,,bhejta, aur ek spacecraft jo unhe Earth tak laati.
+Dialogue: 0,0:07:14.05,0:07:18.15,Cap,,0,0,0,,Lekin kharcha barhta gaya — gyarah billion dollar tak.
+Dialogue: 0,0:07:18.21,0:07:24.01,Cap,,0,0,0,,Phir January 2026 mein US Congress ne kaha ke wo maujooda Mars Sample Return
+Dialogue: 0,0:07:24.07,0:07:26.33,Cap,,0,0,0,,program ko support nahi karta.
+Dialogue: 0,0:07:26.39,0:07:27.48,Cap,,0,0,0,,Program khatam.
+Dialogue: 0,0:07:27.54,0:07:33.11,Cap,,0,0,0,,Aaj wo sabse kimti samples Mars par hi pade hain — das tube zameen par ek
+Dialogue: 0,0:07:33.17,0:07:35.66,Cap,,0,0,0,,depot mein, baaki rover ke andar.
+Dialogue: 0,0:07:35.72,0:07:39.44,Cap,,0,0,0,,Aur unhe uthane ko koi approved mission nahi hai.
+Dialogue: 0,0:07:39.50,0:07:45.30,Cap,,0,0,0,,Iske saath-saath China ka Tianwen-3 lagbhag 2028 mein launch hone ki taiyari
+Dialogue: 0,0:07:45.36,0:07:49.85,Cap,,0,0,0,,mein hai, aur 2031 tak apne samples Earth par la sakta hai.
+Dialogue: 0,0:07:49.91,0:07:51.93,Cap,,0,0,0,,Ek taraf sabse acha sawaal.
+Dialogue: 0,0:07:51.99,0:07:55.71,Cap,,0,0,0,,Doosri taraf koi jahaaz nahi jo usse uthane aaye.
+Dialogue: 0,0:07:56.02,0:08:00.41,Cap,,0,0,0,,To sawaal wahi hai — kya Mars par kabhi jindagi thi?
+Dialogue: 0,0:08:00.47,0:08:03.07,Cap,,0,0,0,,Jawaab abhi ke liye: pata nahi.
+Dialogue: 0,0:08:03.13,0:08:09.40,Cap,,0,0,0,,Lekin hum us point par pahunch chuke hain jahan ye sirf kalpana nahi raha.
+Dialogue: 0,0:08:09.46,0:08:15.57,Cap,,0,0,0,,Ye ek serious scientific sawaal hai, jiska ek pathar se mila ishara hai.
+Dialogue: 0,0:08:15.63,0:08:18.91,Cap,,0,0,0,,Ek pathar hai jisme organic carbon hai.
+Dialogue: 0,0:08:18.97,0:08:24.73,Cap,,0,0,0,,Us par aise dhabbe hain jo dharati par aksar microbes se bante hain.
+Dialogue: 0,0:08:24.79,0:08:30.72,Cap,,0,0,0,,Aur wo pathar abhi bhi Mars par hai — ek sealed tube ke andar — hamara
+Dialogue: 0,0:08:30.78,0:08:32.61,Cap,,0,0,0,,intezaar kar raha hai.
+Dialogue: 0,0:08:32.67,0:08:37.14,Cap,,0,0,0,,Jab tak wo Earth par nahi aata, raaz waisa hi rahega.
+Dialogue: 0,0:08:37.20,0:08:38.69,Cap,,0,0,0,,Ek tube mein band.
+Dialogue: 0,0:08:38.75,0:08:39.88,Cap,,0,0,0,,Laal grah par.
+Dialogue: 0,0:08:39.94,0:08:42.54,Cap,,0,0,0,,Har raaz ke peeche ek sach hai.
+Dialogue: 0,0:08:42.60,0:08:43.57,Cap,,0,0,0,,Iska sach...
+Dialogue: 0,0:08:43.63,0:08:44.85,Cap,,0,0,0,,abhi dafan hai.
