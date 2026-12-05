@@ -234,7 +234,10 @@ def main() -> int:
     outdir = root / 'broll'
     preview_dir = outdir / 'preview'
     outdir.mkdir(parents=True, exist_ok=True)
-    slots = json.loads(Path(args.slots).read_text(encoding='utf-8'))
+    data = json.loads(Path(args.slots).read_text(encoding='utf-8'))
+    slots = data['slots'] if isinstance(data, dict) else data
+    if not isinstance(slots, list):
+        raise SystemExit('slots file must be a list or an object with a "slots" list')
     only = {s.strip() for s in args.only.split(',') if s.strip()}
     if only:
         slots = [s for s in slots if s['id'] in only]
