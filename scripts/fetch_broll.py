@@ -96,7 +96,7 @@ def probe(path: Path) -> dict:
     return info
 
 
-def nasa_search(query: str, media_type: str, page_size: int = 25) -> list[dict]:
+def nasa_search(query: str, media_type: str, page_size: int = 12) -> list[dict]:
     url = f'{API}?{urllib.parse.urlencode({"q": query, "media_type": media_type, "page_size": page_size})}'
     try:
         data = http_json(url)
@@ -148,9 +148,12 @@ def normalise(src: Path, dst: Path, size: str, crf: int = 20) -> bool:
     w, h = size.split('x')
     vf = (f'scale={w}:{h}:force_original_aspect_ratio=increase,'
           f'crop={w}:{h},fps=24,setsar=1,format=yuv420p')
-    out = subprocess.run([FF, '-v', 'error', '-y', '-i', str(src), '-an', '-vf', vf,
+    # No shot in an episode is longer than ~40 s, so trim the source first: this is
+    # what keeps normalising twenty-odd clips inside a sane runtime.
+    out = subprocess.run([FF, '-v', 'error', '-y', '-i', str(src), '-t', '40',
+                          '-an', '-vf', vf,
                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(crf),
-                          '-movflags', '+faststart', str(dst)],
+                          '-threads', '2', '-movflags', '+faststart', str(dst)],
                          capture_output=True, text=True, timeout=1800)
     if out.returncode:
         print(f'    normalise failed: {out.stderr[-200:]}', flush=True)
@@ -180,7 +183,7 @@ def resolve_slot(slot: dict, outdir: Path, preview_dir: Path) -> dict:
     seen: set[str] = set()
 
     for query in slot['queries']:
-        for hit in nasa_search(query, kind):
+        for hit in nasa_search(query, kind)[:4]:
             if hit['nasa_id'] in seen:
                 continue
             seen.add(hit['nasa_id'])
