@@ -161,10 +161,19 @@ def normalise(src: Path, dst: Path, size: str, crf: int = 20) -> bool:
     return dst.exists() and dst.stat().st_size > 50_000
 
 
-def previews(src: Path, outdir: Path, slot: str, duration: float) -> None:
+def previews(src: Path, outdir: Path, slot: str) -> None:
+    """Three QC frames from the *normalised* file (so 10/50/90 % are real positions).
+
+    Stills produce a single frame: seeking into a one-frame input yields nothing.
+    """
     outdir.mkdir(parents=True, exist_ok=True)
-    if duration <= 0:
-        duration = 1.0
+    if src.suffix.lower() in ('.jpg', '.jpeg', '.png'):
+        subprocess.run([FF, '-v', 'error', '-y', '-i', str(src), '-frames:v', '1',
+                        '-update', '1', '-vf', 'scale=480:-2',
+                        str(outdir / f'{slot}-1.jpg')],
+                       capture_output=True, text=True, timeout=300)
+        return
+    duration = probe(src).get('duration') or 1.0
     for i, frac in enumerate((0.1, 0.5, 0.9), start=1):
         t = max(0.0, min(duration * frac, max(0.0, duration - 0.1)))
         subprocess.run([FF, '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', str(src),
@@ -204,17 +213,21 @@ def resolve_slot(slot: dict, outdir: Path, preview_dir: Path) -> dict:
                 if info.get('duration', 0) < min_dur:
                     print(f"    reject: duration {info.get('duration')} < {min_dur}", flush=True)
                     continue
+                if info.get('duration', 0) > float(slot.get('max_dur', 1e9)):
+                    print(f"    reject: duration {info.get('duration')} > "
+                          f"{slot.get('max_dur')} (briefing/compilation risk)", flush=True)
+                    continue
             landscape = outdir / f"{slot['id']}.mp4"
             vertical = outdir / f"{slot['id']}-v.mp4"
             if kind == 'video':
                 if not normalise(tmp, landscape, '1920x1080'):
                     continue
                 normalise(tmp, vertical, '1080x1920', crf=22)
-                previews(landscape, preview_dir, slot['id'], info['duration'])
+                previews(landscape, preview_dir, slot['id'])
             else:
                 landscape = outdir / f"{slot['id']}.jpg"
                 shutil.copyfile(tmp, landscape)
-                previews(landscape, preview_dir, slot['id'], 0)
+                previews(landscape, preview_dir, slot['id'])
             tmp.unlink(missing_ok=True)
             return {
                 'slot': slot['id'], 'status': 'ok', 'kind': kind,
