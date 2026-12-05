@@ -57,7 +57,10 @@ jobs:
           fi
       - name: Fetch licensed B-roll
         if: ${{ inputs.fetch_broll }}
-        run: python scripts/fetch_broll.py --episode "$EPISODE" --slots "$EPISODE/slots.json"
+        continue-on-error: true
+        run: |
+          python scripts/fetch_broll.py --episode "$EPISODE" --slots "$EPISODE/slots.json" \
+            || echo "FETCH-STEP-FAILED (manifest may still contain per-slot errors)"
       - name: Render original explainers
         if: ${{ inputs.render_explainers }}
         run: python "$EPISODE/create_explainers.py"
@@ -89,7 +92,7 @@ jobs:
             echo "no manifest produced"
           fi
       - name: Commit previews and finals
-        if: ${{ inputs.commit }}
+        if: always() && ${{ inputs.commit }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
