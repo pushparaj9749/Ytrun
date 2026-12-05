@@ -206,9 +206,14 @@ def resolve_slot(slot: dict, outdir: Path, preview_dir: Path) -> dict:
             if not http_download(url, tmp):
                 continue
             info = probe(tmp)
-            if kind == 'image' and (info.get('width') or 0) < min_w:
-                print(f"    reject: width {info.get('width')} < {min_w}", flush=True)
-                continue
+            if kind == 'image':
+                iw, ih = info.get('width') or 0, info.get('height') or 0
+                if iw < min_w:
+                    print(f"    reject: width {iw} < {min_w}", flush=True)
+                    continue
+                if ih and (iw / ih > 3.2 or ih / iw > 3.2):
+                    print(f"    reject: extreme aspect {iw}x{ih}", flush=True)
+                    continue
             if kind == 'video':
                 if not info.get('width') or info['width'] < min_w:
                     print(f"    reject: width {info.get('width')} < {min_w}", flush=True)

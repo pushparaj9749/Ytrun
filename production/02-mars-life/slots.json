@@ -61,8 +61,9 @@
       "id": "mars-valleys",
       "kind": "image",
       "queries": [
-        "Mars valley networks",
-        "Mars channels"
+        "Mars valley",
+        "Mars canyon orbital",
+        "Mars channels orbital"
       ],
       "note": "dry river channels from orbit",
       "min_w": 480
@@ -100,9 +101,9 @@
       "id": "mars-closeup-rock",
       "kind": "image",
       "queries": [
-        "Mars rock",
-        "Mars boulder",
-        "Mars rock surface"
+        "Martian rock",
+        "Mars boulder surface",
+        "Mars rocks close up"
       ],
       "note": "rock texture plate",
       "min_w": 900
@@ -141,18 +142,20 @@
       "id": "rimfax",
       "kind": "image",
       "queries": [
-        "RIMFAX",
-        "Mars ground penetrating radar"
+        "Mars layered terrain",
+        "Mars strata",
+        "Mars crater layers"
       ],
-      "note": "radar instrument",
+      "note": "layered subsurface stand-in",
       "min_w": 700
     },
     {
       "id": "rover-instruments",
       "kind": "image",
       "queries": [
-        "SuperCam",
-        "Mastcam-Z"
+        "Perseverance Mastcam",
+        "Mastcam-Z image",
+        "Perseverance camera"
       ],
       "note": "science instruments",
       "min_w": 700
@@ -161,10 +164,11 @@
       "id": "mars-ancient-water",
       "kind": "image",
       "queries": [
-        "ancient Mars",
-        "Mars ocean artist concept"
+        "Valles Marineris",
+        "Mars canyon",
+        "Mars canyon orbital"
       ],
-      "note": "reconstruction of a wet Mars",
+      "note": "water-carved canyon terrain",
       "min_w": 900
     },
     {
@@ -181,10 +185,11 @@
       "id": "rover-drive",
       "kind": "image",
       "queries": [
-        "Mars rover wheel tracks",
-        "Perseverance wheel tracks"
+        "Mars rover wheel",
+        "Perseverance wheel Mars",
+        "Mars rover tracks"
       ],
-      "note": "rover tracks on the surface",
+      "note": "rover wheel / tracks",
       "min_w": 900
     },
     {
@@ -199,15 +204,13 @@
     },
     {
       "id": "atlas-launch",
-      "kind": "video",
+      "kind": "image",
       "queries": [
-        "Mars 2020 launch Atlas V",
-        "Atlas V Mars 2020",
-        "Perseverance launch"
+        "Atlas V launch",
+        "Mars 2020 launch",
+        "rocket launch Atlas V"
       ],
-      "note": "launch footage",
-      "min_dur": 4,
-      "max_dur": 400,
+      "note": "launch photograph",
       "min_w": 960
     },
     {
