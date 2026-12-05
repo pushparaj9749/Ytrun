@@ -1,0 +1,47 @@
+name: Publish episode to YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Must be exactly PUBLISH (fail-closed gate)
+        required: true
+      items:
+        description: Which renders to publish
+        required: true
+        default: all
+        type: choice
+        options: [all, long, shorts]
+      render_run_id:
+        description: Run id of the "Render episode" workflow that produced the finals
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download rendered finals from the render run
+        uses: actions/download-artifact@v4
+        with:
+          name: episode-renders
+          run-id: ${{ inputs.render_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .
+      - name: Show render sizes
+        run: |
+          ls -la production/02-mars-life/final/*.mp4 2>/dev/null || echo "NO FINALS DOWNLOADED"
+      - name: Publish (secrets via env only, never printed)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          AUTO_PUBLISH: 'false'
+        run: python scripts/publish_episode.py --confirm "${{ inputs.confirm }}" --items "${{ inputs.items }}"
