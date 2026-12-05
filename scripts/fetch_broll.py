@@ -270,4 +270,22 @@ def main() -> int:
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except BaseException:  # noqa: BLE001 - persist the traceback for offline debugging
+        import traceback
+        tb = traceback.format_exc()
+        print(tb, flush=True)
+        try:
+            Path(sys.argv[sys.argv.index('--episode') + 1]
+                 if '--episode' in sys.argv else 'production/02-mars-life') \
+                .joinpath('broll').mkdir(parents=True, exist_ok=True)
+            err = Path(sys.argv[sys.argv.index('--episode') + 1]
+                       if '--episode' in sys.argv else 'production/02-mars-life') \
+                / 'broll' / 'fetch-error.txt'
+            err.write_text(tb, encoding='utf-8')
+        except OSError:
+            pass
+        raise
