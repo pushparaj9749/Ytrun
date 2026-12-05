@@ -1,0 +1,163 @@
+{
+ "generated_at": "2026-12-05T19:42:09Z",
+ "source_policy": "NASA Image and Video Library. NASA media usage guidelines: NASA content is generally not subject to copyright in the United States and credit is requested. Third-party credited material is excluded where the metadata identifies a non-NASA centre.",
+ "slots": [
+  {
+   "slot": "cheeyava-falls",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "image"
+  },
+  {
+   "slot": "cheeyava-map",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "image"
+  },
+  {
+   "slot": "rover-selfie",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "image"
+  },
+  {
+   "slot": "rover-drive",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "rover-surface",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "mars-orbit",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "mars-valleys",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "mars-delta",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "mars-ancient-water",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "maven-solar-wind",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "mars-sunset",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "mars-surface-still",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "atlas-launch",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "rover-landing",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "rover-arm-drill",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "sample-tubes",
+   "status": "missing",
+   "kind": "video",
+   "queries": [
+    "Perseverance sample tubes",
+    "Mars sample tube titanium",
+    "Perseverance sample depot"
+   ]
+  },
+  {
+   "slot": "sample-depot",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "image"
+  },
+  {
+   "slot": "msr-concept",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "rimfax",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "mars-traverse",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "rover-instruments",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  },
+  {
+   "slot": "mars-closeup-rock",
+   "status": "error",
+   "error": "FileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'",
+   "traceback": "trun/scripts/fetch_broll.py\", line 77, in probe\n    out = subprocess.run([FFPROBE, '-v', 'error', '-print_format', 'json',\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/imageio_ffprobe/binaries/ffprobe-linux-x86_64-v9.0.2'\n",
+   "kind": "video"
+  }
+ ]
+}
