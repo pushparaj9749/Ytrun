@@ -23,9 +23,9 @@
    "id": "voyager-antenna-earth",
    "kind": "image",
    "queries": [
-    "Artist Concept of Voyager antenna pointing to Earth"
+    "Artist Concept of Voyager"
    ],
-   "note": "dish pointed at Earth (PIA04495, artist concept)",
+   "note": "PIA04495, artist concept of Voyager with its antenna pointing at Earth (3017x2494 orig)",
    "min_w": 1500
   },
   {
@@ -99,7 +99,7 @@
    "queries": [
     "Canberra Deep Space Communication Complex antenna"
    ],
-   "note": "the Canberra dish that locked on to the carrier on 14 Nov",
+   "note": "PIA26147, the six Madrid DSN antennas arrayed to receive Voyager 1 (20 Apr 2024); the burned-in credit names Madrid, so nothing on screen claims Canberra",
    "min_w": 1200
   },
   {
@@ -115,10 +115,11 @@
    "id": "earth-from-voyager",
    "kind": "image",
    "queries": [
+    "Crescent-shaped Earth and Moon",
     "Voyager 1 Earth Moon 1977"
    ],
-   "note": "Earth and Moon photographed by Voyager 1 (1977)",
-   "min_w": 900
+   "note": "PIA01967, the first picture of Earth and Moon together, taken by Voyager 1 on 18 Sep 1977; only 565x790 exists, so min_w is 500 and the shot is labelled ARCHIVAL 1977",
+   "min_w": 500
   }
  ]
 }
