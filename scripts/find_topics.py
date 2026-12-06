@@ -344,16 +344,40 @@ def parse_search_page(html, debug=None):
     return out
 
 
-def parse_channel_page(html):
-    """richItemRenderer entries of a channel /videos tab -> [(video_id, views, age_days)]."""
+def parse_channel_page(html, debug=None):
+    """richItemRenderer entries of a channel /videos tab -> [(video_id, views, age_days)].
+
+    Newer channel tabs render some items as lockupViewModel; those carry the view text in
+    metadata rows, which the second pass below reads.
+    """
     data = initial_data(html)
     if data is None:
         return None
     out = []
+    kinds = {}
     for item in _walk(data, 'richItemRenderer'):
-        vr = (item.get('content') or {}).get('videoRenderer') or {}
-        out.append((vr.get('videoId'), parse_view_text(_text(vr, 'viewCountText')),
-                    parse_age_text(_text(vr, 'publishedTimeText'))))
+        content = item.get('content') or {}
+        kind = next(iter(content), '')
+        kinds[kind] = kinds.get(kind, 0) + 1
+        if kind == 'videoRenderer':
+            vr = content['videoRenderer']
+            out.append((vr.get('videoId'), parse_view_text(_text(vr, 'viewCountText')),
+                        parse_age_text(_text(vr, 'publishedTimeText'))))
+        elif kind == 'lockupViewModel':
+            lv = content['lockupViewModel']
+            vid = (lv.get('contentId') or '')
+            views = None
+            for row in _walk(lv, 'metadataRows') or []:
+                for cell in row:
+                    for part in (cell.get('contents') or []):
+                        for attr in (part.get('attributes') or {}), part:
+                            txt = attr.get('simpleText') if isinstance(attr, dict) else ''
+                            if isinstance(txt, str) and 'view' in txt.lower():
+                                views = parse_view_text(txt)
+            out.append((vid, views, None))
+    if debug is not None:
+        debug.append({'kinds': kinds, 'rows': len(out),
+                      'with_views': sum(1 for r in out if r[1] is not None)})
     return out
 
 
@@ -412,7 +436,9 @@ class PageSource:
         return None   # counts and lengths already came from the results page
 
     def channel_normal(self, channel_id, cfg, exclude=frozenset()):
-        rows = parse_channel_page(self._get(f'https://www.youtube.com/channel/{channel_id}/videos?hl=en'))
+        dbg = {}
+        rows = parse_channel_page(self._get(f'https://www.youtube.com/channel/{channel_id}/videos?hl=en'), [dbg])
+        self.channel_debug = getattr(self, 'channel_debug', [])[:4] + [dict(dbg, channel=channel_id)]
         if rows is None:
             return None
         views = [v for vid, v, _ in rows if vid not in exclude and v is not None]
@@ -538,6 +564,7 @@ def scan(cfg, source, now, queries=None):
                       'budget_units': getattr(source, 'budget', 0)},
             'errors': errors, 'candidates_seen': len(cands), 'candidates_kept': len(kept),
             'skipped': skipped, 'debug': getattr(source, 'debug', [])[:3],
+            'channel_debug': getattr(source, 'channel_debug', []),
             'channels_measured': len(channels), 'outliers': results}
 
 
@@ -628,8 +655,10 @@ def main(argv=None):
     for e in result['errors']:
         print('  WARN', e)
     if not result['outliers']:
-        for d in result.get('debug', []):
-            print('  DEBUG', json.dumps(d, ensure_ascii=False))
+        for d in result.get('debug', [])[:1]:
+            print('  DEBUG', json.dumps(d, ensure_ascii=False)[:300])
+        for d in result.get('channel_debug', [])[:4]:
+            print('  CHANNEL', json.dumps(d, ensure_ascii=False))
     return 0
 
 
