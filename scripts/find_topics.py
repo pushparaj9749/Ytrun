@@ -315,16 +315,22 @@ def _text(node, *path):
     return str(cur or '')
 
 
-def parse_search_page(html):
-    """videoRenderer entries of a results page -> candidate dicts with counts."""
+def parse_search_page(html, debug=None):
+    """videoRenderer entries of a results page -> candidate dicts with counts.
+
+    When `debug` is a list, the first raw renderer (truncated) and the parse tally are
+    appended to it, so a run that keeps nothing still shows why in its committed log.
+    """
     data = initial_data(html)
     if data is None:
         return None
     out = []
-    for vr in _walk(data, 'videoRenderer'):
+    renderers = [vr for vr in _walk(data, 'videoRenderer') if vr.get('videoId')]
+    if debug is not None:
+        debug.append({'renderers': len(renderers),
+                      'sample': json.dumps(renderers[0], ensure_ascii=False)[:900] if renderers else ''})
+    for vr in renderers:
         vid = vr.get('videoId')
-        if not vid:
-            continue
         runs = (vr.get('ownerText') or {}).get('runs') or [{}]
         browse = ((runs[0].get('navigationEndpoint') or {}).get('browseEndpoint')) or {}
         title = _text(vr, 'title', 'runs') or _text(vr, 'title')
@@ -370,6 +376,7 @@ class PageSource:
     def __init__(self, fetch=None):
         self.fetch = fetch or _fetch_text
         self.calls = 0
+        self.debug = []
 
     def _get(self, url):
         self.calls += 1
@@ -383,9 +390,12 @@ class PageSource:
         sp = 'EgIYAQ%3D%3D' if query.get('kind') == 'short' else 'EgIIAw%3D%3D'
         url = ('https://www.youtube.com/results?search_query=' + urllib.parse.quote(query['q'])
                + '&sp=' + sp + '&gl=' + cfg.get('region', 'IN') + '&hl=en')
-        found = parse_search_page(self._get(url))
+        found = parse_search_page(self._get(url), self.debug)
         if found is None:
             raise RuntimeError('results page had no ytInitialData for ' + query['q'])
+        if found:
+            self.debug[-1]['query'] = query['q']
+            self.debug[-1]['with_views'] = sum(1 for c in found if c.get('views') is not None)
         now = dt.datetime.now(dt.timezone.utc)
         lookback = float(cfg.get('lookback_days', 7))
         kept = []
@@ -527,6 +537,7 @@ def scan(cfg, source, now, queries=None):
             'quota': {'used_units': getattr(source, 'used', 0), 'calls': getattr(source, 'calls', 0),
                       'budget_units': getattr(source, 'budget', 0)},
             'errors': errors, 'candidates_seen': len(cands), 'candidates_kept': len(kept),
+            'skipped': skipped, 'debug': getattr(source, 'debug', [])[:3],
             'channels_measured': len(channels), 'outliers': results}
 
 
@@ -549,6 +560,12 @@ def render_markdown(result, cfg):
                      f"displayed (rounded), not exact."), '']
     if result['errors']:
         lines += ['## API errors', ''] + [f'- {e}' for e in result['errors']] + ['']
+    if not result['outliers'] and result.get('skipped'):
+        reasons = {}
+        for why in result['skipped'].values():
+            reasons[why.split(':')[0]] = reasons.get(why.split(':')[0], 0) + 1
+        lines += ['## Why nothing passed', '',
+                  ', '.join(f'{k}: {v}' for k, v in sorted(reasons.items(), key=lambda kv: -kv[1])), '']
     lines += ['How to use: read `brand/raazverse.md` first. Pick one row that passes the topic '
               'filters, check the channel has no upload on it yet, then start `research.md` with '
               'the row copied at the top. Copy the topic and the shape, never the footage.', '',
@@ -610,6 +627,9 @@ def main(argv=None):
               f"{r['title'][:70]}")
     for e in result['errors']:
         print('  WARN', e)
+    if not result['outliers']:
+        for d in result.get('debug', []):
+            print('  DEBUG', json.dumps(d, ensure_ascii=False))
     return 0
 
 
