@@ -371,20 +371,31 @@ def parse_channel_page(html, debug=None):
                         parse_age_text(_text(vr, 'publishedTimeText'))))
         elif kind == 'lockupViewModel':
             lv = content['lockupViewModel']
-            vid = (lv.get('contentId') or '')
+            vid = lv.get('contentId') or ''
             views = None
-            for row in _walk(lv, 'metadataRows') or []:
-                for cell in row:
-                    for part in (cell.get('contents') or []):
-                        for attr in (part.get('attributes') or {}), part:
-                            txt = attr.get('simpleText') if isinstance(attr, dict) else ''
-                            if isinstance(txt, str) and 'view' in txt.lower():
-                                views = parse_view_text(txt)
+            for txt in _strings(lv):            # any text node mentioning views
+                if 'view' in txt.lower():
+                    views = parse_view_text(txt)
+                    if views is not None:
+                        break
             out.append((vid, views, None))
     if debug is not None:
-        debug.append({'kinds': kinds, 'rows': len(out),
+        debug.update({'kinds': kinds, 'rows': len(out),
                       'with_views': sum(1 for r in out if r[1] is not None)})
     return out
+
+
+def _strings(node):
+    """Every plain string inside a nested JSON tree, in document order."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in ('simpleText', 'text', 'content') and isinstance(v, str):
+                yield v
+            else:
+                yield from _strings(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _strings(v)
 
 
 def _fetch_text(method, url, data=None, headers=None, timeout=60):
@@ -442,10 +453,10 @@ class PageSource:
         return None   # counts and lengths already came from the results page
 
     def channel_normal(self, channel_id, cfg, exclude=frozenset()):
-        dbg = {}
+        dbg = {'channel': channel_id}
         url = f'https://www.youtube.com/channel/{channel_id}/videos?hl=en'
-        rows = parse_channel_page(self._get(url), [dbg])
-        self.channel_debug = getattr(self, 'channel_debug', [])[:4] + [dict(dbg, channel=channel_id)]
+        rows = parse_channel_page(self._get(url), dbg)
+        self.channel_debug = (getattr(self, 'channel_debug', []) + [dbg])[-5:]
         if rows is None:
             return None
         views = [v for vid, v, _ in rows if vid not in exclude and v is not None]
@@ -662,10 +673,8 @@ def main(argv=None):
     for e in result['errors']:
         print('  WARN', e)
     if not result['outliers']:
-        for d in result.get('debug', [])[:1]:
-            print('  DEBUG', json.dumps(d, ensure_ascii=False)[:300])
-        for d in result.get('channel_debug', [])[:4]:
-            print('  CHANNEL', json.dumps(d, ensure_ascii=False))
+        for d in result.get('channel_debug', [])[:5]:
+            print('  CHANNEL', json.dumps(d, ensure_ascii=False)[:400])
     return 0
 
 
