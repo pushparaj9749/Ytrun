@@ -13,6 +13,7 @@ over a blurred, scaled copy of the same frame.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -219,7 +220,7 @@ def build_short(spec: dict, text: str) -> Path:
                 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'])
     st = json.loads(r.stderr[r.stderr.rfind('{'):r.stderr.rfind('}') + 1])
 
-    ass = write_captions(key, text, total)
+    ass = write_captions(key, text, total, voice)
     ln = ('loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:'
           'measured_LRA={input_lra}:measured_thresh={input_thresh}:'
           'offset={target_offset}:linear=true').format(**st)
@@ -242,7 +243,42 @@ def build_short(spec: dict, text: str) -> Path:
     return out
 
 
-def write_captions(key: str, text: str, total: float) -> Path:
+def try_aligned_captions(key: str, text: str, total: float, voice):
+    """Word-timed captions for the Short's own voice track; None -> the estimate below."""
+    if voice is None or os.environ.get('CAPTIONS') == 'estimated':
+        return None
+    try:
+        sys.path.insert(0, str(ROOT.parents[1] / 'scripts'))
+        import align_captions as AC  # noqa: E402
+        languages = ('en', 'hi') if os.environ.get('WHISPER_LANGUAGE', 'auto') == 'auto' \
+            else (os.environ['WHISPER_LANGUAGE'],)
+        best = None
+        for lang in languages:
+            res = AC.align_audio(voice, text, total,
+                                 AC.load_transcriber(os.environ.get('WHISPER_MODEL', 'small'), lang),
+                                 AC.MIN_COVERAGE)
+            if best is None or res['coverage'] > best['coverage']:
+                best = dict(res, language=lang)
+            if res['ok']:
+                break
+        if not best['ok']:
+            print(f'  captions: alignment coverage {best["coverage"]:.0%} below '
+                  f'{AC.MIN_COVERAGE:.0%} -> estimate', flush=True)
+            return None
+        out = ROOT / 'captions' / f'{key}-ALIGNED.ass'
+        AC.write_ass(best['cues'], out, 'short')
+        print(f'  captions: word-timed, coverage {best["coverage"]:.0%} '
+              f'({best["anchors"]}/{best["tokens"]} tokens, {best["language"]})', flush=True)
+        return out
+    except Exception as exc:  # noqa: BLE001
+        print('  captions: alignment unavailable -> estimate;', exc, flush=True)
+        return None
+
+
+def write_captions(key: str, text: str, total: float, voice=None) -> Path:
+    aligned = try_aligned_captions(key, text, total, voice)
+    if aligned:
+        return aligned
     sents = RL.split_sentences(text)
     weights = [max(6, len(s)) for s in sents]
     wsum = sum(weights)

@@ -353,8 +353,41 @@ def build_audio(voices: list[Path], durs: list[float], total: float) -> Path:
 
 
 # ------------------------------------------------------------------ captions
-def build_captions(durs: list[float], total: float) -> Path:
+CAPTIONS_SOURCE = {'value': 'estimated'}
+
+
+def aligned_captions(texts: list[str], voice_durs: list[float]):
+    """Word-timed captions, used only when made from this exact script and audio.
+
+    `scripts/align_captions.py` writes long-ALIGNED.ass plus a report carrying the hash of
+    the narration texts and voice durations. A stale or weak alignment is ignored and the
+    estimate below is used instead, so the render never silently drifts from the audio.
+    """
+    rep = ROOT / 'captions' / 'long-ALIGNED.json'
+    ass = ROOT / 'captions' / 'long-ALIGNED.ass'
+    if os.environ.get('CAPTIONS') == 'estimated' or not (rep.exists() and ass.exists()):
+        return None
+    try:
+        report = json.loads(rep.read_text(encoding='utf-8'))
+        sys.path.insert(0, str(ROOT.parents[1] / 'scripts'))
+        import align_captions as AC  # noqa: E402
+        if report.get('ok') and report.get('episode_hash') == AC.episode_hash(texts, voice_durs):
+            print(f"  captions: word-timed, {report['aligned_scenes']}/{report['scenes']} scenes "
+                  f"aligned, coverage {report['overall_coverage']:.0%}", flush=True)
+            return ass
+        print('  captions: aligned file is stale (script or voice changed) -> estimate', flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print('  captions: aligned file unusable ->', exc, flush=True)
+    return None
+
+
+def build_captions(durs: list[float], total: float, voice_durs: list[float] | None = None) -> Path:
     texts = narration_texts()
+    if voice_durs:
+        aligned = aligned_captions(texts, voice_durs)
+        if aligned:
+            CAPTIONS_SOURCE['value'] = 'aligned'
+            return aligned
     cues = []
     clock = 0.0
     for i, d in enumerate(durs):
@@ -429,7 +462,7 @@ def main() -> int:
     run([FF, '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst),
          '-c', 'copy', '-movflags', '+faststart', str(base)])
 
-    ass = build_captions(scene_durs, total)
+    ass = build_captions(scene_durs, total, voice_durs)
     mix, st = build_audio([VOICE / s['voice'] for s in scenes], scene_durs, total)
     ln = ('loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:'
           'measured_LRA={input_lra}:measured_thresh={input_thresh}:'
@@ -452,7 +485,7 @@ def main() -> int:
              'ebur128=peak=true', '-f', 'null', '-'])
     print(r.stderr[r.stderr.rfind('Summary:'):][:260], flush=True)
     report = {'total': total, 'scene_durs': scene_durs, 'missing_slots': MISSING,
-              'size': OUT.stat().st_size}
+              'captions': CAPTIONS_SOURCE['value'], 'size': OUT.stat().st_size}
     (ROOT / 'final' / 'render-report.json').write_text(
         json.dumps(report, indent=1), encoding='utf-8')
     print('MISSING SLOTS:', MISSING or 'none', flush=True)

@@ -1,5 +1,9 @@
 # Production workflow and contracts
 
+The end-to-end operating procedure (daily outlier scan, page brain, word-timed captions,
+gates, cadence, ask-first ladder) is `docs/FACTORY-SOP.md`. The page memory every episode
+reads and updates is `brand/raazverse.md`; the niche the daily scan covers is `brand/topics.json`.
+
 ## Research before writing
 
 1. Select a question. Search primary papers, NASA, universities, museums or archives appropriate to it. Record URLs, access date, institution and specific supporting notes; prefer independent sources and check exact definitions, dates, units and context. The toolkit is deliberately offline; perform research manually, and check links/content yourself.
