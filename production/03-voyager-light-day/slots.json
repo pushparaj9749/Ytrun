@@ -25,8 +25,9 @@
    "queries": [
     "Artist Concept of Voyager"
    ],
-   "note": "PIA04495, artist concept of Voyager with its antenna pointing at Earth (3017x2494 orig)",
-   "min_w": 1500
+   "note": "pinned to PIA04495 'Artist Concept of Voyager' - NASA describes it as the spacecraft with its antenna pointing to Earth (3017x2494 orig). Pinned because a plain title search returned PIA22921, which is a diagram of Voyager 2, and the wrong spacecraft must not stand in for the one the narration is about",
+   "min_w": 1500,
+   "nasa_id": "PIA04495"
   },
   {
    "id": "dsn-dish",
@@ -90,7 +91,7 @@
    "queries": [
     "Voyager 1 Saturn rings 1980"
    ],
-   "note": "Voyager 1 photo of Saturn, Nov 1980 (ARC-1980-AC80-7003); spare for the 49-year montage",
+   "note": "8109363, MSFC 'Space Science' graphic of Voyager 1's November 1980 Saturn pass (Saturn, Dione, Tethys, Mimas, Enceladus, Rhea, Titan); spare for the 49-year montage",
    "min_w": 1000
   },
   {

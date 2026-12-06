@@ -103,8 +103,12 @@ def probe(path: Path) -> dict:
     return info
 
 
-def nasa_search(query: str, media_type: str, page_size: int = 12) -> list[dict]:
-    url = f'{API}?{urllib.parse.urlencode({"q": query, "media_type": media_type, "page_size": page_size})}'
+def nasa_search(query: str = '', media_type: str = 'image', page_size: int = 12,
+                nasa_id: str = '') -> list[dict]:
+    """Search the library, or look one item up by id when `nasa_id` is given."""
+    params = {'media_type': media_type, 'page_size': page_size}
+    params['nasa_id' if nasa_id else 'q'] = nasa_id or query
+    url = f'{API}?{urllib.parse.urlencode(params)}'
     try:
         data = http_json(url)
     except Exception as exc:  # noqa: BLE001 - network layer, reported not raised
@@ -200,8 +204,14 @@ def resolve_slot(slot: dict, outdir: Path, preview_dir: Path) -> dict:
     raw.mkdir(parents=True, exist_ok=True)
     seen: set[str] = set()
 
-    for query in slot['queries']:
-        for hit in nasa_search(query, kind)[:4]:
+    # A slot may pin one exact item. Relevance ordering is not stable: searching
+    # "Artist Concept of Voyager" once returned a diagram of Voyager 2, and the wrong
+    # spacecraft must never stand in for the one the narration is about.
+    attempts = [(slot['nasa_id'], True)] if slot.get('nasa_id') else []
+    attempts += [(q, False) for q in slot['queries']]
+    for query, exact in attempts:
+        hits = nasa_search(nasa_id=query, media_type=kind)[:1] if exact else nasa_search(query, kind)[:4]
+        for hit in hits:
             if hit['nasa_id'] in seen:
                 continue
             seen.add(hit['nasa_id'])
