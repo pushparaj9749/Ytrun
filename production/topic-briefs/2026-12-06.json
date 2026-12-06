@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T05:17:42Z",
+ "generated_at": "2026-12-06T05:18:30Z",
  "date": "2026-12-06",
  "source": "page",
  "config": {
@@ -29,53 +29,65 @@
  ],
  "quota": {
   "used_units": 0,
-  "calls": 27,
+  "calls": 26,
   "budget_units": 0
  },
  "errors": [],
- "candidates_seen": 100,
- "candidates_kept": 16,
+ "candidates_seen": 120,
+ "candidates_kept": 15,
  "skipped": {
   "QsHQxRlBy6Y": "longer than max_duration_s",
   "kcUktUz_rxU": "longer than max_duration_s",
-  "RDlLN7ZPDlw": "longer than max_duration_s",
-  "mSbrk_Fd9ZU": "excluded term: movie",
   "4VvgZjTwVsk": "below views_min",
   "gHKUpvu1fFI": "longer than max_duration_s",
+  "RDlLN7ZPDlw": "longer than max_duration_s",
+  "mSbrk_Fd9ZU": "excluded term: movie",
+  "a58b79jyRY8": "below views_min",
+  "P9PidxIp6sQ": "below views_min",
   "oSFU8uVmWTQ": "below views_min",
-  "ZUbW8UdEF5A": "below views_min",
-  "yL1JchfWNvk": "below views_min",
-  "xGDdl4XCljY": "below views_min",
-  "TS4Q6Kq6XPg": "below views_min",
+  "BVm2_EaKaoE": "below views_min",
   "b8YWnic-dkA": "longer than max_duration_s",
   "46glhQI9DFw": "longer than max_duration_s",
   "74nvGNBHB80": "longer than max_duration_s",
   "w3nCdRp_CQs": "below views_min",
-  "PK1FnxnT_cI": "below views_min",
+  "ZT4LIk0IW0Q": "longer than max_duration_s",
   "ZNV8k4pbm-s": "below views_min",
+  "PK1FnxnT_cI": "below views_min",
   "U-5wKnQMdow": "below views_min",
   "VmuOLD-cJZY": "below views_min",
   "aZe-Ymrxtvk": "below views_min",
-  "bsiBLr06v3s": "longer than max_duration_s",
+  "SV82szSr3ow": "longer than max_duration_s",
+  "5o6sJmzqT98": "longer than max_duration_s",
+  "rGFpHBjJz5I": "longer than max_duration_s",
+  "NrBJI3IH-RY": "below views_min",
+  "jZbvM5Q9aFI": "longer than max_duration_s",
+  "091hp3bEqEs": "longer than max_duration_s",
+  "z9HiqICQ7eI": "below views_min",
+  "lNR1OtvWDYI": "below views_min",
+  "y2TumaGIEDc": "below views_min",
+  "QcX5_lNLhsU": "below views_min",
   "3RfhFEPynUU": "below views_min",
-  "APERDrsj7yQ": "below views_min",
+  "dhK18yIR3qk": "below views_min",
+  "GMecGPThtG8": "below views_min",
+  "FfdCTIy-hvE": "below views_min",
   "-PBDP0Vee4c": "below views_min",
-  "EQuwLgh1GqA": "below views_min",
+  "APERDrsj7yQ": "below views_min",
+  "1zVUZowUX1A": "below views_min",
   "j9SL5DC8ZqU": "longer than max_duration_s",
   "8Vk_bHD_eCo": "longer than max_duration_s",
   "_1E8U8zaNgY": "below views_min",
   "AkrwrEspMhY": "below views_min",
-  "otVNtOY-sc4": "below views_min",
   "JthnIPa-1YE": "below views_min",
+  "otVNtOY-sc4": "below views_min",
+  "kgcT9bgPz_A": "below views_min",
   "iDYBeYwej7E": "below views_min",
   "pZZLn1lR9nE": "below views_min",
-  "kgcT9bgPz_A": "below views_min",
   "IQASzc-Mlgo": "below views_min",
   "33lDjPr4l5s": "excluded term: movie",
   "HQglEzAKbLw": "longer than max_duration_s",
   "pTRDSb8G1cs": "below views_min",
-  "aSHEX70qnhA": "excluded term: podcast",
   "U5K-D0tFOHU": "below views_min",
+  "aSHEX70qnhA": "excluded term: podcast",
   "oRAr-TjGE20": "below views_min",
   "Q6nngDogOgg": "below views_min",
   "KIIKmqeRP_s": "below views_min",
@@ -85,20 +97,20 @@
   "M5tG61RnUXM": "below views_min",
   "rYGsA6OuB-c": "excluded term: movie",
   "7wgOlCNzXhs": "longer than max_duration_s",
-  "owAM_1r3cnk": "longer than max_duration_s",
-  "f7K7aO-Jqlo": "longer than max_duration_s",
   "ERcnDtbHP4o": "longer than max_duration_s",
-  "QcX5_lNLhsU": "below views_min",
-  "rlSTVf0ajNg": "longer than max_duration_s",
-  "eCMOF0K1t7c": "below views_min",
-  "rzx1g6WFPdI": "excluded term: movie",
+  "f7K7aO-Jqlo": "longer than max_duration_s",
+  "owAM_1r3cnk": "longer than max_duration_s",
   "s0jvX0V_Tbw": "excluded term: podcast",
-  "W5gJFuCco_0": "below views_min",
-  "4w-yfFg_JiQ": "excluded term: movie",
   "tSjXvgxYLPk": "excluded term: movie",
-  "H0X8ZwNKUOk": "below views_min",
-  "LBDY4oY2AYE": "excluded term: movie",
+  "rlSTVf0ajNg": "longer than max_duration_s",
+  "rzx1g6WFPdI": "excluded term: movie",
+  "70hP2Hw1ns4": "below views_min",
   "xfocsLRpDZo": "below views_min",
+  "RdlrfNmmRSg": "longer than max_duration_s",
+  "LBDY4oY2AYE": "excluded term: movie",
+  "4w-yfFg_JiQ": "excluded term: movie",
+  "JOu4EBTFbUs": "excluded term: movie",
+  "0dzFRVOlQ2U": "below views_min",
   "4JudJYuf6aI": "excluded term: movie",
   "QOZtKAIZiww": "below views_min",
   "ekj2P4Q1bw0": "below views_min",
@@ -107,44 +119,68 @@
   "kfZBJ86vPa4": "longer than max_duration_s",
   "PX4GiV-cU24": "longer than max_duration_s",
   "gbsaQACYgeo": "below views_min",
-  "zMu1i-TvKYg": "below views_min",
-  "ZT4LIk0IW0Q": "longer than max_duration_s",
   "uUwhQ2OKRLI": "below views_min",
-  "4gDtZ_7g9CM": "below views_min",
+  "DFJxSq2s6aU": "below views_min",
+  "uJL9_rgWHNc": "below views_min",
+  "zMu1i-TvKYg": "below views_min",
   "EzZHE6jiGMo": "below views_min",
+  "Hxk8pTWURNw": "longer than max_duration_s",
+  "2mNGHQAg27g": "below views_min",
+  "4gDtZ_7g9CM": "below views_min",
   "ujInHXNUtLY": "longer than max_duration_s",
-  "rXXZHCcpRDQ": "below views_min",
   "mRBLr-fxI90": "below views_min",
-  "FUQfHJ9ku2Q": "below views_min",
-  "VmOBsMmRERE": "below views_min",
-  "dUkxSPePoEE": "longer than max_duration_s",
+  "SOp_16yX_Hw": "below views_min",
+  "Vd47TJQvjQE": "longer than max_duration_s",
+  "rXXZHCcpRDQ": "below views_min",
+  "fMPRztFowT0": "longer than max_duration_s",
+  "2rPCiHDswXs": "below views_min",
   "u3OJ1ujo1rw": "below views_min",
+  "FUQfHJ9ku2Q": "below views_min",
+  "xbEq5vELFB8": "below views_min",
+  "dUkxSPePoEE": "longer than max_duration_s",
+  "bkLJZhNfdig": "longer than max_duration_s",
+  "VmOBsMmRERE": "below views_min",
   "H342H_bM6Lc": "below views_min"
  },
  "debug": [
   {
-   "renderers": 9,
-   "sample": "{\"videoId\": \"QsHQxRlBy6Y\", \"thumbnail\": {\"thumbnails\": [{\"url\": \"https://i.ytimg.com/vi/QsHQxRlBy6Y/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDajkPvt517or2HmmCUcr0dF_rV2g&usqp=CBQ\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/QsHQxRlBy6Y/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAaBHuWOsP-ig_Dhqm4M1VnEdjn3Q&usqp=CBQ\", \"width\": 720, \"height\": 404}]}, \"title\": {\"runs\": [{\"text\": \"Something Weird is Happening Inside Earth | Dhruv Rathee\"}], \"accessibility\": {\"accessibilityData\": {\"label\": \"Something Weird is Happening Inside Earth | Dhruv Rathee 22 minutes\"}}}, \"longBylineText\": {\"runs\": [{\"text\": \"Dhruv Rathee\", \"navigationEndpoint\": {\"clickTrackingParams\": \"CM4CENwwGAAiEwjF7svUg76YAxUYE5EBHXrEDCHKAQRb0LeN\", \"commandMetadata\": {\"webCommandMetadata\": {\"url\": \"/@dhruvrathee\", \"webPageType\": \"WEB_PAGE_TYPE_CHANNEL\",",
+   "renderers": 11,
+   "sample": "{\"videoId\": \"QsHQxRlBy6Y\", \"thumbnail\": {\"thumbnails\": [{\"url\": \"https://i.ytimg.com/vi/QsHQxRlBy6Y/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDajkPvt517or2HmmCUcr0dF_rV2g\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/QsHQxRlBy6Y/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAaBHuWOsP-ig_Dhqm4M1VnEdjn3Q\", \"width\": 720, \"height\": 404}]}, \"title\": {\"runs\": [{\"text\": \"Something Weird is Happening Inside Earth | Dhruv Rathee\"}], \"accessibility\": {\"accessibilityData\": {\"label\": \"Something Weird is Happening Inside Earth | Dhruv Rathee 22 minutes\"}}}, \"longBylineText\": {\"runs\": [{\"text\": \"Dhruv Rathee\", \"navigationEndpoint\": {\"clickTrackingParams\": \"CNMCENwwGAAiEwiLwZjrg76YAxXC-84AHfWOMubKAQQoDH5U\", \"commandMetadata\": {\"webCommandMetadata\": {\"url\": \"/@dhruvrathee\", \"webPageType\": \"WEB_PAGE_TYPE_CHANNEL\", \"rootVe\": 3611, \"",
    "query": "space mystery hindi",
-   "with_views": 9
+   "with_views": 11
   },
   {
-   "renderers": 7,
-   "sample": "{\"videoId\": \"V-K28nItT14\", \"thumbnail\": {\"thumbnails\": [{\"url\": \"https://i.ytimg.com/vi/V-K28nItT14/hq720.jpg?sqp=-oaymwEgCOgCEMoBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLCzSkUlEUvMj9okM-JrthI0X_2jUg\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/V-K28nItT14/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLCPLza_On2ip7bcPWo_VWNHk1rAQg\", \"width\": 720, \"height\": 404}]}, \"title\": {\"runs\": [{\"text\": \"Voyager 1: NASA ने रचा इतिहास! 2,590 करोड़ KM दूर, अब सिग्नल पहुंचने में 24 घंटे!\"}], \"accessibility\": {\"accessibilityData\": {\"label\": \"Voyager 1: NASA ने रचा इतिहास! 2,590 करोड़ KM दूर, अब सिग्नल पहुंचने में 24 घंटे! 10 minutes, 47 seconds\"}}}, \"longBylineText\": {\"runs\": [{\"text\": \"TV9 Bharatvarsh\", \"navigationEndpoint\": {\"clickTrackingParams\": \"CIYCENwwGAEiEwi8-_LUg76YAxVqEpEBHZlGM-PKAQQ11kbJ\", \"commandMetadata\": {\"webCommandMetadata\": {\"url\": \"",
-   "query": "nasa discovery hindi",
-   "with_views": 7
+   "renderers": 0,
+   "sample": ""
   },
   {
-   "renderers": 9,
-   "sample": "{\"videoId\": \"b8YWnic-dkA\", \"thumbnail\": {\"thumbnails\": [{\"url\": \"https://i.ytimg.com/vi/b8YWnic-dkA/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAMkAWv1sONN0I9CbIouNOdv13JDQ\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/b8YWnic-dkA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCLQtLMTjZR9ugE3RRnpCWFXAs9zA\", \"width\": 720, \"height\": 404}]}, \"title\": {\"runs\": [{\"text\": \"Scientists Found a Planet Near a Black hole (Sleep Special)\"}], \"accessibility\": {\"accessibilityData\": {\"label\": \"Scientists Found a Planet Near a Black hole (Sleep Special) 45 minutes\"}}}, \"longBylineText\": {\"runs\": [{\"text\": \"Kaushik Bhattacharjee Extra\", \"navigationEndpoint\": {\"clickTrackingParams\": \"CMkBENwwGAAiEwjP8pnVg76YAxUzSCsDHXHhAI3KAQSv8Iqd\", \"commandMetadata\": {\"webCommandMetadata\": {\"url\": \"/@KaushikBhattacharjeeExtra\", \"webPageType\": \"WEB_PA",
+   "renderers": 10,
+   "sample": "{\"videoId\": \"b8YWnic-dkA\", \"thumbnail\": {\"thumbnails\": [{\"url\": \"https://i.ytimg.com/vi/b8YWnic-dkA/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAMkAWv1sONN0I9CbIouNOdv13JDQ\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/b8YWnic-dkA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCLQtLMTjZR9ugE3RRnpCWFXAs9zA\", \"width\": 720, \"height\": 404}]}, \"title\": {\"runs\": [{\"text\": \"Scientists Found a Planet Near a Black hole (Sleep Special)\"}], \"accessibility\": {\"accessibilityData\": {\"label\": \"Scientists Found a Planet Near a Black hole (Sleep Special) 45 minutes\"}}}, \"longBylineText\": {\"runs\": [{\"text\": \"Kaushik Bhattacharjee Extra\", \"navigationEndpoint\": {\"clickTrackingParams\": \"COgBENwwGAAiEwjJ89zrg76YAxVUTisDHcNAONPKAQTgEO22\", \"commandMetadata\": {\"webCommandMetadata\": {\"url\": \"/@KaushikBhattacharjeeExtra\", \"webPageType\": \"WEB_PA",
    "query": "black hole hindi",
-   "with_views": 9
+   "with_views": 10
   }
  ],
  "channel_debug": [
   {
+   "channel": "UCIplaY7Mxw_fgY1HnQLPuOg",
+   "lockup_sample": "{\"metadata\": {\"lockupMetadataViewModel\": {\"title\": {\"content\": \"Zodiac -  Most Brutal Unsolved Mystery Real Story | Crime Stories in Hindi | The Crime Show E65🔥🔥\"}, \"metadata\": {\"contentMetadataViewModel\": {\"metadataRows\": [{\"metadataParts\": [{\"text\": {\"content\": \"60K\"}, \"accessibilityLabel\": \"60K views\", \"leadingIcon\": {\"name\": \"PLAY_ARROW_OUTLINED\", \"height\": 12, \"width\": 12}}, {\"text\": {\"content\": \"1 day ago\"}, \"accessibilityLabel\": \"1 day ago\"}]}], \"delimiter\": \" \"}}, \"menuButton\": {\"buttonViewModel\": {\"iconName\": \"MORE_VERT\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO8CEPBbIhMI28jI74O-mAMVUAfWAB3iUB1tygEEGxGEbQ==\", \"showSheetCommand\": {\"panelLoadingStrategy\": {\"inlineContent\": {\"sheetViewModel\": {\"content\": {\"listViewModel\": {\"listItems\": [{\"listItemViewModel\": {\"title\": {\"content\": \"Add to queue\"}, \"leadingImage\": {\"sources\": [{\"clientResource\": {\"imageName\": \"ADD_TO_QUEUE_TAIL\"}}]}, \"rendererContext\": {\"loggingContext\": {\"loggingDirectives\": {\"trackingParams\": \"CPMCEP6YBBgAIhMI28jI74O-mAMVUAfWAB3iUB1t\", \"visibility\": {\"types\": \"12\"}}}, \"commandContext\": {\"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CPMCEP6YBBgAIhMI28jI74O-mAMVUAfWAB3iUB1tygEEGxGEbQ==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true}}, \"signalServiceEndpoint\": {\"signal\": \"CLIENT_SIGNAL\", \"actions\": [{\"clickTrackingParams\": \"CPMCEP6YBBgAIhMI28jI74O-mAMVUAfWAB3iUB1tygEE",
+   "lockup_texts": [
+    "Zodiac -  Most Brutal Unsolved Mystery Real Story | Crime Stories in Hindi | The Crime Show E65🔥🔥",
+    "60K",
+    "1 day ago",
+    "Add to queue",
+    "Save to playlist",
+    "Share"
+   ],
+   "kinds": {
+    "lockupViewModel": 30
+   },
+   "rows": 30,
+   "with_views": 0
+  },
+  {
    "channel": "UC2uWDoWjt5RxLiGZt3C3VOw",
-   "lockup_sample": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/vg6oCVVOwS8/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBo6vmhPmV5FpWzdpGS5RW7pBLrGw\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/vg6oCVVOwS8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAWxKoOuKscizfkYPsxVoIzQMYxiA\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"17:33\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"vg6oCVVOwS8\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Now playing\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"17 minutes, 33 seconds\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytimg.com/an_webp/vg6o",
+   "lockup_sample": "{\"metadata\": {\"lockupMetadataViewModel\": {\"title\": {\"content\": \"दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No Answers\"}, \"metadata\": {\"contentMetadataViewModel\": {\"metadataRows\": [{\"metadataParts\": [{\"text\": {\"content\": \"52K\"}, \"accessibilityLabel\": \"52K views\", \"leadingIcon\": {\"name\": \"PLAY_ARROW_OUTLINED\", \"height\": 12, \"width\": 12}}, {\"text\": {\"content\": \"3 days ago\"}, \"accessibilityLabel\": \"3 days ago\"}]}], \"delimiter\": \" \"}}, \"menuButton\": {\"buttonViewModel\": {\"iconName\": \"MORE_VERT\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"COkCEPBbIhMImY7c74O-mAMVrsY_BB2HBzuCygEEXeRMng==\", \"showSheetCommand\": {\"panelLoadingStrategy\": {\"inlineContent\": {\"sheetViewModel\": {\"content\": {\"listViewModel\": {\"listItems\": [{\"listItemViewModel\": {\"title\": {\"content\": \"Add to queue\"}, \"leadingImage\": {\"sources\": [{\"clientResource\": {\"imageName\": \"ADD_TO_QUEUE_TAIL\"}}]}, \"rendererContext\": {\"loggingContext\": {\"loggingDirectives\": {\"trackingParams\": \"CO0CEP6YBBgAIhMImY7c74O-mAMVrsY_BB2HBzuC\", \"visibility\": {\"types\": \"12\"}}}, \"commandContext\": {\"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CO0CEP6YBBgAIhMImY7c74O-mAMVrsY_BB2HBzuCygEEXeRMng==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true}}, \"signalServiceEndpoint\": {\"signal\": \"CLIENT_SIGNAL\", \"actions\": [{\"clickTrackingParams\": \"CO0CEP6YBBgAIhMImY7c74O-mAMVrsY_BB2HBzuCygEEXeRMng==\", \"addToPla",
    "lockup_texts": [
     "दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No Answers",
     "52K",
@@ -160,25 +196,8 @@
    "with_views": 0
   },
   {
-   "channel": "UChu7yStVJFbRRhbewWxOK3g",
-   "lockup_sample": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/hMu1BsFlY00/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBj560CqFhkYppvI4fyTrz_3co_kQ&usqp=CBQ\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/hMu1BsFlY00/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDX8a-QXyY4aXh32kSVgNTq3IOMNQ&usqp=CBQ\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"16:33\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"hMu1BsFlY00\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Now playing\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"16 minutes, 33 seconds\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytim",
-   "lockup_texts": [
-    "Luffy's Body Has Two Owners Now | One Piece Theory Hindi",
-    "5.4K",
-    "16 hr ago",
-    "Add to queue",
-    "Save to playlist",
-    "Share"
-   ],
-   "kinds": {
-    "lockupViewModel": 27
-   },
-   "rows": 27,
-   "with_views": 0
-  },
-  {
    "channel": "UCin2G5M09Us1As6x6fsUD_A",
-   "lockup_sample": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/dEVl0jw8Kxs/hq720_custom_3.jpg?sqp=CNTe09gG-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCfn0BdvE0-gmBxsfVnSJ60iB2n-g\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/dEVl0jw8Kxs/hq720_custom_3.jpg?sqp=CNTe09gG-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDFxD1ID_85SyKa74aZvU4c9x-__g\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"6:06\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"dEVl0jw8Kxs\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Now playing\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"6 minutes, 6 seconds\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"h",
+   "lockup_sample": "{\"metadata\": {\"lockupMetadataViewModel\": {\"title\": {\"content\": \"Childhood (Full Chapter) | Class 11 English | Animated Summary | Exam Booster\"}, \"metadata\": {\"contentMetadataViewModel\": {\"metadataRows\": [{\"metadataParts\": [{\"text\": {\"content\": \"798\"}, \"accessibilityLabel\": \"798 views\", \"leadingIcon\": {\"name\": \"PLAY_ARROW_OUTLINED\", \"height\": 12, \"width\": 12}}, {\"text\": {\"content\": \"2 days ago\"}, \"accessibilityLabel\": \"2 days ago\"}]}], \"delimiter\": \" \"}}, \"menuButton\": {\"buttonViewModel\": {\"iconName\": \"MORE_VERT\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"COQCEPBbIhMIrufs74O-mAMV9QnWAB3ITQoQygEErmR9Yw==\", \"showSheetCommand\": {\"panelLoadingStrategy\": {\"inlineContent\": {\"sheetViewModel\": {\"content\": {\"listViewModel\": {\"listItems\": [{\"listItemViewModel\": {\"title\": {\"content\": \"Add to queue\"}, \"leadingImage\": {\"sources\": [{\"clientResource\": {\"imageName\": \"ADD_TO_QUEUE_TAIL\"}}]}, \"rendererContext\": {\"loggingContext\": {\"loggingDirectives\": {\"trackingParams\": \"COgCEP6YBBgAIhMIrufs74O-mAMV9QnWAB3ITQoQ\", \"visibility\": {\"types\": \"12\"}}}, \"commandContext\": {\"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"COgCEP6YBBgAIhMIrufs74O-mAMV9QnWAB3ITQoQygEErmR9Yw==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true}}, \"signalServiceEndpoint\": {\"signal\": \"CLIENT_SIGNAL\", \"actions\": [{\"clickTrackingParams\": \"COgCEP6YBBgAIhMIrufs74O-mAMV9QnWAB3ITQoQygEErmR9Yw==\", \"addToP",
    "lockup_texts": [
     "Childhood (Full Chapter) | Class 11 English | Animated Summary | Exam Booster",
     "798",
@@ -194,11 +213,29 @@
    "with_views": 0
   },
   {
-   "channel": "UCEuhsgmcQRbtfiz8KMfYwIQ",
-   "lockup_sample": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/-f5gS86ZZXo/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAKoBtbbc2BOQ9MstMqEWdKtFCMYw\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/-f5gS86ZZXo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBMXxqjXQan4wxF95eqNb3qwwRQNg\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"9:16\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"-f5gS86ZZXo\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Now playing\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"9 minutes, 16 seconds\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytimg.com/an_webp/-f5gS8",
+   "channel": "UCBrugoOcfpAucH30XW6YmSA",
+   "lockup_sample": "{\"metadata\": {\"lockupMetadataViewModel\": {\"title\": {\"content\": \"Was Venus Once Like Earth? | हिंदी\"}, \"metadata\": {\"contentMetadataViewModel\": {\"metadataRows\": [{\"metadataParts\": [{\"text\": {\"content\": \"6.1K\"}, \"accessibilityLabel\": \"6.1K views\", \"leadingIcon\": {\"name\": \"PLAY_ARROW_OUTLINED\", \"height\": 12, \"width\": 12}}, {\"text\": {\"content\": \"6 days ago\"}, \"accessibilityLabel\": \"6 days ago\"}]}], \"delimiter\": \" \"}}, \"menuButton\": {\"buttonViewModel\": {\"iconName\": \"MORE_VERT\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CFoQ8FsiEwiFs_rvg76YAxUxCdYAHb_hNTHKAQQ5f9BS\", \"showSheetCommand\": {\"panelLoadingStrategy\": {\"inlineContent\": {\"sheetViewModel\": {\"content\": {\"listViewModel\": {\"listItems\": [{\"listItemViewModel\": {\"title\": {\"content\": \"Add to queue\"}, \"leadingImage\": {\"sources\": [{\"clientResource\": {\"imageName\": \"ADD_TO_QUEUE_TAIL\"}}]}, \"rendererContext\": {\"loggingContext\": {\"loggingDirectives\": {\"trackingParams\": \"CF4Q_pgEGAAiEwiFs_rvg76YAxUxCdYAHb_hNTE=\", \"visibility\": {\"types\": \"12\"}}}, \"commandContext\": {\"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"CF4Q_pgEGAAiEwiFs_rvg76YAxUxCdYAHb_hNTHKAQQ5f9BS\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true}}, \"signalServiceEndpoint\": {\"signal\": \"CLIENT_SIGNAL\", \"actions\": [{\"clickTrackingParams\": \"CF4Q_pgEGAAiEwiFs_rvg76YAxUxCdYAHb_hNTHKAQQ5f9BS\", \"addToPlaylistCommand\": {\"openMiniplayer\": true, \"videoId\": ",
    "lockup_texts": [
-    "4.3K",
-    "7 hr ago",
+    "Was Venus Once Like Earth? | हिंदी",
+    "6.1K",
+    "6 days ago",
+    "Add to queue",
+    "Save to playlist",
+    "Share"
+   ],
+   "kinds": {
+    "lockupViewModel": 6
+   },
+   "rows": 6,
+   "with_views": 0
+  },
+  {
+   "channel": "UCRbi7WpgwD1mtPtWRf-0MOg",
+   "lockup_sample": "{\"metadata\": {\"lockupMetadataViewModel\": {\"title\": {\"content\": \"AI Defence System's 1000 Drone Claim! AI Air Defence Command System!\"}, \"metadata\": {\"contentMetadataViewModel\": {\"metadataRows\": [{\"metadataParts\": [{\"text\": {\"content\": \"2.2K\"}, \"accessibilityLabel\": \"2.2K views\", \"leadingIcon\": {\"name\": \"PLAY_ARROW_OUTLINED\", \"height\": 12, \"width\": 12}}, {\"text\": {\"content\": \"17 hr ago\"}, \"accessibilityLabel\": \"17 hours ago\"}]}], \"delimiter\": \" \"}}, \"menuButton\": {\"buttonViewModel\": {\"iconName\": \"MORE_VERT\", \"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"COcCEPBbIhMI6KaK8IO-mAMV-TnWAB2g9zmHygEE4CoK5g==\", \"showSheetCommand\": {\"panelLoadingStrategy\": {\"inlineContent\": {\"sheetViewModel\": {\"content\": {\"listViewModel\": {\"listItems\": [{\"listItemViewModel\": {\"title\": {\"content\": \"Add to queue\"}, \"leadingImage\": {\"sources\": [{\"clientResource\": {\"imageName\": \"ADD_TO_QUEUE_TAIL\"}}]}, \"rendererContext\": {\"loggingContext\": {\"loggingDirectives\": {\"trackingParams\": \"COsCEP6YBBgAIhMI6KaK8IO-mAMV-TnWAB2g9zmH\", \"visibility\": {\"types\": \"12\"}}}, \"commandContext\": {\"onTap\": {\"innertubeCommand\": {\"clickTrackingParams\": \"COsCEP6YBBgAIhMI6KaK8IO-mAMV-TnWAB2g9zmHygEE4CoK5g==\", \"commandMetadata\": {\"webCommandMetadata\": {\"sendPost\": true}}, \"signalServiceEndpoint\": {\"signal\": \"CLIENT_SIGNAL\", \"actions\": [{\"clickTrackingParams\": \"COsCEP6YBBgAIhMI6KaK8IO-mAMV-TnWAB2g9zmHygEE4CoK5g==\", \"addToPlaylis",
+   "lockup_texts": [
+    "AI Defence System's 1000 Drone Claim! AI Air Defence Command System!",
+    "2.2K",
+    "17 hr ago",
     "Add to queue",
     "Save to playlist",
     "Share"
@@ -207,23 +244,6 @@
     "lockupViewModel": 30
    },
    "rows": 30,
-   "with_views": 0
-  },
-  {
-   "channel": "UC-SMWDydAGeo_bd9NV8Nd3A",
-   "lockup_sample": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/4VvgZjTwVsk/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDplb295oHh94nzLnR_0Hk0gM--og\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/4VvgZjTwVsk/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDFTdzZjMTyJl-rG4vWWdGVyh8Naw\", \"width\": 720, \"height\": 404}]}, \"overlays\": [{\"thumbnailBottomOverlayViewModel\": {\"badges\": [{\"thumbnailBadgeViewModel\": {\"text\": \"25:37\", \"badgeStyle\": \"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\", \"animationActivationTargetId\": \"4VvgZjTwVsk\", \"animationActivationEntityKey\": \"Eh8veW91dHViZS9hcHAvd2F0Y2gvcGxheWVyX3N0YXRlIMMCKAE%3D\", \"lottieData\": {\"url\": \"https://www.gstatic.com/youtube/img/lottie/audio_indicator/audio_indicator_v2.json\", \"settings\": {\"loop\": true, \"autoplay\": true}}, \"animatedText\": \"Now playing\", \"animationActivationEntitySelectorType\": \"THUMBNAIL_BADGE_ANIMATION_ENTITY_SELECTOR_TYPE_PLAYER_STATE\", \"rendererContext\": {\"accessibilityContext\": {\"label\": \"25 minutes, 37 seconds\"}}}}]}}, {\"animatedThumbnailOverlayViewModel\": {\"thumbnail\": {\"sources\": [{\"url\": \"https://i.ytimg.com/an_webp/4Vvg",
-   "lockup_texts": [
-    "(Full Story) 3400 Light Years Door Ja Pahunch Ye Spaceship | Sci Fi Space Story in Hindi",
-    "2.4K",
-    "1 day ago",
-    "Add to queue",
-    "Save to playlist",
-    "Share"
-   ],
-   "kinds": {
-    "lockupViewModel": 20
-   },
-   "rows": 20,
    "with_views": 0
   }
  ],
