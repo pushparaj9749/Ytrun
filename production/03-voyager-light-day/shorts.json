@@ -1,0 +1,178 @@
+{
+ "note": "Standalone Short, fast-cut: no still longer than 3 s (enforced), four original animations with their own camera moves, kinetic callouts placed by spoken phrase, whoosh on every cut, riser into the 14 November reveal.",
+ "shorts": [
+  {
+   "key": "short-01",
+   "voice": "voice/short-01.mp3",
+   "title": "VOYAGER 1 CHUP HAI",
+   "title_until": 4.5,
+   "scene": 0,
+   "shots": [
+    {
+     "slot": "voyager-deep-space",
+     "dur": 1.8,
+     "move": "punch",
+     "x": "cut",
+     "label": "ARTIST CONCEPT"
+    },
+    {
+     "explainer": "roundtrip",
+     "dur": 3.8,
+     "x": "cut"
+    },
+    {
+     "slot": "voyager-launch-pad",
+     "dur": 1.8,
+     "move": "pull",
+     "x": "wipeleft"
+    },
+    {
+     "slot": "jupiter-red-spot",
+     "dur": 1.6,
+     "move": "push",
+     "x": "cut"
+    },
+    {
+     "explainer": "lightday",
+     "dur": 7.5,
+     "x": "cut"
+    },
+    {
+     "slot": "voyager-antenna-earth",
+     "dur": 2.2,
+     "move": "panl",
+     "x": "fade",
+     "label": "ARTIST CONCEPT"
+    },
+    {
+     "slot": "dsn-canberra",
+     "dur": 2.0,
+     "move": "tiltup",
+     "x": "cut"
+    },
+    {
+     "explainer": "silence",
+     "dur": 6.5,
+     "x": "cut"
+    },
+    {
+     "slot": "iss-message-voyager",
+     "dur": 2.6,
+     "x": "fade",
+     "start": 0.0,
+     "focus": "center"
+    },
+    {
+     "slot": "dsn-dish",
+     "dur": 1.8,
+     "move": "punch",
+     "x": "cut"
+    },
+    {
+     "slot": "earth-from-voyager",
+     "dur": 2.0,
+     "move": "drift",
+     "x": "cut"
+    },
+    {
+     "slot": "voyager-team-2024",
+     "dur": 2.8,
+     "x": "fade",
+     "start": 0.0,
+     "focus": "center"
+    },
+    {
+     "explainer": "fivemonths",
+     "dur": 6.5,
+     "x": "wipeleft"
+    },
+    {
+     "slot": "voyager-team-2024",
+     "dur": 2.4,
+     "x": "cut",
+     "start": 28.0,
+     "focus": "left",
+     "phase": 1.0
+    },
+    {
+     "slot": "voyager-deep-space",
+     "dur": 2.0,
+     "move": "pull",
+     "x": "cut",
+     "label": "ARTIST CONCEPT"
+    },
+    {
+     "slot": "goldstone-antenna",
+     "dur": 2.2,
+     "move": "panl",
+     "x": "cut"
+    },
+    {
+     "slot": "iss-message-voyager",
+     "dur": 2.4,
+     "x": "fade",
+     "start": 40.0,
+     "focus": "upper",
+     "phase": 0.5
+    },
+    {
+     "slot": "golden-record",
+     "dur": 2.2,
+     "move": "push",
+     "x": "cut"
+    },
+    {
+     "slot": "voyager-antenna-earth",
+     "dur": 2.0,
+     "move": "drift",
+     "x": "cut",
+     "label": "ARTIST CONCEPT"
+    },
+    {
+     "slot": "pale-blue-dot",
+     "dur": 2.6,
+     "move": "pull",
+     "x": "fade"
+    }
+   ],
+   "callouts": [
+    {
+     "text": "49 SAAL",
+     "sub": "1977 mein launch hua",
+     "at_text": "49 saal",
+     "y": 1010,
+     "dur": 2.2
+    },
+    {
+     "text": "25.9 BILLION KM",
+     "sub": "ek light-day",
+     "at_text": "25.9 billion",
+     "y": 1010,
+     "dur": 2.4
+    },
+    {
+     "text": "14 NOV 2026",
+     "sub": "se sirf carrier tone",
+     "at_text": "14 November se",
+     "y": 1010,
+     "dur": 2.4
+    },
+    {
+     "text": "48 GHANTE",
+     "sub": "ek test ka jawab",
+     "at_text": "48 ghante",
+     "y": 1010,
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "riser",
+     "at_text": "14 November se",
+     "lead": 2.6,
+     "volume": 0.32
+    }
+   ]
+  }
+ ]
+}

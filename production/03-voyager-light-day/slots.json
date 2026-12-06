@@ -1,0 +1,124 @@
+{
+ "note": "NASA Image and Video Library only. Queries checked against the live API on 2026-12-06 (first valid hit is the item named in research.md); broll/manifest.json is the authority for what actually resolved. Images: min_w rejects small variants so the fetcher lands on the intended item.",
+ "slots": [
+  {
+   "id": "voyager-deep-space",
+   "kind": "image",
+   "queries": [
+    "Voyager spacecraft artist"
+   ],
+   "note": "hook: Voyager against the stars (PIA17049, artist concept)",
+   "min_w": 1000
+  },
+  {
+   "id": "voyager-launch-pad",
+   "kind": "image",
+   "queries": [
+    "Voyager 1 Launch Vehicle Titan Centaur"
+   ],
+   "note": "archival 1977: Titan/Centaur on the pad (PIA21740)",
+   "min_w": 1500
+  },
+  {
+   "id": "voyager-antenna-earth",
+   "kind": "image",
+   "queries": [
+    "Artist Concept of Voyager antenna pointing to Earth"
+   ],
+   "note": "dish pointed at Earth (PIA04495, artist concept)",
+   "min_w": 1500
+  },
+  {
+   "id": "dsn-dish",
+   "kind": "image",
+   "queries": [
+    "Deep Space Network antenna 70-meter"
+   ],
+   "note": "Goldstone 70 m dish, PIA13277 'Tracks of a Giant'",
+   "min_w": 1500
+  },
+  {
+   "id": "iss-message-voyager",
+   "kind": "video",
+   "queries": [
+    "Message for Voyager 1 light-day"
+   ],
+   "note": "19 Nov 2026 astronaut message from the ISS (jsc2026m000957); audio unused",
+   "min_dur": 20,
+   "max_dur": 900
+  },
+  {
+   "id": "voyager-team-2024",
+   "kind": "video",
+   "queries": [
+    "Voyager 1 Team Reacts to Receiving Engineering Data"
+   ],
+   "note": "20 Apr 2024 JPL team reacts as data returns (JPL-20240425 B-roll); audio unused",
+   "min_dur": 10,
+   "max_dur": 900
+  },
+  {
+   "id": "golden-record",
+   "kind": "image",
+   "queries": [
+    "Voyager Golden Record"
+   ],
+   "note": "archival 1977: Golden Record prepared for installation (PIA21741)",
+   "min_w": 1000
+  },
+  {
+   "id": "pale-blue-dot",
+   "kind": "image",
+   "queries": [
+    "Pale Blue Dot Voyager 1 Earth"
+   ],
+   "note": "PIA23645 'Pale Blue Dot Revisited'; min_w skips the 453 px original PIA00452",
+   "min_w": 900
+  },
+  {
+   "id": "jupiter-red-spot",
+   "kind": "image",
+   "queries": [
+    "Voyager 1 Jupiter Great Red Spot 1979"
+   ],
+   "note": "Voyager 1 photo of Jupiter, March 1979 (PIA00022)",
+   "min_w": 1500
+  },
+  {
+   "id": "voyager-saturn-1980",
+   "kind": "image",
+   "queries": [
+    "Voyager 1 Saturn rings 1980"
+   ],
+   "note": "Voyager 1 photo of Saturn, Nov 1980 (ARC-1980-AC80-7003); spare for the 49-year montage",
+   "min_w": 1000
+  },
+  {
+   "id": "dsn-canberra",
+   "kind": "image",
+   "queries": [
+    "Canberra Deep Space Communication Complex antenna"
+   ],
+   "note": "the Canberra dish that locked on to the carrier on 14 Nov",
+   "min_w": 1200
+  },
+  {
+   "id": "goldstone-antenna",
+   "kind": "image",
+   "queries": [
+    "Goldstone Deep Space Network antenna"
+   ],
+   "note": "a second DSN dish, for the '48 ghante' beat",
+   "min_w": 1200
+  },
+  {
+   "id": "earth-from-voyager",
+   "kind": "image",
+   "queries": [
+    "Voyager 1 Earth Moon 1977"
+   ],
+   "note": "Earth and Moon photographed by Voyager 1 (1977)",
+   "min_w": 900
+  }
+ ]
+}

@@ -23,7 +23,7 @@ checked against the repo and the channel, not recalled from chat.
 | Format | Spec |
 |---|---|
 | Long | 6 to 10 min, 1920x1080, 24 fps, 10 scenes, researched narration, real licensed footage (NASA / ESA / ESO / Wikimedia CC), original motion explainers, burned-in word-timed captions, -14 LUFS, thumbnail from AI art plus a 2 to 4 word headline |
-| Shorts | 4 per episode, 30 to 60 s, 1080x1920, independently edited from the episode's strongest beats, their own shot list and explainer |
+| Shorts | 30 to 60 s, 1080x1920, standalone (own script, own narration, own shot list) or cut from an episode's strongest beats; a cut every 3 s at most, kinetic number callouts, word-timed captions, original animation inserts |
 
 ## Voice and style rules
 
@@ -76,7 +76,10 @@ interpret, until a video passes ~1,000 views.
 | 2026-12-05 | 4 Shorts (rQYLXmkMBXI, BnfulR-_0a8, 1PXmC1sP1dw, YLDPRUaqEIk) | short | episode 02 beats | fresh | reused long narration; replace with dedicated 30 to 60 s scripts when the speech budget allows |
 
 What the owner has ruled on: real B-roll, not stills; no stingy edits; new topics each
-time, no re-edits of the same subject; publish first, report after.
+time, no re-edits of the same subject; publish first, report after; Shorts must cut
+every 3 seconds at most and never be boring (2026-12-06); the agent picks standalone
+Short topics from the brief itself and uploads them as private drafts for review
+(2026-12-06).
 
 ## Hook shapes that fit the brand (write a fresh line each time)
 

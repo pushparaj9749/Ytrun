@@ -1,0 +1,26 @@
+{
+ "note": "Items for scripts/publish_items.py. privacy is chosen at dispatch; the factory default is private (YouTube's draft).",
+ "items": [
+  {
+   "key": "short-01",
+   "path": "production/03-voyager-light-day/final/short-01-FINAL-1080x1920.mp4",
+   "title": "24 Ghante Door: Voyager 1 Ne Bolna Kyun Band Kar Diya?",
+   "description": "Voyager 1 - NASA ka sabse door spacecraft - 18 November 2026 ko ek light-day door pahuncha: 25.9 billion kilometre. Matlab ek radio signal ko wahan pahunchne mein 24 ghante lagte hain, aur wapas aane mein aur 24. Lekin us din Earth par  jo signal aaya, usme koi data nahi tha. 14 November 2026 se Voyager 1 sirf ek khaali carrier tone bhej raha hai. NASA ka andaza hai ki masla us computer mein hai jo data pack karta hai - wajah abhi confirm nahi hui. Theek teen saal pehle, bhi 14 November ko, aisa hi hua tha: ek memory chip kharab ho gayi thi aur theek karne mein paanch mahine lag gaye the.\n\nSTATUS: NASA ki aakhri jaankari 27 November 2026 tak - data abhi nahi lauta, engineers jaanch kar rahe hain.\n\nFOOTAGE AND IMAGERY CREDITS\nSaara footage NASA Image and Video Library se: Voyager artist concepts (NASA/JPL-Caltech), 1977 launch vehicle aur Golden Record ke archival photos (NASA/JPL-Caltech), Jupiter aur Saturn ke Voyager 1 photos 1979-80 (NASA/JPL), Deep Space Network dishes (NASA/JPL-Caltech), Pale Blue Dot 1990 (NASA/JPL-Caltech), JPL team B-roll 20 April 2024 aur ISS se Voyager 1 ke liye message 19 November 2026 (NASA/JPL-Caltech). Har shot ka credit screen par dikhta hai; poora provenance is repository mein broll/manifest.json ke paas. NASA media usage guidelines ke tahat, credit ke saath.\n\nChaar motion-graphic sequences (24 ghante ka safar, data band hona, paanch mahine, 48 ghante ka test) is channel ki original animations hain aur screen par ORIGINAL ANIMATION likha aata hai - ye observations nahi hain, schematic hain.\n\nDISCLOSURE\nNarration AI voice hai, original script se. Thumbnail ka artwork AI-generated hai; us par likha text asli hai. NASA ne November 2026 wale fault ki wajah confirm nahi ki hai - video mein NASA ke apne shabdon (carrier signal, andaza) ka hindi anuvad hai, koi extra daava nahi.\n\nSOURCES\nNASA/JPL, 19 Nov 2026 - one light-day: https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/\nNASA Voyager blog, 18 Nov 2026 - data issue: https://science.nasa.gov/blogs/voyager/2026/11/18/voyager-1-engineers-analyze-data-issue-ready-to-confirm-light-day/\nNASA Voyager blog, 29 Oct 2026 - power and the October pause: https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/\nNASA/JPL, 22 Apr 2024 - 2023-24 outage fixed: https://www.jpl.nasa.gov/news/nasas-voyager-1-resumes-sending-engineering-updates-to-earth/\nNASA Science - what is a light-day: https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/\n\n#Voyager1 #NASA #Shorts #SpaceMystery #RAAZVERSE #Interstellar #DeepSpaceNetwork",
+   "tags": [
+    "Voyager 1",
+    "NASA",
+    "space mystery",
+    "light-day",
+    "interstellar space",
+    "Deep Space Network",
+    "Golden Record",
+    "Voyager",
+    "shorts",
+    "RAAZVERSE",
+    "space facts hindi",
+    "NASA Voyager"
+   ],
+   "thumbnail": "production/03-voyager-light-day/thumbnail.jpg"
+  }
+ ]
+}
