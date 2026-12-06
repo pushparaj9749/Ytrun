@@ -43,6 +43,7 @@ import os
 import re
 import subprocess
 import sys
+import traceback
 from pathlib import Path
 
 import imageio_ffmpeg
@@ -124,25 +125,45 @@ def fit_durations(shots: list[dict], total: float) -> list[float]:
             raise RuntimeError(
                 f"shot {s['slot']!r} would run {d:.2f}s; a still may not exceed {MAX_STILL}s. "
                 f'Add shots (narration is {total:.1f}s, {len(shots)} shots).')
-    if sum(durs) + overlaps < total - 0.05:
-        durs[-1] += total - sum(durs) - overlaps
+    # k already makes sum(durs) - overlaps == total; this only mops up float noise.
+    if sum(durs) - overlaps < total - 0.05:
+        durs[-1] += total - (sum(durs) - overlaps)
     return durs
 
 
 def frame_plan(shots: list[dict], durs: list[float], total: float) -> tuple[list[int], list[int]]:
-    """Exact frame counts per shot and per transition so that sum(n) - sum(xf) - slack == total.
+    """Exact frame counts per shot and per transition, so the picture is exactly `total`.
 
-    xfade truncates the whole chain when offset + duration runs past the end of the
-    accumulated input by even one frame (ffmpeg 9), so every offset carries one frame of
-    slack; the last shot absorbs the slack and the rounding so the timeline is exact.
+    Every transition consumes its cross-fade frames plus one frame of slack (xfade
+    truncates the whole chain when the offset overshoots the accumulated input, ffmpeg 9),
+    so the frames the shots must supply are `total` plus all of that. The total is spread
+    over the shots in proportion to their planned durations and the rounding residual is
+    dealt out one frame at a time, so no single shot is stretched: the 3-second rule is
+    re-checked here on the final frame counts, because that is what actually gets rendered.
     """
     xf = [max(1, int(round(xfadeDur(sh) * FPS))) for sh in shots]
     xf[0] = 0
-    n = [max(2, int(round(d * FPS))) for d in durs]
     target = int(round(total * FPS))
-    n[-1] += target - (sum(n) - sum(xf) - (len(shots) - 1))
-    if n[-1] < 2:
-        raise RuntimeError('last shot would be empty; shorten the plan')
+    need = target + sum(xf) + (len(shots) - 1)
+    scale = need / sum(durs)
+    n = [max(2, int(round(d * scale))) for d in durs]
+    resid = need - sum(n)
+    order = sorted(range(len(n)), key=lambda i: -n[i])
+    j = 0
+    while resid != 0:
+        if j > 4 * len(order):
+            raise RuntimeError(f'frame plan does not converge (residual {resid})')
+        idx = order[j % len(order)]
+        step = 1 if resid > 0 else -1
+        if n[idx] + step >= 2:
+            n[idx] += step
+            resid -= step
+        j += 1
+    for sh, k in zip(shots, n):
+        if 'slot' in sh and k / FPS > MAX_STILL + 1e-6:
+            raise RuntimeError(
+                f"shot {sh['slot']!r} would run {k / FPS:.2f}s; a still may not exceed "
+                f'{MAX_STILL}s. Add shots (narration is {total:.1f}s, {len(shots)} shots).')
     return n, xf
 
 
@@ -240,17 +261,70 @@ def aligned_cues(episode: Path, key: str, text: str, voice_dur: float):
     return cues or None
 
 
-def time_of_phrase(cues: list, phrase: str) -> float:
-    """Start of the first caption cue containing `phrase` (case-insensitive)."""
-    needle = ' '.join(phrase.lower().split())
+DEV_DIGITS = str.maketrans('०१२३४५६७८९', '0123456789')
+PHRASE_METHODS: list[dict] = []
+
+
+def _norm(x: str) -> str:
+    """Lower-case, Devanagari digits to ASCII, every punctuation mark to a space."""
+    x = x.lower().translate(DEV_DIGITS)
+    x = re.sub(r'[^0-9a-z\u0900-\u097f]+', ' ', x)
+    return ' '.join(x.split())
+
+
+def _remember(phrase: str, at: float, how: str) -> float:
+    PHRASE_METHODS.append({'phrase': phrase, 'at': round(float(at), 3), 'how': how})
+    return float(at)
+
+
+def time_of_phrase(cues: list, phrase: str, text: str | None = None,
+                   total: float | None = None) -> float:
+    """Start time of the narration phrase `phrase`.
+
+    The aligned captions come from a speech model that may spell the Hinglish narration
+    differently from the script (Devanagari script, other word breaks, "billions"), so the
+    match is layered and, when the script text is available, never fatal:
+      1 normalised substring in a cue
+      2 every token of the phrase present in one cue
+      3 the phrase's word position in the script, mapped onto the cue timeline
+      4 the estimate derived from that same script
+    Without `text` an absent phrase still raises, which keeps callers that have no fallback
+    fail-closed.
+    """
+    needle = _norm(phrase)
     for a, _, t in cues:
-        if needle in ' '.join(t.lower().split()):
-            return a
-    raise RuntimeError(f'{phrase!r} does not occur in the narration captions')
+        if needle and needle in _norm(t):
+            return _remember(phrase, a, 'aligned-exact')
+    toks = [x for x in needle.split() if x]
+    if toks:
+        for a, _, t in cues:
+            have = set(_norm(t).split())
+            if all(x in have for x in toks):
+                return _remember(phrase, a, 'aligned-tokens')
+    if text is not None and cues:
+        pos = _norm(text).find(needle)
+        if pos >= 0:
+            wi = _norm(text)[:pos].count(' ')
+            acc = 0
+            for a, b, t in cues:
+                k = max(1, len(_norm(t).split()))
+                if wi < acc + k:
+                    return _remember(phrase, a + (b - a) * (wi - acc) / k, 'script-word-index')
+                acc += k
+    if text is not None and total:
+        for a, _, t in estimated_cues(text, total):
+            if needle and needle in _norm(t):
+                return _remember(phrase, a, 'script-estimate')
+    raise RuntimeError(f'{phrase!r} does not occur in the narration captions or the script')
 
 
-def compose_captions(cues_ass: Path, cues: list, callouts: list, out: Path) -> list[dict]:
-    """Captions plus kinetic callouts (an ASS event each, popped in and faded out)."""
+def compose_captions(cues_ass: Path, cues: list, callouts: list, out: Path,
+                     script: str | None = None, total: float | None = None) -> list[dict]:
+    """Captions plus kinetic callouts (an ASS event each, popped in and faded out).
+
+    `script` is the narration text the cues were timed against; it is the fallback the
+    callout phrases are looked up in when the captions spell them differently. (The local
+    `text` below is the ASS file, hence the different name.)"""
     text = cues_ass.read_text(encoding='utf-8')
     style = ('Style: Call,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H001C0D08,&H78000000,'
              '-1,0,0,0,100,100,0,0,1,9,3,5,40,40,0,1')
@@ -260,9 +334,9 @@ def compose_captions(cues_ass: Path, cues: list, callouts: list, out: Path) -> l
     lines = []
     placed = []
     for c in callouts:
-        at = float(c['at']) if 'at' in c else time_of_phrase(cues, c['at_text'])
+        at = float(c['at']) if 'at' in c else time_of_phrase(cues, c['at_text'], script, total)
         dur = float(c.get('dur', 2.2))
-        y = int(c.get('y', 1010))
+        y = int(c.get('y', 1120))
         main = str(c['text']).replace('{', '(').replace('}', ')')
         sub = str(c.get('sub', '')).replace('{', '(').replace('}', ')')
         # pop in (135% -> 100% in 160 ms), hold, fade out; thick dark outline for legibility
@@ -468,7 +542,7 @@ def explainer_lightday(n: int, tmp: Path) -> Path:
         else:
             _centre(d, P(540, 1640), 'EARTH', _font(int(max(28, 54 * cam))), SKY_RGB)
             if t < 0.82:
-                _centre(d, P(540, 330), 'VOYAGER 1', _font(int(max(28, 54 * cam))), SKY_RGB)
+                _centre(d, P(540, 500), 'VOYAGER 1', _font(int(max(28, 54 * cam))), SKY_RGB)
         if t >= 0.84:
             _centre(d, (W / 2, 1040), 'SIGNAL PAHUNCHA', _font(64), GOLD_RGB)
         _tag(d)
@@ -493,7 +567,7 @@ def explainer_silence(n: int, tmp: Path) -> Path:
         _stars(d, 5)
         stop = t >= 0.42
         _probe(d, 230, 900, 0.8)
-        _centre(d, (230, 1180), 'VOYAGER 1', _font(40), SKY_RGB)
+        _centre(d, (230, 762), 'VOYAGER 1', _font(40), SKY_RGB)
         base_y = 900
         scroll = int(i * 2.2) if not stop else int(0.42 * n * 2.2)
         for k in range(22):
@@ -624,6 +698,7 @@ def build_short(episode: Path, spec: dict, text: str, slots: dict) -> dict:
     shots = spec['shots']
     durs = fit_durations(shots, total)
     nframes, xframes = frame_plan(shots, durs, total)
+    PHRASE_METHODS.clear()
 
     # ---- captions first: callouts and sfx are placed by spoken phrase
     cues = aligned_cues(episode, key, text, dur_of(voice_src))
@@ -635,10 +710,11 @@ def build_short(episode: Path, spec: dict, text: str, slots: dict) -> dict:
         base_ass, cap_source = capdir / f'{key}-ESTIMATED.ass', 'estimated'
         AC.write_ass(estimated_cues(text, total), base_ass, 'short')
     eff_cues = cues or estimated_cues(text, total)
-    callouts = compose_captions(base_ass, eff_cues, spec.get('callouts') or [], capdir / f'{key}-COMPOSED.ass')
+    callouts = compose_captions(base_ass, eff_cues, spec.get('callouts') or [],
+                                capdir / f'{key}-COMPOSED.ass', text, total)  # text = the narration
     sfx_plan = []
     for ev in spec.get('sfx') or []:
-        at = float(ev['at']) if 'at' in ev else time_of_phrase(eff_cues, ev['at_text'])
+        at = float(ev['at']) if 'at' in ev else time_of_phrase(eff_cues, ev['at_text'], text, total)
         at = max(0.0, at - float(ev.get('lead', 0.0)))
         sfx_plan.append({'kind': ev['kind'], 'at': round(at, 3), 'volume': float(ev.get('volume', 0.6)),
                          'lead': float(ev.get('lead', 0.0))})
@@ -782,7 +858,8 @@ def build_short(episode: Path, spec: dict, text: str, slots: dict) -> dict:
     return {'key': key, 'output': str(out.relative_to(ROOT)), 'duration_s': round(total, 2),
             'captions': cap_source, 'shots': report_shots, 'max_still_s': round(max_still, 2),
             'missing_slots': missing, 'callouts': callouts, 'sfx': sfx_all,
-            'credits': sorted(set(credits)), 'words': len(text.split())}
+            'credits': sorted(set(credits)), 'words': len(text.split()),
+            'phrase_sync': list(PHRASE_METHODS), 'captions_source': cap_source}
 
 
 def grab_frame(video: Path, t: float, out: Path, width: int | None = None):
@@ -821,8 +898,8 @@ def contact_sheet(frames: list, out: Path, cols: int = 6):
         x = 6 + (i % cols) * (w + 6)
         y = 6 + (i // cols) * (h + 6)
         sheet.paste(im, (x, y))
-        d.rectangle([x, y, x + 64, y + 22], fill=(0, 0, 0))
-        d.text((x + 4, y + 4), f'{t:.1f}s', font=_font(16), fill=GOLD_RGB)
+        d.rectangle([x + w - 62, y, x + w, y + 22], fill=(0, 0, 0))
+        d.text((x + w - 58, y + 4), f'{t:.1f}s', font=_font(16), fill=GOLD_RGB)
     sheet.save(out, quality=85)
 
 
@@ -844,10 +921,18 @@ def main() -> int:
     results = []
     for spec in specs:
         text = narration_text(episode, spec)
-        if args.align:
-            align(episode, spec, text, args.model, languages)
-        if do_render:
-            results.append(build_short(episode, spec, text, manifest_slots(episode)))
+        try:
+            if args.align:
+                align(episode, spec, text, args.model, languages)
+            if do_render:
+                results.append(build_short(episode, spec, text, manifest_slots(episode)))
+        except BaseException:
+            # Workflow logs are not readable from every machine: keep the traceback in a
+            # file the provenance commit can carry, so a failed render can still be diagnosed.
+            diag = episode / 'final' / 'diagnostic.txt'
+            diag.parent.mkdir(parents=True, exist_ok=True)
+            diag.write_text(traceback.format_exc(), encoding='utf-8')
+            raise
     if do_render:
         rp = episode / 'final' / 'render-report.json'
         rp.parent.mkdir(parents=True, exist_ok=True)
