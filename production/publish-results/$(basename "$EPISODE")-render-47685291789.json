@@ -1,0 +1,17 @@
+{
+ "privacy": "private",
+ "manifest": "production/03-voyager-light-day/publish.json",
+ "results": [
+  {
+   "key": "short-01",
+   "title": "Voyager 1 Ne Bolna Kyun Band Kar Diya?",
+   "requested_privacy": "private",
+   "publish_at": null,
+   "video_id": "TSY1oT_vIGo",
+   "privacy": null,
+   "url": "https://youtu.be/TSY1oT_vIGo",
+   "status": "UPLOADED",
+   "thumbnail": "OK"
+  }
+ ]
+}
