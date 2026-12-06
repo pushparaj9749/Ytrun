@@ -325,7 +325,7 @@ def align_words(text, heard, total=None):
 _TRANSCRIBERS = {}
 
 
-def load_transcriber(model_size='small', language='en', compute_type='int8'):
+def load_transcriber(model_size='medium', language='en', compute_type='int8'):
     """Return fn(audio_path) -> [(word, start, end), ...]; the model is loaded once."""
     key = (model_size, language, compute_type)
     if key in _TRANSCRIBERS:
@@ -442,7 +442,7 @@ def ffmpeg_exe():
     return imageio_ffmpeg.get_ffmpeg_exe()
 
 
-def align_episode(episode, model_size='small', languages=('en', 'hi'),
+def align_episode(episode, model_size='medium', languages=('en', 'hi'),
                   min_coverage=MIN_COVERAGE, tail=TAIL):
     """Align every scene of an episode. Returns (report, cues, hash)."""
     ep = Path(episode)
@@ -501,7 +501,7 @@ def align_episode(episode, model_size='small', languages=('en', 'hi'),
 def main(argv=None):
     ap = argparse.ArgumentParser(description='Word-timed captions by forced alignment')
     ap.add_argument('--episode', default='production/02-mars-life')
-    ap.add_argument('--model', default=os.environ.get('WHISPER_MODEL', 'small'))
+    ap.add_argument('--model', default=os.environ.get('WHISPER_MODEL', 'medium'))
     ap.add_argument('--language', default=os.environ.get('WHISPER_LANGUAGE', 'auto'),
                     help="'auto' tries en then hi per scene and keeps the better; or one code")
     ap.add_argument('--min-coverage', type=float, default=MIN_COVERAGE)

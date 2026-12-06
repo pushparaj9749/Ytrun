@@ -651,8 +651,8 @@ def render_markdown(result, cfg):
     lines = [f"# Topic brief — {result['date']}", '',
              f"Generated {result['generated_at']}. Videos from the last {cfg.get('lookback_days', 7)} days "
              f"doing at least {cfg.get('ratio_min')}x their own channel's median views "
-             f"(channel median over recent uploads, candidate excluded). Ranked by ratio; "
-             f"brand-fit rows first.", '',
+             f"(channel median over recent uploads, candidate excluded). Ranked by ratio (capped at 100x so a "
+             f"two-view channel's number cannot outrank a real 50x), then views; brand-fit rows first.", '',
              f"Candidates seen {result['candidates_seen']}, kept after filters {result['candidates_kept']}, "
              f"channels measured {result['channels_measured']}, outliers {len(result['outliers'])}. "
              + (f"Quota {result['quota']['used_units']} units in {result['quota']['calls']} calls "
