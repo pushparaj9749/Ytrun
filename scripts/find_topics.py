@@ -274,16 +274,22 @@ def parse_clock(text):
     return secs
 
 
-def initial_data(html):
+def initial_data(html, debug=None):
     """The ytInitialData JSON object embedded in a YouTube page, or None."""
     m = re.search(r'ytInitialData\s*=\s*({.+?})\s*;\s*</script>', html, re.S)
     if not m:
         m = re.search(r'ytInitialData\s*=\s*({.+?});(?:var\s|</script>)', html, re.S)
     if not m:
+        if debug is not None:
+            at = html.find('ytInitialData')
+            debug.update({'len': len(html), 'has_key': at >= 0,
+                          'snippet': html[at:at + 160] if at >= 0 else html[:160]})
         return None
     try:
         return json.loads(m.group(1))
     except ValueError:
+        if debug is not None:
+            debug.update({'len': len(html), 'json': 'invalid', 'tail': m.group(1)[-120:]})
         return None
 
 
@@ -350,7 +356,7 @@ def parse_channel_page(html, debug=None):
     Newer channel tabs render some items as lockupViewModel; those carry the view text in
     metadata rows, which the second pass below reads.
     """
-    data = initial_data(html)
+    data = initial_data(html, debug)
     if data is None:
         return None
     out = []
@@ -437,7 +443,8 @@ class PageSource:
 
     def channel_normal(self, channel_id, cfg, exclude=frozenset()):
         dbg = {}
-        rows = parse_channel_page(self._get(f'https://www.youtube.com/channel/{channel_id}/videos?hl=en'), [dbg])
+        url = f'https://www.youtube.com/channel/{channel_id}/videos?hl=en'
+        rows = parse_channel_page(self._get(url), [dbg])
         self.channel_debug = getattr(self, 'channel_debug', [])[:4] + [dict(dbg, channel=channel_id)]
         if rows is None:
             return None
