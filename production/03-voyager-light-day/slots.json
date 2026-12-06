@@ -100,8 +100,9 @@
    "queries": [
     "Canberra Deep Space Communication Complex antenna"
    ],
-   "note": "PIA26147, the six Madrid DSN antennas arrayed to receive Voyager 1 (20 Apr 2024); the burned-in credit names Madrid, so nothing on screen claims Canberra",
-   "min_w": 1200
+   "note": "pinned to PIA23797 'A Big Crane for a Big Dish' - Deep Space Station 43, the 70 m dish at Canberra, the largest steerable parabolic antenna in the Southern Hemisphere (4896x3672 orig). Canberra is where the 14 November outage was noticed, so this is the right dish; the Madrid array PIA26147 was what a title search returned before the pin",
+   "min_w": 1200,
+   "nasa_id": "PIA23797"
   },
   {
    "id": "goldstone-antenna",
@@ -109,8 +110,9 @@
    "queries": [
     "Goldstone Deep Space Network antenna"
    ],
-   "note": "a second DSN dish, for the '48 ghante' beat",
-   "min_w": 1200
+   "note": "pinned to PIA26456 - Deep Space Station 23 at Goldstone (18 Dec 2024), so the three DSN shots are three different dishes instead of the Goldstone 70 m dish three times (PIA13277 stays on the dsn-dish slot)",
+   "min_w": 1200,
+   "nasa_id": "PIA26456"
   },
   {
    "id": "earth-from-voyager",
