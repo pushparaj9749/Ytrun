@@ -1,5 +1,41 @@
 # Quality report — Short 03 (Voyager 1, one light-day)
 
+## v2 — sound fix (render run 47685291789, uploaded private as TSY1oT_vIGo)
+
+Owner feedback on v1 (Pbljsgcp9LQ): "har jagah whoosh SFX ajeeb lag raha hai, sirf su su su
+kar raha hai; thik se SFX lagao aur achhe BGM use karo". Root cause: v1 put the same 1.2 s
+noise-only whoosh on all 25 cuts and ran one 60 s sine-chord loop under everything.
+
+What changed (same picture, same narration, same captions):
+
+| | v1 (47659814822) | v2 (47685291789) |
+|---|---|---|
+| Music bed | `mystery-bed.mp3`, 4 sine chords, 60 s loop | original synth bed `bed-mystery` (74 bpm, four-chord progression, bass, kick, hats, arp, shimmer, reverb), ducked under speech |
+| Effects | 32: whoosh 26, impact 4, riser 2 | 20: swell 6, whoosh 5, impact 4, riser 2, whoosh-up 2, tick 1 |
+| Policy | whoosh on every cut + opening | effect matches the motion (`TRANSITION_SFX`): dissolve -> swell, lateral move -> whoosh, zoom/iris -> reverse sweep, pixelize -> tick, hard cut -> silent; opening grows into the first cut with a swell; every callout lands on an impact |
+| Whoosh | 1.2 s low-passed noise, flat ~2.9 kHz centroid | 0.42 s band-pass sweep 10.9 -> 7.3 kHz, fast decay, panned |
+| Loudness | -14 LUFS / -1.4 dBTP | -14 LUFS / -1.0 dBTP (measured on the local check render; the Actions render uses the same two-pass loudnorm) |
+
+Gates re-run on the v2 report: stills <= 3 s (longest 2.62 s), 13/13 slots resolved (zero
+plates), captions aligned, 4 callouts placed, full decode passed, packaging check passed
+(title 38 characters, keyword first, five hashtags). QC sheet inspected: identical picture to
+v1 apart from the keyword highlight (one gold word per caption) and the hook bar, which now
+draws from frame one.
+
+Known limitation: the Actions MP4 itself is not downloadable from the sandbox (the artifact
+store is blocked); the loudness figure is from the identical local pipeline on plates, and
+the thumbnail upload succeeded. The v1 upload stays private and can be deleted in Studio.
+
+## Fact status at re-render
+
+No change as of 3 December 2026: NASA's last statement (27 November, via its X account, as
+reported 2 December) is that the situation is unchanged and diagnosis continues. The
+narration's hedges still hold. Re-check science.nasa.gov/blogs/voyager before going public.
+
+---
+
+# v1 — first render (47659814822, Pbljsgcp9LQ)
+
 Render run 47659814822 (`render-short.yml`, medium whisper, real NASA B-roll).
 Narration 62.68 s, 200 words, 26 shots, 1080x1920, 24 fps. Picture 1504 frames = 62.67 s.
 
