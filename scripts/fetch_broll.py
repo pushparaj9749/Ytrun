@@ -35,6 +35,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from urllib.parse import quote
 
 API = 'https://images-api.nasa.gov/search'
 ASSETS = 'https://images-assets.nasa.gov'
@@ -121,8 +122,10 @@ def nasa_search(query: str, media_type: str, page_size: int = 12) -> list[dict]:
 
 
 def nasa_files(nasa_id: str, media_type: str) -> list[str]:
+    # NASA ids may contain spaces (video items such as JPL-20240425-VOYAGEf-0001-...);
+    # an unquoted id breaks the asset URL and the slot silently resolves to nothing.
     try:
-        return http_json(f'{ASSETS}/{media_type}/{nasa_id}/collection.json')
+        return http_json(f'{ASSETS}/{media_type}/{quote(nasa_id, safe="")}/collection.json')
     except Exception as exc:  # noqa: BLE001
         print(f'    collection failed: {type(exc).__name__}: {str(exc)[:120]}', flush=True)
         return []
