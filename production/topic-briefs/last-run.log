@@ -2,9 +2,9 @@ API read unavailable (YouTube API HTTP 403: {
   "error": {
     "code": 403,
     "message": "Request had insuffic); used public pages
-source page; 32 requests, 0 quota units; 145 candidates, 22 kept, 0 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
-  DEBUG {"renderers": 9, "sample": "{\"videoId\": \"QsHQxRlBy6Y\", \"thumbnail\": {\"thumbnails\": [{\"url\": \"https://i.ytimg.com/vi/QsHQxRlBy6Y/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDajkPvt517or2HmmCUcr0dF_rV2g\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.y
-  CHANNEL {"channel": "UCpVm7bg6pXKo1Pr6k5kxG9A"}
+source page; 27 requests, 0 quota units; 107 candidates, 17 kept, 0 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
+  DEBUG {"renderers": 20, "sample": "{\"videoId\": \"QsHQxRlBy6Y\", \"thumbnail\": {\"thumbnails\": [{\"url\": \"https://i.ytimg.com/vi/QsHQxRlBy6Y/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDajkPvt517or2HmmCUcr0dF_rV2g\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.
   CHANNEL {"channel": "UCZ3U63Ore3HFqIXaXyHsLpA"}
   CHANNEL {"channel": "UCs_ineLBnNTGjrArNzjSLZg"}
-  CHANNEL {"channel": "UCUtxJQpSCaiKzkTpwAWMkTA"}
+  CHANNEL {"channel": "UC16niRr50-MSBwiO3YDb3RA"}
+  CHANNEL {"channel": "UCo9Zw5KMNzXD63VNGLgnlog"}
