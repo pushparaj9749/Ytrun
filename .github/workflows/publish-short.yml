@@ -54,9 +54,12 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           AUTO_PUBLISH: 'false'
-          PUBLISH_RESULTS: production/publish-results/$(basename "$EPISODE")-render-${{ inputs.render_run_id }}.json
         run: |
           NAME=$(basename "$EPISODE")
+          # set here, not in env:, because a step's env values are literal text: a shell
+          # command in that block is never expanded (two earlier runs wrote a file literally
+          # named '$(basename "$EPISODE")-render-<id>.json')
+          export PUBLISH_RESULTS="production/publish-results/$NAME-render-${{ inputs.render_run_id }}.json"
           python scripts/publish_items.py --manifest "$EPISODE/publish.json" \
             --confirm "${{ inputs.confirm }}" --privacy "${{ inputs.privacy }}" \
             | tee "production/publish-results/$NAME-render-${{ inputs.render_run_id }}.log"

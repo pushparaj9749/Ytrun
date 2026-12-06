@@ -74,6 +74,7 @@ interpret, until a video passes ~1,000 views.
 | 2026-12-05 | hLsrCrjWh5g | long | M87 black hole image (v2) | 7 | AI-still plates; "kanjoosi" edit rejected by the owner, format retired |
 | 2026-12-05 | yl3r4YP-w7g | long | Mars potential biosignature | fresh | first real-footage episode; the format to keep |
 | 2026-12-05 | 4 Shorts (rQYLXmkMBXI, BnfulR-_0a8, 1PXmC1sP1dw, YLDPRUaqEIk) | short | episode 02 beats | fresh | reused long narration; replace with dedicated 30 to 60 s scripts when the speech budget allows |
+| 2026-12-06 | TSY1oT_vIGo (private; v1 Pbljsgcp9LQ) | short | Voyager 1 one light-day, data silent | fresh | v2: sound fix (mood bed + motion-matched effects, whoosh 26 -> 5); owner review pending |
 
 What the owner has ruled on: real B-roll, not stills; no stingy edits; new topics each
 time, no re-edits of the same subject; publish first, report after; Shorts must cut
