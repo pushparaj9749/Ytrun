@@ -245,8 +245,13 @@ def scan(cfg, yt, now, queries=None):
         for c in found or []:
             candidates.setdefault(c['id'], c)
     if not candidates:
+        hint = ''
+        if errors and all(e.startswith('YouTube API HTTP 403') for e in errors):
+            hint = ('\n  hint: 403 on search.list usually means the OAuth token is upload-only. '
+                    'Add a free YouTube Data API v3 key as the YOUTUBE_API_KEY secret, or '
+                    're-authorise the refresh token with the youtube.readonly scope.')
         raise RuntimeError('no candidates: every search failed or returned nothing\n  '
-                           + '\n  '.join(errors))
+                           + '\n  '.join(errors) + hint)
 
     cands = list(candidates.values())
     guard(add_statistics, yt, cands)
