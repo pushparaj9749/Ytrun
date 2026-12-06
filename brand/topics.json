@@ -60,18 +60,28 @@
     }
   ],
   "exclude_terms": [
-    "movie",
-    "trailer",
-    "song",
-    "motivation",
     "astrology",
+    "class 10",
+    "class 11",
+    "class 12",
+    "comedy",
+    "crime",
+    "exam",
+    "fake history",
+    "gaming",
     "horoscope",
     "kavya",
+    "khooni",
+    "motivation",
+    "movie",
+    "murder",
+    "ncert",
     "podcast",
-    "comedy",
-    "roast",
     "reaction",
-    "gaming",
+    "roast",
+    "serial killer",
+    "song",
+    "trailer",
     "web series"
   ],
   "brand_fit_terms": [
@@ -104,5 +114,6 @@
     "mummy",
     "cave",
     "wreck"
-  ]
+  ],
+  "channel_median_min": 100
 }
