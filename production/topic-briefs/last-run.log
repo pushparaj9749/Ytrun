@@ -2,9 +2,9 @@ API read unavailable (YouTube API HTTP 403: {
   "error": {
     "code": 403,
     "message": "Request had insuffic); used public pages
-source page; 26 requests, 0 quota units; 115 candidates, 15 kept, 0 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
-  CHANNEL {"channel": "UC2uWDoWjt5RxLiGZt3C3VOw", "kinds": {"lockupViewModel": 30}, "rows": 30, "with_views": 0}
-  CHANNEL {"channel": "UChu7yStVJFbRRhbewWxOK3g", "kinds": {"lockupViewModel": 27}, "rows": 27, "with_views": 0}
-  CHANNEL {"channel": "UCBrugoOcfpAucH30XW6YmSA", "kinds": {"lockupViewModel": 6}, "rows": 6, "with_views": 0}
-  CHANNEL {"channel": "UCEuhsgmcQRbtfiz8KMfYwIQ", "kinds": {"lockupViewModel": 30}, "rows": 30, "with_views": 0}
-  CHANNEL {"channel": "UC-SMWDydAGeo_bd9NV8Nd3A", "kinds": {"lockupViewModel": 20}, "rows": 20, "with_views": 0}
+source page; 27 requests, 0 quota units; 100 candidates, 16 kept, 0 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
+  CHANNEL {"channel": "UC2uWDoWjt5RxLiGZt3C3VOw", "lockup_sample": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/vg6oCVVOwS8/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBo6vmhPmV5FpWzdpGS5RW7pBLrGw\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/vg6oCVVOwS8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpA
+  CHANNEL {"channel": "UChu7yStVJFbRRhbewWxOK3g", "lockup_sample": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/hMu1BsFlY00/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBj560CqFhkYppvI4fyTrz_3co_kQ&usqp=CBQ\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/hMu1BsFlY00/hq720.jpg?sqp=-oaymwEcCNAFEJQD
+  CHANNEL {"channel": "UCin2G5M09Us1As6x6fsUD_A", "lockup_sample": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/dEVl0jw8Kxs/hq720_custom_3.jpg?sqp=CNTe09gG-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCfn0BdvE0-gmBxsfVnSJ60iB2n-g\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/dEVl0jw8Kxs/hq720_custom_3.jpg?sqp
+  CHANNEL {"channel": "UCEuhsgmcQRbtfiz8KMfYwIQ", "lockup_sample": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/-f5gS86ZZXo/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAKoBtbbc2BOQ9MstMqEWdKtFCMYw\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/-f5gS86ZZXo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpA
+  CHANNEL {"channel": "UC-SMWDydAGeo_bd9NV8Nd3A", "lockup_sample": "{\"contentImage\": {\"thumbnailViewModel\": {\"image\": {\"sources\": [{\"url\": \"https://i.ytimg.com/vi/4VvgZjTwVsk/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDplb295oHh94nzLnR_0Hk0gM--og\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.ytimg.com/vi/4VvgZjTwVsk/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpA
