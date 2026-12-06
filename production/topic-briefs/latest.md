@@ -1,12 +1,12 @@
 # Topic brief — 2026-12-06
 
-Generated 2026-12-06T05:18:30Z. Videos from the last 14 days doing at least 3.0x their own channel's median views (channel median over recent uploads, candidate excluded). Ranked by ratio; brand-fit rows first.
+Generated 2026-12-06T05:19:56Z. Videos from the last 14 days doing at least 3.0x their own channel's median views (channel median over recent uploads, candidate excluded). Ranked by ratio; brand-fit rows first.
 
-Candidates seen 120, kept after filters 15, channels measured 0, outliers 0. Source: YouTube public pages, 26 requests; counts are as displayed (rounded), not exact.
+Candidates seen 95, kept after filters 16, channels measured 0, outliers 0. Source: YouTube public pages, 25 requests; counts are as displayed (rounded), not exact.
 
 ## Why nothing passed
 
-below views_min: 63, longer than max_duration_s: 31, excluded term: 11
+below views_min: 44, longer than max_duration_s: 26, excluded term: 8, no view count: 1
 
 How to use: read `brand/raazverse.md` first. Pick one row that passes the topic filters, check the channel has no upload on it yet, then start `research.md` with the row copied at the top. Copy the topic and the shape, never the footage.
 
