@@ -1,0 +1,16 @@
+{
+ "privacy": "private",
+ "manifest": "production/03-voyager-light-day/publish.json",
+ "results": [
+  {
+   "key": "short-01",
+   "title": "24 Ghante Door: Voyager 1 Ne Bolna Kyun Band Kar Diya?",
+   "requested_privacy": "private",
+   "video_id": "Pbljsgcp9LQ",
+   "privacy": null,
+   "url": "https://youtu.be/Pbljsgcp9LQ",
+   "status": "UPLOADED",
+   "thumbnail": "OK"
+  }
+ ]
+}
