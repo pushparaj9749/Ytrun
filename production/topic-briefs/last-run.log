@@ -2,9 +2,9 @@ API read unavailable (YouTube API HTTP 403: {
   "error": {
     "code": 403,
     "message": "Request had insuffic); used public pages
-source page; 27 requests, 0 quota units; 107 candidates, 17 kept, 0 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
-  DEBUG {"renderers": 20, "sample": "{\"videoId\": \"QsHQxRlBy6Y\", \"thumbnail\": {\"thumbnails\": [{\"url\": \"https://i.ytimg.com/vi/QsHQxRlBy6Y/hq720.jpg?sqp=-oaymwEcCOgCEMoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDajkPvt517or2HmmCUcr0dF_rV2g\", \"width\": 360, \"height\": 202}, {\"url\": \"https://i.
-  CHANNEL {"channel": "UCZ3U63Ore3HFqIXaXyHsLpA"}
-  CHANNEL {"channel": "UCs_ineLBnNTGjrArNzjSLZg"}
-  CHANNEL {"channel": "UC16niRr50-MSBwiO3YDb3RA"}
-  CHANNEL {"channel": "UCo9Zw5KMNzXD63VNGLgnlog"}
+source page; 26 requests, 0 quota units; 115 candidates, 15 kept, 0 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
+  CHANNEL {"channel": "UC2uWDoWjt5RxLiGZt3C3VOw", "kinds": {"lockupViewModel": 30}, "rows": 30, "with_views": 0}
+  CHANNEL {"channel": "UChu7yStVJFbRRhbewWxOK3g", "kinds": {"lockupViewModel": 27}, "rows": 27, "with_views": 0}
+  CHANNEL {"channel": "UCBrugoOcfpAucH30XW6YmSA", "kinds": {"lockupViewModel": 6}, "rows": 6, "with_views": 0}
+  CHANNEL {"channel": "UCEuhsgmcQRbtfiz8KMfYwIQ", "kinds": {"lockupViewModel": 30}, "rows": 30, "with_views": 0}
+  CHANNEL {"channel": "UC-SMWDydAGeo_bd9NV8Nd3A", "kinds": {"lockupViewModel": 20}, "rows": 20, "with_views": 0}
