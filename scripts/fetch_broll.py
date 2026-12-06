@@ -56,14 +56,20 @@ def which_ffmpeg() -> str:
 FF = which_ffmpeg()
 
 
+def quote_url(url: str) -> str:
+    """NASA asset paths can contain spaces (video items are named after their title);
+    http.client rejects such a URL outright, so the path is percent-encoded first."""
+    return urllib.parse.quote(url, safe="/:?#[]@!$&'()*+,;=%~")
+
+
 def http_json(url: str, timeout: int = 60):
-    req = urllib.request.Request(url, headers={'User-Agent': UA})
+    req = urllib.request.Request(quote_url(url), headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode('utf-8'))
 
 
 def http_download(url: str, dest: Path, timeout: int = 300) -> bool:
-    req = urllib.request.Request(url, headers={'User-Agent': UA})
+    req = urllib.request.Request(quote_url(url), headers={'User-Agent': UA})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r, open(dest, 'wb') as fh:
             shutil.copyfileobj(r, fh, 1 << 20)

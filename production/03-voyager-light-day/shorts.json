@@ -65,7 +65,8 @@
      "slot": "earth-from-voyager",
      "dur": 2.0,
      "move": "drift",
-     "x": "cut"
+     "x": "cut",
+     "label": "ARCHIVAL 1977"
     },
     {
      "slot": "iss-message-voyager",
@@ -136,7 +137,8 @@
      "slot": "earth-from-voyager",
      "dur": 2.0,
      "move": "drift",
-     "x": "cut"
+     "x": "cut",
+     "label": "ARCHIVAL 1977"
     },
     {
      "slot": "iss-message-voyager",
