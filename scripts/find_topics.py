@@ -121,6 +121,11 @@ def ratio(views, channel_median):
     return round(views / channel_median, 2)
 
 
+def channel_judgeable(normal, cfg):
+    """A channel whose recent uploads get almost no views has no 'normal' to beat."""
+    return normal is not None and normal['median'] >= float(cfg.get('channel_median_min', 100))
+
+
 def excluded_reason(candidate, cfg):
     """Why a candidate cannot be an outlier for us, or None."""
     text = (candidate.get('title') or '').lower()
@@ -334,19 +339,27 @@ def parse_search_page(html, debug=None):
         return None
     out = []
     renderers = [vr for vr in _walk(data, 'videoRenderer') if vr.get('videoId')]
+    entry = {'renderers': len(renderers)}
     if debug is not None:
-        debug.append({'renderers': len(renderers),
-                      'sample': json.dumps(renderers[0], ensure_ascii=False)[:900] if renderers else ''})
+        debug.append(entry)
     for vr in renderers:
         vid = vr.get('videoId')
         runs = (vr.get('ownerText') or {}).get('runs') or [{}]
         browse = ((runs[0].get('navigationEndpoint') or {}).get('browseEndpoint')) or {}
-        title = _text(vr, 'title', 'runs') or _text(vr, 'title')
+        title = _text(vr, 'title') or _text(vr, 'headline')
+        age = parse_age_text(_text(vr, 'publishedTimeText'))
+        if age is None:   # older layouts keep "3 weeks ago" inside videoInfo runs
+            for run in (vr.get('videoInfo') or {}).get('runs') or []:
+                age = parse_age_text(run.get('text'))
+                if age is not None:
+                    break
+        if 'keys' not in entry:
+            entry['keys'] = sorted(vr.keys())[:40]
         out.append({'id': vid, 'title': title.strip(),
                     'channel_id': browse.get('browseId', ''),
-                    'channel_title': _text(vr, 'ownerText', 'runs') or _text(vr, 'ownerText'),
+                    'channel_title': _text(vr, 'ownerText') or _text(vr, 'longBylineText'),
                     'views': parse_view_text(_text(vr, 'viewCountText')),
-                    'age_days': parse_age_text(_text(vr, 'publishedTimeText')),
+                    'age_days': age,
                     'duration_s': parse_clock(_text(vr, 'lengthText')),
                     'published_at': '', 'likes': None, 'definition': None})
     return out
@@ -599,8 +612,12 @@ def scan(cfg, source, now, queries=None):
     results = []
     for c in kept:
         normal = channels.get(c['channel_id'])
-        r = ratio(c.get('views'), normal['median'] if normal else None)
+        if not channel_judgeable(normal, cfg):
+            skipped[c['id']] = 'channel too small to judge' if normal else 'channel not measured'
+            continue
+        r = ratio(c.get('views'), normal['median'])
         if r is None or r < float(cfg.get('ratio_min', 3)):
+            skipped[c['id']] = f'below ratio_min ({r}x)'
             continue
         age = age_days(c.get('published_at', ''), now)
         results.append({**c, 'ratio': r, 'channel_median': normal['median'],
@@ -609,7 +626,9 @@ def scan(cfg, source, now, queries=None):
                         'views_per_day': int(c['views'] / max(1.0, age or 1.0)),
                         'brand_fit': brand_fit(c, cfg),
                         'url': 'https://youtu.be/' + c['id']})
-    results.sort(key=lambda r: (not r['brand_fit'], -r['ratio']))
+    # rank: brand fit first, then the ratio capped at 100 (a 2-view channel's 172577x is noise,
+    # not a 1000x better idea than a 50x), then raw views
+    results.sort(key=lambda r: (not r['brand_fit'], -min(r['ratio'], 100.0), -(r['views'] or 0)))
 
     return {'generated_at': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'date': now.strftime('%Y-%m-%d'),
             'source': source.name,
@@ -645,7 +664,8 @@ def render_markdown(result, cfg):
     if not result['outliers'] and result.get('skipped'):
         reasons = {}
         for why in result['skipped'].values():
-            reasons[why.split(':')[0]] = reasons.get(why.split(':')[0], 0) + 1
+            key = why.split(' (')[0]
+            reasons[key] = reasons.get(key, 0) + 1
         lines += ['## Why nothing passed', '',
                   ', '.join(f'{k}: {v}' for k, v in sorted(reasons.items(), key=lambda kv: -kv[1])), '']
     lines += ['How to use: read `brand/raazverse.md` first. Pick one row that passes the topic '
