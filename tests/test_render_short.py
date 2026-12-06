@@ -61,6 +61,25 @@ class CalloutTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             RS.time_of_phrase(self.CUES, 'jo kahin nahi hai')
 
+    def test_phrase_falls_back_when_the_captions_are_spelled_differently(self):
+        # whisper may return the Hinglish narration in Devanagari: the Latin phrase is not
+        # in any cue, so the callout is placed from the script we control instead of raising.
+        dev = [[0.0, 2.0, 'अगर आप आज वॉयजर १ को हेलो बोलोगे।'],
+               [2.0, 5.0, 'सिग्नल को वहाँ तक २४ घंटे लगते हैं।'],
+               [5.0, 7.5, 'एक लाइट-डे दूर। २५.९ अरब किलोमीटर।']]
+        script = ('Agar aap aaj Voyager 1 ko hello bolo ge. Signal ko wahan tak 24 ghante lagte hain. '
+                  'Ek light-day door. 25.9 billion kilometre.')
+        at = RS.time_of_phrase(dev, '24 ghante', script, 7.5)
+        self.assertTrue(0.0 <= at <= 7.5)
+        self.assertEqual(RS.PHRASE_METHODS[-1]['how'], 'script-word-index')
+        # a cue that only differs in punctuation still matches exactly
+        punct = [[0.0, 2.0, 'Signal ko wahan tak, 24 ghante! lagte hain...']]
+        self.assertEqual(RS.time_of_phrase(punct, '24   ghante', script, 7.5), 0.0)
+        self.assertEqual(RS.PHRASE_METHODS[-1]['how'], 'aligned-exact')
+        # without the script there is no fallback, so an absent phrase stays fatal
+        with self.assertRaises(RuntimeError):
+            RS.time_of_phrase(dev, 'jo kahin nahi hai')
+
     def test_compose_adds_styles_and_animated_events(self):
         with tempfile.TemporaryDirectory() as d:
             base, out = Path(d) / 'x.ass', Path(d) / 'c.ass'

@@ -1,5 +1,5 @@
 {
- "note": "Standalone Short, fast-cut: no still longer than 3 s (enforced), four original animations with their own camera moves, kinetic callouts placed by spoken phrase, whoosh on every cut, riser into the 14 November reveal.",
+ "note": "Standalone Short, fast-cut: no still longer than 3 s (enforced), four original animations with their own camera moves, kinetic callouts placed by spoken phrase, whoosh on every cut, riser into the 14 November reveal and into the 2023 flashback. Planned shot time (67.2 s) is longer than the narration (62.7 s) on purpose, so the scale factor stays under 1 and no still is stretched past the 3-second rule.",
  "shorts": [
   {
    "key": "short-01",
@@ -17,7 +17,7 @@
     },
     {
      "explainer": "roundtrip",
-     "dur": 3.8,
+     "dur": 3.6,
      "x": "cut"
     },
     {
@@ -34,7 +34,7 @@
     },
     {
      "explainer": "lightday",
-     "dur": 7.5,
+     "dur": 6.2,
      "x": "cut"
     },
     {
@@ -52,7 +52,19 @@
     },
     {
      "explainer": "silence",
-     "dur": 6.5,
+     "dur": 5.8,
+     "x": "cut"
+    },
+    {
+     "slot": "dsn-dish",
+     "dur": 1.8,
+     "move": "punch",
+     "x": "hblur"
+    },
+    {
+     "slot": "earth-from-voyager",
+     "dur": 2.0,
+     "move": "drift",
      "x": "cut"
     },
     {
@@ -63,16 +75,17 @@
      "focus": "center"
     },
     {
-     "slot": "dsn-dish",
-     "dur": 1.8,
-     "move": "punch",
-     "x": "cut"
+     "slot": "voyager-antenna-earth",
+     "dur": 2.0,
+     "move": "tiltdown",
+     "x": "cut",
+     "label": "ARTIST CONCEPT"
     },
     {
-     "slot": "earth-from-voyager",
-     "dur": 2.0,
-     "move": "drift",
-     "x": "cut"
+     "slot": "dsn-canberra",
+     "dur": 1.8,
+     "move": "panr",
+     "x": "pixelize"
     },
     {
      "slot": "voyager-team-2024",
@@ -83,7 +96,7 @@
     },
     {
      "explainer": "fivemonths",
-     "dur": 6.5,
+     "dur": 5.8,
      "x": "wipeleft"
     },
     {
@@ -105,6 +118,24 @@
      "slot": "goldstone-antenna",
      "dur": 2.2,
      "move": "panl",
+     "x": "slideup"
+    },
+    {
+     "slot": "voyager-saturn-1980",
+     "dur": 2.0,
+     "move": "push",
+     "x": "cut"
+    },
+    {
+     "slot": "dsn-dish",
+     "dur": 1.8,
+     "move": "punch",
+     "x": "zoomin"
+    },
+    {
+     "slot": "earth-from-voyager",
+     "dur": 2.0,
+     "move": "drift",
      "x": "cut"
     },
     {
@@ -119,13 +150,19 @@
      "slot": "golden-record",
      "dur": 2.2,
      "move": "push",
+     "x": "circleopen"
+    },
+    {
+     "slot": "voyager-launch-pad",
+     "dur": 1.8,
+     "move": "tiltup",
      "x": "cut"
     },
     {
      "slot": "voyager-antenna-earth",
      "dur": 2.0,
      "move": "drift",
-     "x": "cut",
+     "x": "smoothleft",
      "label": "ARTIST CONCEPT"
     },
     {
@@ -140,28 +177,28 @@
      "text": "49 SAAL",
      "sub": "1977 mein launch hua",
      "at_text": "49 saal",
-     "y": 1010,
+     "y": 1120,
      "dur": 2.2
     },
     {
      "text": "25.9 BILLION KM",
      "sub": "ek light-day",
      "at_text": "25.9 billion",
-     "y": 1010,
+     "y": 1120,
      "dur": 2.4
     },
     {
      "text": "14 NOV 2026",
      "sub": "se sirf carrier tone",
      "at_text": "14 November se",
-     "y": 1010,
+     "y": 1120,
      "dur": 2.4
     },
     {
      "text": "48 GHANTE",
      "sub": "ek test ka jawab",
      "at_text": "48 ghante",
-     "y": 1010,
+     "y": 1120,
      "dur": 2.4
     }
    ],
@@ -171,6 +208,12 @@
      "at_text": "14 November se",
      "lead": 2.6,
      "volume": 0.32
+    },
+    {
+     "kind": "riser",
+     "at_text": "Theek teen saal pehle",
+     "lead": 2.0,
+     "volume": 0.24
     }
    ]
   }
