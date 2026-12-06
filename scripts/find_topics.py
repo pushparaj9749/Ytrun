@@ -373,11 +373,14 @@ def parse_channel_page(html, debug=None):
             lv = content['lockupViewModel']
             vid = lv.get('contentId') or ''
             views = None
-            for txt in _strings(lv):            # any text node mentioning views
-                if 'view' in txt.lower():
+            texts = [t for t in _strings(lv) if ':' not in t]
+            if debug is not None and 'lockup_sample' not in debug:
+                debug['lockup_sample'] = json.dumps(lv, ensure_ascii=False)[:1200]
+                debug['lockup_texts'] = texts[:12]
+            for txt in texts:                   # "1.2M views" / "1.2M बार देखा गया" / "कोई व्यू नहीं"
+                if any(k in txt.lower() for k in ('view', 'देख', 'व्यू')):
                     views = parse_view_text(txt)
-                    if views is not None:
-                        break
+                    break
             out.append((vid, views, None))
     if debug is not None:
         debug.update({'kinds': kinds, 'rows': len(out),
