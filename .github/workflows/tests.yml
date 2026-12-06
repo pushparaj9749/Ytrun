@@ -13,5 +13,6 @@ jobs:
           python-version: '3.11'
       # the same render dependencies the render workflows install; the renderer tests import
       # them at module level (the long-renderer smoke test additionally needs RAAZ_SMOKE=1)
-      - run: python -m pip install --upgrade pip && python -m pip install Pillow imageio-ffmpeg numpy pyyaml
-      - run: python -m unittest discover -s tests -v
+      - run: python -m pip install --upgrade pip && python -m pip install Pillow imageio-ffmpeg numpy pyyaml pytest
+      # pytest runs the unittest-style modules too; the long-renderer smoke test needs RAAZ_SMOKE=1
+      - run: python -m pytest tests -q
