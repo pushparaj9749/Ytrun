@@ -224,6 +224,18 @@ class PageSourceTests(unittest.TestCase):
         self.assertEqual(FT.parse_channel_page(self._page(chan)),
                          [('c0', 2000, None), ('c1', 3000, None), ('c2', 4000, None), ('c3', 2500, None)])
 
+    def test_lockup_view_model_parses_views_and_age(self):
+        lv = {'contentImage': {'thumbnailViewModel': {'image': {'sources': [{'url': 'https://i.ytimg.com/vi/vg6oCVVOwS8/hq720.jpg'}]}}},
+              'metadata': {'lockupMetadataViewModel': {'title': {'content': 'Zodiac mystery'},
+                                                     'metadata': {'contentMetadataViewModel': {'metadataRows': [
+                                                         {'metadataParts': [
+                                                             {'text': {'content': '60K'}, 'accessibilityLabel': '60K views',
+                                                              'leadingIcon': {'name': 'PLAY_ARROW_OUTLINED'}},
+                                                             {'text': {'content': '1 day ago'}, 'accessibilityLabel': '1 day ago'}]}]}}}}}
+        self.assertEqual(FT.parse_lockup(lv), ('vg6oCVVOwS8', 60000, 1))
+        html = '<script>var ytInitialData = ' + json.dumps({'x': [{'richItemRenderer': {'content': {'lockupViewModel': lv}}}]}) + ';</script>'
+        self.assertEqual(FT.parse_channel_page(html), [('vg6oCVVOwS8', 60000, 1)])
+
     def test_page_source_scan_finds_the_same_outlier(self):
         calls = []
 

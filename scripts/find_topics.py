@@ -370,18 +370,7 @@ def parse_channel_page(html, debug=None):
             out.append((vr.get('videoId'), parse_view_text(_text(vr, 'viewCountText')),
                         parse_age_text(_text(vr, 'publishedTimeText'))))
         elif kind == 'lockupViewModel':
-            lv = content['lockupViewModel']
-            vid = lv.get('contentId') or ''
-            views = None
-            texts = [t for t in _strings(lv) if ':' not in t]
-            if debug is not None and 'lockup_sample' not in debug:
-                debug['lockup_sample'] = json.dumps({k: v for k, v in lv.items() if k != 'contentImage'}, ensure_ascii=False)[:1400]
-                debug['lockup_texts'] = texts[:12]
-            for txt in texts:                   # "1.2M views" / "1.2M बार देखा गया" / "कोई व्यू नहीं"
-                if any(k in txt.lower() for k in ('view', 'देख', 'व्यू')):
-                    views = parse_view_text(txt)
-                    break
-            out.append((vid, views, None))
+            out.append(parse_lockup(content['lockupViewModel']))
     if debug is not None:
         debug.update({'kinds': kinds, 'rows': len(out),
                       'with_views': sum(1 for r in out if r[1] is not None)})
@@ -399,6 +388,47 @@ def _strings(node):
     elif isinstance(node, list):
         for v in node:
             yield from _strings(v)
+
+
+def parse_lockup(lv):
+    """Channel-tab lockupViewModel -> (video_id, views, age_days).
+
+    metadata.lockupMetadataViewModel.metadata.contentMetadataViewModel.metadataRows[0]
+    .metadataParts = [{"text": {"content": "60K"}, "accessibilityLabel": "60K views",
+    "leadingIcon": {"name": "PLAY_ARROW_OUTLINED"}}, {"text": {"content": "1 day ago"}}]
+    """
+    views = age = None
+    for rows in _walk_lists(lv, 'metadataRows'):
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            for part in row.get('metadataParts') or []:
+                txt = _text(part, 'text')
+                label = str(part.get('accessibilityLabel') or '')
+                icon = str((part.get('leadingIcon') or {}).get('name') or '')
+                if 'view' in label.lower() or icon == 'PLAY_ARROW_OUTLINED':
+                    views = parse_view_text(txt)
+                elif 'ago' in txt.lower() or 'ago' in label.lower():
+                    age = parse_age_text(txt or label)
+        if views is not None:
+            break
+    vid = lv.get('contentId') or ''
+    if not vid:   # some layouts: the id is only in the thumbnail URL
+        m = re.search(r'/vi/([A-Za-z0-9_-]{11})/', json.dumps(lv))
+        vid = m.group(1) if m else ''
+    return vid, views, age
+
+
+def _walk_lists(node, key):
+    """Yield every list value stored under `key` anywhere in a nested JSON tree."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == key and isinstance(v, list):
+                yield v
+            yield from _walk_lists(v, key)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _walk_lists(v, key)
 
 
 def _fetch_text(method, url, data=None, headers=None, timeout=60):
@@ -460,6 +490,8 @@ class PageSource:
         url = f'https://www.youtube.com/channel/{channel_id}/videos?hl=en'
         rows = parse_channel_page(self._get(url), dbg)
         self.channel_debug = (getattr(self, 'channel_debug', []) + [dbg])[-5:]
+        if rows is not None and len([v for _, v, _ in rows if v is not None]) < 3:
+            self.channel_debug[-1]['note'] = 'fewer than 3 items with view counts'
         if rows is None:
             return None
         views = [v for vid, v, _ in rows if vid not in exclude and v is not None]
@@ -677,7 +709,7 @@ def main(argv=None):
         print('  WARN', e)
     if not result['outliers']:
         for d in result.get('channel_debug', [])[:5]:
-            print('  CHANNEL', json.dumps(d, ensure_ascii=False)[:1700])
+            print('  CHANNEL', json.dumps(d, ensure_ascii=False)[:300])
     return 0
 
 
