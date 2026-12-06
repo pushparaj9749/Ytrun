@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T13:54:52Z",
+ "generated_at": "2026-12-06T14:03:39Z",
  "source_policy": "NASA Image and Video Library. NASA media usage guidelines: NASA content is generally not subject to copyright in the United States and credit is requested. Third-party credited material is excluded where the metadata identifies a non-NASA centre.",
  "slots": [
   {
@@ -42,11 +42,22 @@
   },
   {
    "slot": "voyager-antenna-earth",
-   "status": "missing",
+   "status": "ok",
    "kind": "image",
-   "queries": [
-    "Artist Concept of Voyager antenna pointing to Earth"
-   ]
+   "nasa_id": "PIA22921",
+   "title": "Voyager 2 and the Scale of the Solar System (Artist Concept)",
+   "source_url": "http://images-assets.nasa.gov/image/PIA22921/PIA22921~orig.jpg",
+   "page_url": "https://images.nasa.gov/details/PIA22921",
+   "credit": "JPL / NASA/JPL-Caltech",
+   "center": "JPL",
+   "photographer": "NASA/JPL-Caltech",
+   "date_created": "2018-12-10T00:00:00Z",
+   "query": "Artist Concept of Voyager",
+   "duration": 0.04,
+   "width": 1920,
+   "height": 1080,
+   "local_landscape": "production/03-voyager-light-day/broll/voyager-antenna-earth.jpg",
+   "local_vertical": null
   },
   {
    "slot": "dsn-dish",
@@ -88,10 +99,22 @@
   },
   {
    "slot": "voyager-team-2024",
-   "status": "error",
-   "error": "InvalidURL: URL can't contain control characters. '/video/JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft/JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft~medium.mp4' (found at least ' ')",
-   "traceback": "ache/Python/3.11.18/x64/lib/python3.11/http/client.py\", line 1351, in request\n    self._send_request(method, url, body, headers, encode_chunked)\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py\", line 1362, in _send_request\n    self.putrequest(method, url, **skips)\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py\", line 1196, in putrequest\n    self._validate_path(url)\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/http/client.py\", line 1296, in _validate_path\n    raise InvalidURL(f\"URL can't contain control characters. {url!r} \"\nhttp.client.InvalidURL: URL can't contain control characters. '/video/JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft/JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft~medium.mp4' (found at least ' ')\n",
-   "kind": "video"
+   "status": "ok",
+   "kind": "video",
+   "nasa_id": "JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft",
+   "title": "Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft",
+   "source_url": "http://images-assets.nasa.gov/video/JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft/JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft~medium.mp4",
+   "page_url": "https://images.nasa.gov/details/JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft",
+   "credit": "JPL",
+   "center": "JPL",
+   "photographer": "",
+   "date_created": "2024-04-25T00:00:00Z",
+   "query": "Voyager 1 Team Reacts to Receiving Engineering Data",
+   "duration": 43.76,
+   "width": 1280,
+   "height": 720,
+   "local_landscape": "production/03-voyager-light-day/broll/voyager-team-2024.mp4",
+   "local_vertical": "production/03-voyager-light-day/broll/voyager-team-2024-v.mp4"
   },
   {
    "slot": "golden-record",
@@ -209,11 +232,22 @@
   },
   {
    "slot": "earth-from-voyager",
-   "status": "missing",
+   "status": "ok",
    "kind": "image",
-   "queries": [
-    "Voyager 1 Earth Moon 1977"
-   ]
+   "nasa_id": "PIA01967",
+   "title": "Crescent-shaped Earth and Moon",
+   "source_url": "http://images-assets.nasa.gov/image/PIA01967/PIA01967~orig.jpg",
+   "page_url": "https://images.nasa.gov/details/PIA01967",
+   "credit": "JPL / NASA/JPL",
+   "center": "JPL",
+   "photographer": "NASA/JPL",
+   "date_created": "1999-05-15T10:03:01Z",
+   "query": "Crescent-shaped Earth and Moon",
+   "duration": 0.04,
+   "width": 565,
+   "height": 790,
+   "local_landscape": "production/03-voyager-light-day/broll/earth-from-voyager.jpg",
+   "local_vertical": null
   }
  ]
 }

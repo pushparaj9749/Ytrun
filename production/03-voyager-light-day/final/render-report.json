@@ -57,13 +57,13 @@
     {
      "i": 5,
      "slot": "voyager-antenna-earth",
-     "nasa_id": "",
+     "nasa_id": "PIA22921",
      "still": true,
      "move": "panl",
      "dur": 2.21,
      "x": "fade",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": "ARTIST CONCEPT"
     },
     {
      "i": 6,
@@ -97,13 +97,13 @@
     {
      "i": 9,
      "slot": "earth-from-voyager",
-     "nasa_id": "",
+     "nasa_id": "PIA01967",
      "still": true,
      "move": "drift",
      "dur": 2.04,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL",
+     "label": "ARCHIVAL 1977"
     },
     {
      "i": 10,
@@ -119,13 +119,13 @@
     {
      "i": 11,
      "slot": "voyager-antenna-earth",
-     "nasa_id": "",
+     "nasa_id": "PIA22921",
      "still": true,
      "move": "tiltdown",
      "dur": 2.04,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": "ARTIST CONCEPT"
     },
     {
      "i": 12,
@@ -141,12 +141,12 @@
     {
      "i": 13,
      "slot": "voyager-team-2024",
-     "nasa_id": "",
-     "still": true,
+     "nasa_id": "JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft",
+     "still": false,
      "move": null,
      "dur": 2.83,
      "x": "fade",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL",
      "label": ""
     },
     {
@@ -159,12 +159,12 @@
     {
      "i": 15,
      "slot": "voyager-team-2024",
-     "nasa_id": "",
-     "still": true,
+     "nasa_id": "JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft",
+     "still": false,
      "move": null,
      "dur": 2.42,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL",
      "label": ""
     },
     {
@@ -214,13 +214,13 @@
     {
      "i": 20,
      "slot": "earth-from-voyager",
-     "nasa_id": "",
+     "nasa_id": "PIA01967",
      "still": true,
      "move": "drift",
      "dur": 2.04,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL",
+     "label": "ARCHIVAL 1977"
     },
     {
      "i": 21,
@@ -258,13 +258,13 @@
     {
      "i": 24,
      "slot": "voyager-antenna-earth",
-     "nasa_id": "",
+     "nasa_id": "PIA22921",
      "still": true,
      "move": "drift",
      "dur": 2.04,
      "x": "smoothleft",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": "ARTIST CONCEPT"
     },
     {
      "i": 25,
@@ -278,16 +278,8 @@
      "label": ""
     }
    ],
-   "max_still_s": 2.83,
-   "missing_slots": [
-    "voyager-antenna-earth",
-    "earth-from-voyager",
-    "voyager-antenna-earth",
-    "voyager-team-2024",
-    "voyager-team-2024",
-    "earth-from-voyager",
-    "voyager-antenna-earth"
-   ],
+   "max_still_s": 2.62,
+   "missing_slots": [],
    "callouts": [
     {
      "text": "49 SAAL",
@@ -505,14 +497,14 @@
     }
    ],
    "credits": [
+    "JPL",
     "JPL / MDSCC/INTA, Francisco \"Paco\" Moreno",
     "JPL / NASA/JPL",
     "JPL / NASA/JPL-Caltech",
     "JPL / NASA/JPL-Caltech/KSC",
     "JSC",
     "MSFC",
-    "ORIGINAL ANIMATION",
-    "ORIGINAL GRAPHIC"
+    "ORIGINAL ANIMATION"
    ],
    "words": 200,
    "phrase_sync": [
