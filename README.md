@@ -62,6 +62,14 @@ For a real run, create your own research brief with the existing CLI, independen
 
 Optional original thumbnail generator: install `python -m pip install -r requirements-media.txt`; `raazverse.factory.thumbnail.create_thumbnail("Venus Ka Raaz", "outputs/thumb.png")` needs Pillow and a suitable licensed font. `factory.media` has optional espeak-ng TTS and FFmpeg/FFprobe tools, neither installed here. Minimal static rendering is not production-ready and no media has been rendered here. See architecture for safety limitations.
 
+## Katran-style loop: daily topic scan, page brain, word-timed captions
+
+`docs/FACTORY-SOP.md` is the operating procedure. Three zero-budget pieces implement it:
+
+- `scripts/find_topics.py` (run daily by `topic-brief.yml`) searches the niche in `brand/topics.json`, measures every hit against its own channel's median views, and writes `production/topic-briefs/latest.md`. Outliers first, brand-fit rows on top. Uses `YOUTUBE_API_KEY` or the publisher's OAuth refresh token, counts quota, never exceeds `quota_budget_units`.
+- `brand/raazverse.md` is the page brain: identity, style rules, hard constraints, topic filters, performance log, approvals. Read it before research; update it after publishing.
+- `scripts/align_captions.py` aligns the narration to the script with faster-whisper (CPU, int8) and writes `captions/long-ALIGNED.ass`; the renderers use it only when its hash matches the script and voice files, otherwise the estimate. `publish_youtube.build_metadata` rejects leaked generator text, bracketed alternatives, over-long tags.
+
 ## YouTube OAuth refresh-token check
 
 The manually triggered **Check YouTube OAuth** workflow exchanges the three repository secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN` for an access token without printing or storing it. It makes no YouTube channel or upload requests. A successful exchange validates the refresh-token exchange only, not the channel identity, OAuth scopes, publishing access, or quota.

@@ -12,6 +12,7 @@ import argparse
 import json
 import mimetypes
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -126,13 +127,39 @@ def retire_old(pub):
     return out
 
 
-def build_metadata(item, privacy='public'):
-    title = item['title'].strip()
+# Text a generator must never leak into public metadata. A solo creator's pipeline once
+# published titles ending in "Other options (YOUTUBE_RULES angles): ..."; these checks make
+# that class of mistake fail closed here.
+LEAK_PATTERNS = ('other options', 'youtuberules', 'youtube_rules', 'angles:', 'alternatives:',
+                 'option 1', 'option 2', 'draft title', 'pipeline')
+
+
+def check_metadata(title, description, tags):
+    title = (title or '').strip()
     if not (3 <= len(title) <= 100):
         raise ValueError('Title must be 3-100 characters: ' + title)
-    description = item['description']
+    if title != ' '.join(title.split()):
+        raise ValueError('Title has repeated or edge whitespace')
+    if any(ch in title for ch in '<>'):
+        raise ValueError('Title contains < or >')
+    if re.search(r'\[[^\]]*\]', title):
+        raise ValueError('Title contains bracketed text (alternatives?): ' + title)
+    lowered = title.lower()
+    for pat in LEAK_PATTERNS:
+        if pat in lowered:
+            raise ValueError(f'Title looks like leaked generator text ({pat!r}): ' + title)
     if len(description) > 5000:
         raise ValueError('Description too long')
+    if sum(len(t) for t in tags) > 500:
+        raise ValueError('Tags exceed 500 characters in total')
+    if any(not t.strip() or len(t) > 30 for t in tags):
+        raise ValueError('Tags must be 1-30 characters each')
+    return title
+
+
+def build_metadata(item, privacy='public'):
+    title = check_metadata(item['title'], item['description'], item.get('tags', []))
+    description = item['description']
     return {
         'snippet': {
             'title': title,

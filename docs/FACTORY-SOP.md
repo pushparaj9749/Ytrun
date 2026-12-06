@@ -1,0 +1,48 @@
+# Factory SOP — the Katran-style loop, adapted to RAAZVERSE
+
+The standard operating procedure for every episode. Written after studying how SoloDac's
+Katran runs its pages (daily outlier scan, per-page brain, word-timed captions, ask-first
+then autopilot, metadata hygiene). The central brain is this file; the page brain is
+`brand/raazverse.md`; the niche definition is `brand/topics.json`.
+
+## The loop
+
+| # | Step | Who / what | Output |
+|---|---|---|---|
+| 1 | **Scan** | `topic-brief.yml` runs daily (02:30 UTC, 08:00 IST) on `main`: `scripts/find_topics.py` | `production/topic-briefs/<date>.md`, `latest.md` |
+| 2 | **Pick** | the agent reads `latest.md` and `brand/raazverse.md`, applies the topic filters, checks the channel's uploads for duplicates | one topic, written at the top of `research.md` with the brief row it came from |
+| 3 | **Research** | primary sources first; every claim labelled; two independent sources for load-bearing claims | `production/<ep>/research.md` |
+| 4 | **Script** | `script.md` with `[NARRATOR]` blocks, fact-check notes, Shorts beats | `script.md`, `scenes.json` |
+| 5 | **Voice** | AI narration, one clip per scene, under the per-turn clip cap | `voice/*.mp3` |
+| 6 | **Footage** | licensed B-roll only (`slots.json`), previews inspected on a contact sheet, wrong hits re-queried | `broll/manifest.json`, `broll/preview/` |
+| 7 | **Captions** | word-timed: `scripts/align_captions.py` aligns the narration to the script; the renderer uses the aligned file only when its hash matches, otherwise the estimate | `captions/long-ALIGNED.ass` + report |
+| 8 | **Render** | `render-episode.yml`: fetch, explainers, long, shorts, QC frames, artifact | `final/*.mp4`, `final/qc/*.jpg`, `render-report.json` |
+| 9 | **QC** | inspect QC frames (captions above the bar, credits per shot, no overlap), read `render-report.json`, check `captions` source and coverage | `quality-report.md` |
+| 10 | **Metadata** | title, description, tags pass `publish_youtube.build_metadata` hygiene checks; thumbnail from AI art | `seo-draft.md`, `thumbnail.jpg` |
+| 11 | **Publish** | `publish-episode.yml` with `confirm=PUBLISH` and the render run id; fail-closed | `production/publish-results/run-<id>.txt` |
+| 12 | **Verify** | oEmbed for every id; record URLs in the quality report and the brain | `oembed-verification-ep<N>.json` |
+| 13 | **Learn** | append the row to the performance log; note what to repeat and what to avoid | `brand/raazverse.md` |
+
+## Gates (fail closed)
+
+- Research: no claim without a source label; load-bearing claims need two independent sources.
+- Footage: every slot resolved or visibly replaced by a labelled plate; credits burned in.
+- Captions: aligned file used only if its hash matches the script and voice files.
+- Metadata: `build_metadata` rejects titles outside 3 to 100 characters, descriptions over
+  5,000 characters, tags over 500 characters in total, and any leaked pipeline text
+  ("Other options", "YOUTUBE_RULES", "angles:", bracketed alternatives).
+- Publishing: `AUTO_PUBLISH` must be falsy, the dispatch input must be `PUBLISH`, renders
+  must exist, titles must not duplicate an existing upload.
+- After publishing: oEmbed must return 200 for every id.
+
+## Cadence
+
+- Topic scan: daily, automatic.
+- Episode: one long plus four Shorts, as often as the agent session allows; the target
+  from `config/settings.json` is one long and three Shorts per week.
+- Shorts from a published long may be cut on off-days from the strongest beats.
+
+## Ask-first ladder
+
+Every publish so far passed a manual QC gate. If the owner explicitly switches to
+autopilot, record it here with the date; until then the QC gate is mandatory.

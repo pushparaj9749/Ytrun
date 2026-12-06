@@ -1,0 +1,378 @@
+#!/usr/bin/env python3
+"""Daily outlier scan for the RAAZVERSE niche: what is working right now.
+
+Katran-style idea discovery without Katran. For every query in brand/topics.json the
+script searches recent YouTube videos, then compares each video's views with the median
+views of its OWN channel's recent uploads (the candidate itself excluded). A video that
+did 4x its channel's normal is an outlier whatever the channel size; a mega-channel's
+average upload is not. Results are ranked by ratio and written to
+production/topic-briefs/<date>.{json,md} plus latest.{json,md}.
+
+Stdlib only. The only network endpoints are googleapis.com. Credentials come from the
+environment and are never printed:
+  * YOUTUBE_API_KEY (Data API key), or
+  * YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN (the publisher's
+    OAuth refresh token, exchanged for an access token in-process).
+Quota is counted on every call: search.list = 100 units, everything else = 1. The run
+refuses to go past quota_budget_units.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import statistics
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+REST = 'https://www.googleapis.com/youtube/v3'
+TOKEN_URL = 'https://oauth2.googleapis.com/token'
+SEARCH_UNITS = 100
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class ApiError(RuntimeError):
+    def __init__(self, status, message):
+        super().__init__(f'YouTube API HTTP {status}: {message[:300]}')
+        self.status = status
+
+
+def http_json(method, url, data=None, headers=None, timeout=60):
+    req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as exc:
+        raise ApiError(exc.code, exc.read().decode('utf-8', 'replace')) from None
+
+
+class YouTube:
+    """API key or OAuth bearer, with a running quota tally and a hard budget."""
+
+    def __init__(self, api_key=None, client_id=None, client_secret=None,
+                 refresh_token=None, budget=6000, fetch=http_json):
+        self.fetch = fetch
+        self.budget = int(budget)
+        self.used = 0
+        self.calls = 0
+        self._key = api_key
+        self._headers = {}
+        if not api_key and client_id and client_secret and refresh_token:
+            body = json.dumps({'client_id': client_id, 'client_secret': client_secret,
+                               'refresh_token': refresh_token,
+                               'grant_type': 'refresh_token'}).encode()
+            tok = fetch('POST', TOKEN_URL, body, {'Content-Type': 'application/json'})
+            self._headers = {'Authorization': 'Bearer ' + tok['access_token']}
+        if not api_key and not self._headers:
+            raise RuntimeError('No YouTube credentials: set YOUTUBE_API_KEY, or the '
+                               'YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / '
+                               'YOUTUBE_REFRESH_TOKEN trio')
+
+    @classmethod
+    def from_env(cls, budget):
+        return cls(api_key=os.environ.get('YOUTUBE_API_KEY') or None,
+                   client_id=os.environ.get('YOUTUBE_CLIENT_ID'),
+                   client_secret=os.environ.get('YOUTUBE_CLIENT_SECRET'),
+                   refresh_token=os.environ.get('YOUTUBE_REFRESH_TOKEN'),
+                   budget=budget)
+
+    def get(self, path, params, units=1):
+        if self.used + units > self.budget:
+            raise RuntimeError(f'quota budget exhausted: used {self.used}, need {units} '
+                               f'more, budget {self.budget} units')
+        q = dict(params)
+        if self._key:
+            q['key'] = self._key
+        self.used += units
+        self.calls += 1
+        return self.fetch('GET', REST + path + '?' + urllib.parse.urlencode(q),
+                          headers=self._headers)
+
+
+# ------------------------------------------------------------------ pure helpers
+def parse_duration(value):
+    """ISO 8601 period (PT1M2S) to seconds, or None."""
+    m = re.fullmatch(r'P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?', value or '')
+    if not m or value == 'P':
+        return None
+    d, h, mi, s = (int(x) if x else 0 for x in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + s
+
+
+def median_views(values):
+    values = [v for v in values if v is not None]
+    return statistics.median(values) if values else None
+
+
+def ratio(views, channel_median):
+    if not views or not channel_median:
+        return None
+    return round(views / channel_median, 2)
+
+
+def excluded_reason(candidate, cfg):
+    """Why a candidate cannot be an outlier for us, or None."""
+    text = (candidate.get('title') or '').lower()
+    for term in cfg.get('exclude_terms', []):
+        if term.lower() in text:
+            return f'excluded term: {term}'
+    if candidate.get('views') is None:
+        return 'no view count'
+    if candidate['views'] < int(cfg.get('views_min', 0)):
+        return 'below views_min'
+    dur = candidate.get('duration_s')
+    if dur is not None and dur > int(cfg.get('max_duration_s', 10 ** 9)):
+        return 'longer than max_duration_s'
+    return None
+
+
+def brand_fit(candidate, cfg):
+    text = (candidate.get('title') or '').lower()
+    return any(t.lower() in text for t in cfg.get('brand_fit_terms', []))
+
+
+def age_days(published_at, now):
+    try:
+        then = dt.datetime.fromisoformat(published_at.replace('Z', '+00:00'))
+    except (AttributeError, ValueError):
+        return None
+    return max(0.0, (now - then).total_seconds() / 86400.0)
+
+
+# ------------------------------------------------------------------ API steps
+def search_query(yt, query, cfg, published_after):
+    """One search.list call (100 units) -> candidate dicts, deduplicated by caller."""
+    params = {'part': 'snippet', 'q': query['q'], 'type': 'video', 'maxResults': 25,
+              'order': 'viewCount', 'publishedAfter': published_after,
+              'regionCode': cfg.get('region', 'IN'),
+              'relevanceLanguage': cfg.get('language', 'hi'), 'safeSearch': 'none'}
+    if query.get('kind') == 'short':
+        params['videoDuration'] = 'short'
+    data = yt.get('/search', params, SEARCH_UNITS)
+    out = []
+    for item in data.get('items', []):
+        vid = (item.get('id') or {}).get('videoId')
+        snip = item.get('snippet') or {}
+        if not vid:
+            continue
+        out.append({'id': vid, 'title': snip.get('title', ''),
+                    'channel_id': snip.get('channelId', ''),
+                    'channel_title': snip.get('channelTitle', ''),
+                    'published_at': snip.get('publishedAt', ''),
+                    'query': query['q']})
+    return out
+
+
+def add_statistics(yt, candidates):
+    """videos.list in batches of 50: views, likes, duration."""
+    ids = [c['id'] for c in candidates]
+    for i in range(0, len(ids), 50):
+        data = yt.get('/videos', {'part': 'statistics,contentDetails',
+                                  'id': ','.join(ids[i:i + 50])})
+        by_id = {it['id']: it for it in data.get('items', [])}
+        for c in candidates[i:i + 50]:
+            it = by_id.get(c['id'])
+            if not it:
+                continue
+            st = it.get('statistics') or {}
+            vc = st.get('viewCount')
+            c['views'] = int(vc) if vc is not None else None
+            c['likes'] = int(st.get('likeCount') or 0)
+            c['duration_s'] = parse_duration((it.get('contentDetails') or {}).get('duration'))
+            c['definition'] = (it.get('contentDetails') or {}).get('definition')
+
+
+def channel_normal(yt, channel_id, cfg, exclude=frozenset()):
+    """The channel's own normal: median views over its recent uploads.
+
+    channels.list -> uploads playlist -> playlistItems.list (recent_n) -> videos.list.
+    Returns None when the channel is too new to judge (fewer than 3 videos with counts).
+    """
+    data = yt.get('/channels', {'part': 'statistics,contentDetails', 'id': channel_id})
+    items = data.get('items', [])
+    if not items:
+        return None
+    st = items[0].get('statistics') or {}
+    uploads = ((items[0].get('contentDetails') or {}).get('relatedPlaylists') or {}).get('uploads')
+    if not uploads:
+        return None
+    pl = yt.get('/playlistItems', {'part': 'contentDetails', 'maxResults': min(50, int(cfg.get('channel_recent_n', 50))),
+                                   'playlistId': uploads})
+    vids = [it['contentDetails']['videoId'] for it in pl.get('items', [])
+            if it.get('contentDetails', {}).get('videoId') not in exclude]
+    views = []
+    for i in range(0, len(vids), 50):
+        vs = yt.get('/videos', {'part': 'statistics', 'id': ','.join(vids[i:i + 50])})
+        for it in vs.get('items', []):
+            vc = (it.get('statistics') or {}).get('viewCount')
+            if vc is not None:
+                views.append(int(vc))
+    if len(views) < 3:
+        return None
+    return {'median': statistics.median(views), 'n': len(views),
+            'subscribers': int(st.get('subscriberCount') or 0),
+            'max': max(views)}
+
+
+def estimate_units(cfg, n_queries):
+    """Upper bound on quota for a run with this config."""
+    channels = min(int(cfg.get('max_channels', 40)), 25 * n_queries)
+    per_channel = 2 + (int(cfg.get('channel_recent_n', 50)) + 49) // 50
+    return n_queries * SEARCH_UNITS + n_queries * per_channel + channels * per_channel
+
+
+# ------------------------------------------------------------------ scan
+def scan(cfg, yt, now, queries=None):
+    """Run the whole scan. Returns the result dict (also the JSON output)."""
+    queries = queries or cfg['queries']
+    since = (now - dt.timedelta(days=int(cfg.get('lookback_days', 7)))).strftime('%Y-%m-%dT%H:%M:%SZ')
+    errors, candidates = [], {}
+
+    def guard(fn, *args, **kw):
+        try:
+            return fn(*args, **kw)
+        except ApiError as exc:
+            errors.append(str(exc))
+            return None
+
+    for q in queries:
+        found = guard(search_query, yt, q, cfg, since)
+        for c in found or []:
+            candidates.setdefault(c['id'], c)
+    if not candidates:
+        raise RuntimeError('no candidates: every search failed or returned nothing\n  '
+                           + '\n  '.join(errors))
+
+    cands = list(candidates.values())
+    guard(add_statistics, yt, cands)
+
+    kept, skipped = [], {}
+    for c in cands:
+        reason = excluded_reason(c, cfg)
+        if reason:
+            skipped[c['id']] = reason
+        else:
+            kept.append(c)
+
+    channel_ids, seen = [], set()
+    for c in sorted(kept, key=lambda k: -(k.get('views') or 0)):
+        cid = c['channel_id']
+        if cid and cid not in seen:
+            seen.add(cid)
+            channel_ids.append(cid)
+    channel_ids = channel_ids[:int(cfg.get('max_channels', 40))]
+    exclude = frozenset(c['id'] for c in kept)
+    channels = {}
+    for cid in channel_ids:
+        normal = guard(channel_normal, yt, cid, cfg, exclude)
+        if normal:
+            channels[cid] = normal
+
+    results = []
+    for c in kept:
+        normal = channels.get(c['channel_id'])
+        r = ratio(c.get('views'), normal['median'] if normal else None)
+        if r is None or r < float(cfg.get('ratio_min', 3)):
+            continue
+        age = age_days(c.get('published_at', ''), now)
+        results.append({**c, 'ratio': r, 'channel_median': normal['median'],
+                        'channel_subscribers': normal['subscribers'],
+                        'channel_recent_n': normal['n'], 'age_days': round(age, 1) if age is not None else None,
+                        'views_per_day': int(c['views'] / max(1.0, age or 1.0)),
+                        'brand_fit': brand_fit(c, cfg),
+                        'url': 'https://youtu.be/' + c['id']})
+    results.sort(key=lambda r: (not r['brand_fit'], -r['ratio']))
+
+    return {'generated_at': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'date': now.strftime('%Y-%m-%d'),
+            'config': {k: v for k, v in cfg.items() if k not in ('note', 'queries', 'exclude_terms', 'brand_fit_terms')},
+            'queries': [q['q'] for q in queries],
+            'quota': {'used_units': yt.used, 'calls': yt.calls, 'budget_units': yt.budget},
+            'errors': errors, 'candidates_seen': len(cands), 'candidates_kept': len(kept),
+            'channels_measured': len(channels), 'outliers': results}
+
+
+# ------------------------------------------------------------------ output
+def _cell(text):
+    return re.sub(r'[\[\]|]', ' ', str(text)).strip()
+
+
+def render_markdown(result, cfg):
+    lines = [f"# Topic brief — {result['date']}", '',
+             f"Generated {result['generated_at']}. Videos from the last {cfg.get('lookback_days', 7)} days "
+             f"doing at least {cfg.get('ratio_min')}x their own channel's median views "
+             f"(channel median over recent uploads, candidate excluded). Ranked by ratio; "
+             f"brand-fit rows first.", '',
+             f"Candidates seen {result['candidates_seen']}, kept after filters {result['candidates_kept']}, "
+             f"channels measured {result['channels_measured']}, outliers {len(result['outliers'])}. "
+             f"Quota {result['quota']['used_units']} units in {result['quota']['calls']} calls "
+             f"(budget {result['quota']['budget_units']}).", '']
+    if result['errors']:
+        lines += ['## API errors', ''] + [f'- {e}' for e in result['errors']] + ['']
+    lines += ['How to use: read `brand/raazverse.md` first. Pick one row that passes the topic '
+              'filters, check the channel has no upload on it yet, then start `research.md` with '
+              'the row copied at the top. Copy the topic and the shape, never the footage.', '',
+              '| # | Fit | Ratio | Views | Ch. median | Age d | Len s | Channel (subs) | Title | Query |',
+              '|---|---|---|---|---|---|---|---|---|---|']
+    for i, r in enumerate(result['outliers'], 1):
+        lines.append(f"| {i} | {'yes' if r['brand_fit'] else '-'} | {r['ratio']:.1f}x | {r['views']:,} | "
+                     f"{int(r['channel_median']):,} | {r['age_days']} | {r.get('duration_s') or '-'} | "
+                     f"{_cell(r['channel_title'])} ({r['channel_subscribers']:,}) | "
+                     f"[{_cell(r['title'])}]({r['url']}) | {r['query']} |")
+    if not result['outliers']:
+        lines.append('| - | - | - | - | - | - | - | - | no outlier passed the filters | - |')
+    lines += ['', 'Queries: ' + ', '.join(f'`{q}`' for q in result['queries']), '']
+    return '\n'.join(lines)
+
+
+def write_outputs(result, cfg, out_dir):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    md = render_markdown(result, cfg)
+    js = json.dumps(result, indent=1, ensure_ascii=False)
+    (out_dir / f"{result['date']}.md").write_text(md, encoding='utf-8')
+    (out_dir / f"{result['date']}.json").write_text(js, encoding='utf-8')
+    (out_dir / 'latest.md').write_text(md, encoding='utf-8')
+    (out_dir / 'latest.json').write_text(js, encoding='utf-8')
+    return out_dir / 'latest.md'
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('--config', default=str(ROOT / 'brand' / 'topics.json'))
+    ap.add_argument('--out-dir', default=str(ROOT / 'production' / 'topic-briefs'))
+    ap.add_argument('--query', action='append', help='run only this query (repeatable)')
+    ap.add_argument('--budget', type=int, help='override quota_budget_units')
+    args = ap.parse_args(argv)
+
+    cfg = json.loads(Path(args.config).read_text(encoding='utf-8'))
+    if args.budget:
+        cfg['quota_budget_units'] = args.budget
+    queries = cfg['queries']
+    if args.query:
+        queries = [{'q': q, 'kind': 'any'} for q in args.query]
+    need = estimate_units(cfg, len(queries))
+    if need > int(cfg['quota_budget_units']):
+        raise SystemExit(f'need about {need} units for {len(queries)} queries, budget is '
+                         f'{cfg["quota_budget_units"]}: pass --budget or fewer queries')
+
+    yt = YouTube.from_env(cfg['quota_budget_units'])
+    now = dt.datetime.now(dt.timezone.utc)
+    result = scan(cfg, yt, now, queries)
+    path = write_outputs(result, cfg, Path(args.out_dir))
+    print(f'quota used {yt.used} units in {yt.calls} calls; '
+          f'{result["candidates_seen"]} candidates, {result["candidates_kept"]} kept, '
+          f'{len(result["outliers"])} outliers -> {path}')
+    for r in result['outliers'][:12]:
+        print(f"  {r['ratio']:5.1f}x  {r['views']:>10,} views  {r['channel_title'][:28]:28}  "
+              f"{r['title'][:70]}")
+    for e in result['errors']:
+        print('  WARN', e)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

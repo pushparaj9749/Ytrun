@@ -64,12 +64,25 @@ jobs:
       - name: Render original explainers
         if: ${{ inputs.render_explainers }}
         run: python "$EPISODE/create_explainers.py"
+      - name: Align captions (word-timed, before the long render)
+        if: ${{ inputs.render_long }}
+        continue-on-error: true
+        env:
+          WHISPER_MODEL: small
+          WHISPER_LANGUAGE: auto
+        run: |
+          python -m pip install faster-whisper
+          python scripts/align_captions.py --episode "$EPISODE" \
+            || echo "ALIGN-NOT-OK (renderer falls back to estimated captions)"
       - name: Render long-form video
         if: ${{ inputs.render_long }}
         run: python "$EPISODE/render_long.py"
       - name: Render vertical Shorts
         if: ${{ inputs.render_shorts }}
-        run: python "$EPISODE/render_shorts.py"
+        env:
+          WHISPER_MODEL: small
+          WHISPER_LANGUAGE: auto
+        run: python "$EPISODE/render_shorts.py"   # aligns each Short's own voice track; falls back to estimates
       - name: Report resolved footage
         if: always()
         run: python scripts/broll_report.py --episode "$EPISODE"
