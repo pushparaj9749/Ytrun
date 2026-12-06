@@ -315,6 +315,8 @@ def _text(node, *path):
     if isinstance(cur, dict):
         if 'simpleText' in cur:
             return str(cur['simpleText'])
+        if 'content' in cur and isinstance(cur['content'], str):   # viewModel text nodes
+            return cur['content']
         if 'runs' in cur and cur['runs']:
             return str(cur['runs'][0].get('text', ''))
         return ''
