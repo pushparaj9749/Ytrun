@@ -385,9 +385,9 @@ class PageSource:
                                                'Cookie': 'CONSENT=YES+cb; SOCS=CAI'})
 
     def search(self, query, cfg, since):
-        # search filter tokens: Shorts only / uploaded this week (YouTube ignores unknown tokens,
+        # search filter tokens: Shorts only / uploaded this month (YouTube ignores unknown tokens,
         # so the lookback is applied again below rather than trusted to the token)
-        sp = 'EgIYAQ%3D%3D' if query.get('kind') == 'short' else 'EgIIAw%3D%3D'
+        sp = 'EgIYAQ%3D%3D' if query.get('kind') == 'short' else 'EgIIBA%3D%3D'   # Shorts / this month
         url = ('https://www.youtube.com/results?search_query=' + urllib.parse.quote(query['q'])
                + '&sp=' + sp + '&gl=' + cfg.get('region', 'IN') + '&hl=en')
         found = parse_search_page(self._get(url), self.debug)
