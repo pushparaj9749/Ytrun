@@ -39,6 +39,8 @@ PRIOR = 0.35         # pull toward the diagonal (expected position)
 HOLD = 0.30          # seconds a cue stays after its last word ends
 LEAD = 0.10          # estimate fallback: first cue starts this late in a scene
 TAIL = 0.55          # seconds of scene padding after the narration (plan tail_pad)
+RATE_MIN, RATE_MAX = 6.0, 24.0   # chars per second a cue can really be spoken at
+MIN_CUE = 0.3        # a cue shorter than this is a pile-up, not speech
 
 STYLES = {
     'long': {'playres': (1920, 1080),
@@ -347,6 +349,51 @@ def load_transcriber(model_size='small', language='en', compute_type='int8'):
     return transcribe
 
 
+def plausible(a, b, t):
+    """Could this text really be spoken between a and b?"""
+    d = b - a
+    if d < MIN_CUE:
+        return False
+    return len(t) < 20 or RATE_MIN <= len(t) / d <= RATE_MAX
+
+
+def spread(sentences, start, end):
+    """Place sentences between start and end in proportion to their length."""
+    weights = [max(12, len(s)) for s in sentences]
+    wsum, t, out = sum(weights), start, []
+    for s, w in zip(sentences, weights):
+        d = (end - start) * w / wsum
+        out.append([t, t + d - 0.04, s])
+        t += d
+    if out:
+        out[-1][1] = end
+    return out
+
+
+def retime(cues, total):
+    """Keep the plausible leading cues as aligned; re-spread the rest over the time left.
+
+    Forced alignment on Hinglish drifts inside long scenes: one wrong anchor late in
+    the audio squeezes every later sentence into the last few milliseconds. Walking
+    back one cue at a time until the remaining tail fits at a speakable rate keeps
+    the good part and estimates only the broken part. Returns (cues, kept, mode):
+    mode 'aligned' (nothing changed), 'hybrid' (tail re-spread) or 'estimated'
+    (nothing plausible; cues is None and the caller uses estimate_cues).
+    """
+    k = next((i for i, (a, b, t) in enumerate(cues) if not plausible(a, b, t)), len(cues))
+    while k > 0:
+        tail = [t for _, _, t in cues[k:]]
+        start = cues[k - 1][1] + 0.04
+        if sum(len(t) for t in tail) / max(0.1, total - start) <= RATE_MAX:
+            break
+        k -= 1
+    if k == len(cues):
+        return [list(c) for c in cues], k, 'aligned'
+    if k == 0:
+        return None, 0, 'estimated'
+    return [list(c) for c in cues[:k]] + spread(tail, cues[k - 1][1] + 0.04, total), k, 'hybrid'
+
+
 def align_audio(audio_path, text, total, transcribe, min_coverage=MIN_COVERAGE):
     res = align_words(text, transcribe(audio_path), total)
     res['ok'] = res['coverage'] >= min_coverage and bool(res['cues'])
@@ -420,30 +467,33 @@ def align_episode(episode, model_size='small', languages=('en', 'hi'),
             best = dict(res, language=lang) if best is None or res['coverage'] > best['coverage'] else best
             if res['ok']:
                 break
+        mode, kept, scene_cues = 'estimated', 0, estimate_cues(text, scene_dur)
         if best['ok']:
-            for a, b, txt in best['cues']:
-                cues.append([clock + a, clock + b, txt])
-            mode = 'aligned'
-        else:
-            for a, b, txt in estimate_cues(text, scene_dur):
-                cues.append([clock + a, clock + b, txt])
-            mode = 'estimated'
+            scene_cues, kept, mode = retime(best['cues'], vd)
+            if mode == 'estimated':
+                scene_cues, kept = estimate_cues(text, scene_dur), 0
+        cues.extend([clock + a, clock + b, txt] for a, b, txt in scene_cues)
         per_scene.append({'scene': s['n'], 'voice': s['voice'], 'mode': mode,
+                          'cues': len(scene_cues), 'cues_aligned': kept,
                           'coverage': round(best['coverage'], 3),
                           'anchors': best['anchors'], 'tokens': best['tokens'],
                           'heard': best['heard'], 'language': best['language'],
                           'voice_dur': round(vd, 3)})
         print(f"  scene {s['n']:02} {mode:9} coverage {best['coverage']:.0%} "
-              f"({best['anchors']}/{best['tokens']} tokens, lang {best['language']})", flush=True)
+              f"({best['anchors']}/{best['tokens']} tokens, lang {best['language']})"
+              + (f", tail re-spread from cue {kept + 1}/{len(scene_cues)}" if mode == 'hybrid' else ''),
+              flush=True)
         clock += scene_dur
 
-    aligned = sum(1 for p in per_scene if p['mode'] == 'aligned')
+    hybrid = sum(1 for p in per_scene if p['mode'] == 'hybrid')
+    aligned = sum(1 for p in per_scene if p['mode'] != 'estimated')   # word-timed, fully or partly
     tok = sum(p['tokens'] for p in per_scene) or 1
     overall = sum(p['anchors'] for p in per_scene) / tok
     ok = aligned * 2 >= len(per_scene) and overall >= min_coverage
     report = {'episode': ep.name, 'generated_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
               'model': model_size, 'languages': list(languages), 'min_coverage': min_coverage,
-              'episode_hash': h, 'ok': ok, 'aligned_scenes': aligned, 'scenes': len(per_scene),
+              'episode_hash': h, 'ok': ok, 'aligned_scenes': aligned, 'hybrid_scenes': hybrid,
+              'scenes': len(per_scene),
               'overall_coverage': round(overall, 3), 'cues': len(cues), 'per_scene': per_scene}
     return report, cues, h
 

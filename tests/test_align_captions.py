@@ -163,6 +163,34 @@ class EpisodeTests(unittest.TestCase):
                          encoding='utf-8')
             self.assertEqual(AC.narration_texts(p), ['Pehla block. Doosra line.', 'Teesra.'])
 
+    def test_retime_keeps_plausible_cues_and_respreads_a_piled_up_tail(self):
+        good = [[0.0, 3.0, 'Pehla sentence yahan hai.'], [3.04, 7.0, 'Doosra sentence bhi yahan hai.']]
+        bad = [[7.04, 7.07, 'Teesra sentence.'], [7.07, 7.08, 'Chautha sentence bhi hai.']]
+        cues, kept, mode = AC.retime(good + bad, total=20.0)
+        self.assertEqual((mode, kept), ('hybrid', 2))
+        self.assertEqual(cues[:2], good)                     # plausible prefix untouched
+        self.assertEqual([c[2] for c in cues], [c[2] for c in good + bad])
+        self.assertTrue(all(b - a >= AC.MIN_CUE for a, b, _ in cues))
+        self.assertTrue(all(cues[i][1] <= cues[i + 1][0] for i in range(len(cues) - 1)))
+        self.assertAlmostEqual(cues[-1][1], 20.0)
+
+    def test_retime_walks_back_until_the_tail_fits_at_a_speakable_rate(self):
+        # 200 chars cannot be spoken in the 0.5 s left after the second cue; giving up
+        # the second cue leaves 8 s for 250 chars (31 c/s), still too fast -> whole scene
+        cues = [[0.0, 2.0, 'A' * 30], [2.04, 9.5, 'B' * 50], [9.54, 9.55, 'C' * 100], [9.55, 9.56, 'D' * 100]]
+        out, kept, mode = AC.retime(cues, total=10.0)
+        self.assertEqual((mode, kept, out), ('estimated', 0, None))
+        # with less text the second cue is given up and the tail fits
+        cues[2][2], cues[3][2] = 'C' * 40, 'D' * 40
+        out, kept, mode = AC.retime(cues, total=10.0)
+        self.assertEqual((mode, kept), ('hybrid', 1))
+        self.assertEqual(out[0], cues[0])
+        self.assertAlmostEqual(out[-1][1], 10.0)
+
+    def test_retime_leaves_a_sane_scene_alone(self):
+        cues = [[0.0, 2.0, 'Ek line yahan hai.'], [2.04, 4.5, 'Doosri line bhi hai.']]
+        self.assertEqual(AC.retime(cues, 10.0), (cues, 2, 'aligned'))
+
 
 if __name__ == '__main__':
     unittest.main()
