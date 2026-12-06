@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  scene 00 aligned   coverage 65% (57/88 tokens, lang hi)
+  scene 01 aligned   coverage 65% (59/91 tokens, lang hi)
+  scene 02 aligned   coverage 50% (64/129 tokens, lang hi)
+  scene 03 aligned   coverage 62% (76/122 tokens, lang en)
+  scene 04 aligned   coverage 70% (88/126 tokens, lang hi)
+  scene 05 aligned   coverage 25% (31/122 tokens, lang en)
+  scene 06 aligned   coverage 26% (41/156 tokens, lang en)
+  scene 07 aligned   coverage 67% (66/99 tokens, lang hi)
+  scene 08 aligned   coverage 57% (91/159 tokens, lang hi)
+  scene 09 aligned   coverage 42% (48/114 tokens, lang en)
+ALIGNED ok: 10/10 scenes, overall coverage 52%, 131 cues -> production/02-mars-life/captions/long-ALIGNED.ass
