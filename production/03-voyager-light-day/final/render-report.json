@@ -6,17 +6,18 @@
    "output": "production/03-voyager-light-day/final/short-01-FINAL-1080x1920.mp4",
    "duration_s": 62.68,
    "captions": "aligned",
+   "mood": "mystery",
    "shots": [
     {
      "i": 0,
      "slot": "voyager-deep-space",
-     "nasa_id": "",
+     "nasa_id": "PIA17049",
      "still": true,
      "move": "punch",
      "dur": 1.83,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": "ARTIST CONCEPT"
     },
     {
      "i": 1,
@@ -28,23 +29,23 @@
     {
      "i": 2,
      "slot": "voyager-launch-pad",
-     "nasa_id": "",
+     "nasa_id": "PIA21746",
      "still": true,
      "move": "pull",
      "dur": 1.83,
      "x": "wipeleft",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL / NASA/JPL-Caltech/KSC",
      "label": ""
     },
     {
      "i": 3,
      "slot": "jupiter-red-spot",
-     "nasa_id": "",
+     "nasa_id": "PIA00022",
      "still": true,
      "move": "push",
      "dur": 1.62,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL / NASA/JPL",
      "label": ""
     },
     {
@@ -57,23 +58,23 @@
     {
      "i": 5,
      "slot": "voyager-antenna-earth",
-     "nasa_id": "",
+     "nasa_id": "PIA04495",
      "still": true,
      "move": "panl",
      "dur": 2.21,
      "x": "fade",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL",
+     "label": "ARTIST CONCEPT"
     },
     {
      "i": 6,
      "slot": "dsn-canberra",
-     "nasa_id": "",
+     "nasa_id": "PIA23797",
      "still": true,
      "move": "tiltup",
      "dur": 2.04,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL / NASA/JPL-Caltech",
      "label": ""
     },
     {
@@ -86,67 +87,67 @@
     {
      "i": 8,
      "slot": "dsn-dish",
-     "nasa_id": "",
+     "nasa_id": "PIA13277",
      "still": true,
      "move": "punch",
      "dur": 1.83,
      "x": "hblur",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL / NASA/JPL-Caltech",
      "label": ""
     },
     {
      "i": 9,
      "slot": "earth-from-voyager",
-     "nasa_id": "",
+     "nasa_id": "PIA01967",
      "still": true,
      "move": "drift",
      "dur": 2.04,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL",
+     "label": "ARCHIVAL 1977"
     },
     {
      "i": 10,
      "slot": "iss-message-voyager",
-     "nasa_id": "",
-     "still": true,
+     "nasa_id": "jsc2026m000957_From_the_International_Space_Station_to_Interstellar_Space_A_Message_for_Voyager_1_261119",
+     "still": false,
      "move": null,
      "dur": 2.62,
      "x": "fade",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JSC",
      "label": ""
     },
     {
      "i": 11,
      "slot": "voyager-antenna-earth",
-     "nasa_id": "",
+     "nasa_id": "PIA04495",
      "still": true,
      "move": "tiltdown",
      "dur": 2.04,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL",
+     "label": "ARTIST CONCEPT"
     },
     {
      "i": 12,
      "slot": "dsn-canberra",
-     "nasa_id": "",
+     "nasa_id": "PIA23797",
      "still": true,
      "move": "panr",
      "dur": 1.83,
      "x": "pixelize",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL / NASA/JPL-Caltech",
      "label": ""
     },
     {
      "i": 13,
      "slot": "voyager-team-2024",
-     "nasa_id": "",
-     "still": true,
+     "nasa_id": "JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft",
+     "still": false,
      "move": null,
      "dur": 2.83,
      "x": "fade",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL",
      "label": ""
     },
     {
@@ -159,150 +160,127 @@
     {
      "i": 15,
      "slot": "voyager-team-2024",
-     "nasa_id": "",
-     "still": true,
+     "nasa_id": "JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft",
+     "still": false,
      "move": null,
      "dur": 2.42,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL",
      "label": ""
     },
     {
      "i": 16,
      "slot": "voyager-deep-space",
-     "nasa_id": "",
+     "nasa_id": "PIA17049",
      "still": true,
      "move": "pull",
      "dur": 2.04,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": "ARTIST CONCEPT"
     },
     {
      "i": 17,
      "slot": "goldstone-antenna",
-     "nasa_id": "",
+     "nasa_id": "PIA26456",
      "still": true,
      "move": "panl",
      "dur": 2.21,
      "x": "slideup",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL / NASA/JPL-Caltech",
      "label": ""
     },
     {
      "i": 18,
      "slot": "voyager-saturn-1980",
-     "nasa_id": "",
+     "nasa_id": "8109363",
      "still": true,
      "move": "push",
      "dur": 2.04,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "MSFC",
      "label": ""
     },
     {
      "i": 19,
      "slot": "dsn-dish",
-     "nasa_id": "",
+     "nasa_id": "PIA13277",
      "still": true,
      "move": "punch",
      "dur": 1.83,
      "x": "zoomin",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL / NASA/JPL-Caltech",
      "label": ""
     },
     {
      "i": 20,
      "slot": "earth-from-voyager",
-     "nasa_id": "",
+     "nasa_id": "PIA01967",
      "still": true,
      "move": "drift",
      "dur": 2.04,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL",
+     "label": "ARCHIVAL 1977"
     },
     {
      "i": 21,
      "slot": "iss-message-voyager",
-     "nasa_id": "",
-     "still": true,
+     "nasa_id": "jsc2026m000957_From_the_International_Space_Station_to_Interstellar_Space_A_Message_for_Voyager_1_261119",
+     "still": false,
      "move": null,
      "dur": 2.42,
      "x": "fade",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JSC",
      "label": ""
     },
     {
      "i": 22,
      "slot": "golden-record",
-     "nasa_id": "",
+     "nasa_id": "PIA21741",
      "still": true,
      "move": "push",
      "dur": 2.21,
      "x": "circleopen",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL / NASA/JPL-Caltech",
      "label": ""
     },
     {
      "i": 23,
      "slot": "voyager-launch-pad",
-     "nasa_id": "",
+     "nasa_id": "PIA21746",
      "still": true,
      "move": "tiltup",
      "dur": 1.83,
      "x": "cut",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL / NASA/JPL-Caltech/KSC",
      "label": ""
     },
     {
      "i": 24,
      "slot": "voyager-antenna-earth",
-     "nasa_id": "",
+     "nasa_id": "PIA04495",
      "still": true,
      "move": "drift",
      "dur": 2.04,
      "x": "smoothleft",
-     "credit": "ORIGINAL GRAPHIC",
-     "label": ""
+     "credit": "JPL / NASA/JPL",
+     "label": "ARTIST CONCEPT"
     },
     {
      "i": 25,
      "slot": "pale-blue-dot",
-     "nasa_id": "",
+     "nasa_id": "PIA23645",
      "still": true,
      "move": "pull",
      "dur": 2.62,
      "x": "fade",
-     "credit": "ORIGINAL GRAPHIC",
+     "credit": "JPL / NASA/JPL-Caltech",
      "label": ""
     }
    ],
-   "max_still_s": 2.83,
-   "missing_slots": [
-    "voyager-deep-space",
-    "voyager-launch-pad",
-    "jupiter-red-spot",
-    "voyager-antenna-earth",
-    "dsn-canberra",
-    "dsn-dish",
-    "earth-from-voyager",
-    "iss-message-voyager",
-    "voyager-antenna-earth",
-    "dsn-canberra",
-    "voyager-team-2024",
-    "voyager-team-2024",
-    "voyager-deep-space",
-    "goldstone-antenna",
-    "voyager-saturn-1980",
-    "dsn-dish",
-    "earth-from-voyager",
-    "iss-message-voyager",
-    "golden-record",
-    "voyager-launch-pad",
-    "voyager-antenna-earth",
-    "pale-blue-dot"
-   ],
+   "max_still_s": 2.62,
+   "missing_slots": [],
    "callouts": [
     {
      "text": "49 SAAL",
@@ -448,8 +426,13 @@
     }
    ],
    "credits": [
-    "ORIGINAL ANIMATION",
-    "ORIGINAL GRAPHIC"
+    "JPL",
+    "JPL / NASA/JPL",
+    "JPL / NASA/JPL-Caltech",
+    "JPL / NASA/JPL-Caltech/KSC",
+    "JSC",
+    "MSFC",
+    "ORIGINAL ANIMATION"
    ],
    "words": 200,
    "phrase_sync": [
