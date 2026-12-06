@@ -15,36 +15,36 @@ Style: Sub,DejaVu Sans,46,&H004BB4F2,&H004BB4F2,&H001C0D08,&H00000000,-1,0,0,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:00:04.78,Cap,,0,0,0,,Agar aap aaj Voyager 1 ko hello bolo ge, to jawab aane mein poore do din
-Dialogue: 0,0:00:04.82,0:00:05.70,Cap,,0,0,0,,lagenge.
-Dialogue: 0,0:00:05.74,0:00:11.30,Cap,,0,0,0,,18 November 2026 ko NASA ka ye 49 saal purana spacecraft ek light-day door
-Dialogue: 0,0:00:11.34,0:00:12.36,Cap,,0,0,0,,pahunch gaya.
-Dialogue: 0,0:00:12.40,0:00:14.46,Cap,,0,0,0,,25.9 billion kilometre.
-Dialogue: 0,0:00:14.50,0:00:18.42,Cap,,0,0,0,,Signal ko wahan tak pahunchne mein 24 ghante lagte hain, aur wapas aane mein
-Dialogue: 0,0:00:18.46,0:00:19.10,Cap,,0,0,0,,aur 24.
-Dialogue: 0,0:00:19.14,0:00:23.28,Cap,,0,0,0,,Lekin jo signal us din Earth par aaya, usme kuch tha hi nahi.
-Dialogue: 0,0:00:23.32,0:00:26.74,Cap,,0,0,0,,14 November se Voyager 1 sirf ek khaali carrier tone bhej raha hai.
-Dialogue: 0,0:00:26.78,0:00:28.10,Cap,,0,0,0,,Koi science data nahi.
-Dialogue: 0,0:00:28.14,0:00:29.60,Cap,,0,0,0,,Koi engineering data nahi.
-Dialogue: 0,0:00:29.64,0:00:32.74,Cap,,0,0,0,,NASA kehti hai antenna abhi bhi Earth ki taraf point hai.
-Dialogue: 0,0:00:32.78,0:00:36.08,Cap,,0,0,0,,Lekin jo computer data pack karta hai, shayad wahi atak gaya hai.
-Dialogue: 0,0:00:36.12,0:00:36.76,Cap,,0,0,0,,Wajah?
-Dialogue: 0,0:00:36.80,0:00:38.36,Cap,,0,0,0,,Abhi kisi ko nahi pata.
-Dialogue: 0,0:00:38.40,0:00:39.82,Cap,,0,0,0,,Ye pehli baar nahi hai.
-Dialogue: 0,0:00:39.86,0:00:43.68,Cap,,0,0,0,,Theek teen saal pehle bhi 14 November ko Voyager 1 aise hi chup ho gaya tha.
-Dialogue: 0,0:00:43.72,0:00:45.06,Cap,,0,0,0,,Ek memory chip kharab thi.
-Dialogue: 0,0:00:45.10,0:00:47.18,Cap,,0,0,0,,Theek karne mein paanch mahine lag gaye.
-Dialogue: 0,0:00:47.22,0:00:48.52,Cap,,0,0,0,,Is baar bhi wahi hoga?
-Dialogue: 0,0:00:48.56,0:00:49.72,Cap,,0,0,0,,Kisi ko nahi pata.
+Dialogue: 0,0:00:04.82,0:00:05.58,Cap,,0,0,0,,lagenge.
+Dialogue: 0,0:00:05.62,0:00:11.30,Cap,,0,0,0,,18 November 2026 ko NASA ka ye 49 saal purana spacecraft ek light-day door
+Dialogue: 0,0:00:11.34,0:00:12.32,Cap,,0,0,0,,pahunch gaya.
+Dialogue: 0,0:00:12.36,0:00:14.74,Cap,,0,0,0,,25.9 billion kilometre.
+Dialogue: 0,0:00:14.78,0:00:18.42,Cap,,0,0,0,,Signal ko wahan tak pahunchne mein 24 ghante lagte hain, aur wapas aane mein
+Dialogue: 0,0:00:18.46,0:00:19.32,Cap,,0,0,0,,aur 24.
+Dialogue: 0,0:00:19.50,0:00:23.38,Cap,,0,0,0,,Lekin jo signal us din Earth par aaya, usme kuch tha hi nahi.
+Dialogue: 0,0:00:23.42,0:00:26.94,Cap,,0,0,0,,14 November se Voyager 1 sirf ek khaali carrier tone bhej raha hai.
+Dialogue: 0,0:00:26.98,0:00:28.04,Cap,,0,0,0,,Koi science data nahi.
+Dialogue: 0,0:00:28.08,0:00:29.58,Cap,,0,0,0,,Koi engineering data nahi.
+Dialogue: 0,0:00:29.62,0:00:32.76,Cap,,0,0,0,,NASA kehti hai antenna abhi bhi Earth ki taraf point hai.
+Dialogue: 0,0:00:32.80,0:00:36.04,Cap,,0,0,0,,Lekin jo computer data pack karta hai, shayad wahi atak gaya hai.
+Dialogue: 0,0:00:36.08,0:00:36.74,Cap,,0,0,0,,Wajah?
+Dialogue: 0,0:00:36.78,0:00:38.38,Cap,,0,0,0,,Abhi kisi ko nahi pata.
+Dialogue: 0,0:00:38.42,0:00:39.60,Cap,,0,0,0,,Ye pehli baar nahi hai.
+Dialogue: 0,0:00:39.64,0:00:43.82,Cap,,0,0,0,,Theek teen saal pehle bhi 14 November ko Voyager 1 aise hi chup ho gaya tha.
+Dialogue: 0,0:00:43.86,0:00:45.06,Cap,,0,0,0,,Ek memory chip kharab thi.
+Dialogue: 0,0:00:45.10,0:00:47.14,Cap,,0,0,0,,Theek karne mein paanch mahine lag gaye.
+Dialogue: 0,0:00:47.18,0:00:48.54,Cap,,0,0,0,,Is baar bhi wahi hoga?
+Dialogue: 0,0:00:48.58,0:00:49.72,Cap,,0,0,0,,Kisi ko nahi pata.
 Dialogue: 0,0:00:49.76,0:00:53.70,Cap,,0,0,0,,Har test ka jawab 48 ghante baad aata hai, isliye NASA keh rahi hai, hafte
-Dialogue: 0,0:00:53.74,0:00:54.72,Cap,,0,0,0,,lag sakte hain.
-Dialogue: 0,0:00:54.76,0:00:58.90,Cap,,0,0,0,,Aur signal rahe na rahe, Voyager 1 aage hi udta rahega, apne saath Golden
-Dialogue: 0,0:00:58.94,0:00:59.92,Cap,,0,0,0,,Record le kar.
-Dialogue: 0,0:00:59.96,0:01:02.66,Cap,,0,0,0,,Jab ye dobara bolega, sabse pehle yahin batayenge.
-Dialogue: 1,0:00:05.74,0:00:07.94,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}49 SAAL
-Dialogue: 1,0:00:05.89,0:00:07.94,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}1977 mein launch hua
-Dialogue: 1,0:00:12.40,0:00:14.80,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}25.9 BILLION KM
-Dialogue: 1,0:00:12.55,0:00:14.80,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}ek light-day
-Dialogue: 1,0:00:23.32,0:00:25.72,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}14 NOV 2026
-Dialogue: 1,0:00:23.47,0:00:25.72,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}se sirf carrier tone
+Dialogue: 0,0:00:53.74,0:00:54.60,Cap,,0,0,0,,lag sakte hain.
+Dialogue: 0,0:00:54.64,0:00:58.90,Cap,,0,0,0,,Aur signal rahe na rahe, Voyager 1 aage hi udta rahega, apne saath Golden
+Dialogue: 0,0:00:58.94,0:00:59.64,Cap,,0,0,0,,Record le kar.
+Dialogue: 0,0:00:59.68,0:01:02.66,Cap,,0,0,0,,Jab ye dobara bolega, sabse pehle yahin batayenge.
+Dialogue: 1,0:00:05.62,0:00:07.82,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}49 SAAL
+Dialogue: 1,0:00:05.77,0:00:07.82,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}1977 mein launch hua
+Dialogue: 1,0:00:12.36,0:00:14.76,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}25.9 BILLION KM
+Dialogue: 1,0:00:12.51,0:00:14.76,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}ek light-day
+Dialogue: 1,0:00:23.42,0:00:25.82,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}14 NOV 2026
+Dialogue: 1,0:00:23.57,0:00:25.82,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}se sirf carrier tone
 Dialogue: 1,0:00:49.76,0:00:52.16,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}48 GHANTE
 Dialogue: 1,0:00:49.91,0:00:52.16,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}ek test ka jawab

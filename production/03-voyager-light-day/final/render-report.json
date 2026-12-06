@@ -68,12 +68,12 @@
     {
      "i": 6,
      "slot": "dsn-canberra",
-     "nasa_id": "PIA26147",
+     "nasa_id": "PIA23797",
      "still": true,
      "move": "tiltup",
      "dur": 2.04,
      "x": "cut",
-     "credit": "JPL / MDSCC/INTA, Francisco \"Paco\" Moreno",
+     "credit": "JPL / NASA/JPL-Caltech",
      "label": ""
     },
     {
@@ -130,12 +130,12 @@
     {
      "i": 12,
      "slot": "dsn-canberra",
-     "nasa_id": "PIA26147",
+     "nasa_id": "PIA23797",
      "still": true,
      "move": "panr",
      "dur": 1.83,
      "x": "pixelize",
-     "credit": "JPL / MDSCC/INTA, Francisco \"Paco\" Moreno",
+     "credit": "JPL / NASA/JPL-Caltech",
      "label": ""
     },
     {
@@ -181,7 +181,7 @@
     {
      "i": 17,
      "slot": "goldstone-antenna",
-     "nasa_id": "PIA13277",
+     "nasa_id": "PIA26456",
      "still": true,
      "move": "panl",
      "dur": 2.21,
@@ -283,17 +283,17 @@
    "callouts": [
     {
      "text": "49 SAAL",
-     "at": 5.74,
+     "at": 5.62,
      "dur": 2.2
     },
     {
      "text": "25.9 BILLION KM",
-     "at": 12.4,
+     "at": 12.36,
      "dur": 2.4
     },
     {
      "text": "14 NOV 2026",
-     "at": 23.32,
+     "at": 23.42,
      "dur": 2.4
     },
     {
@@ -323,7 +323,7 @@
     },
     {
      "kind": "impact",
-     "at": 5.74,
+     "at": 5.62,
      "volume": 0.55,
      "lead": 0.0
     },
@@ -341,7 +341,7 @@
     },
     {
      "kind": "impact",
-     "at": 12.4,
+     "at": 12.36,
      "volume": 0.55,
      "lead": 0.0
     },
@@ -365,13 +365,13 @@
     },
     {
      "kind": "riser",
-     "at": 20.72,
+     "at": 20.82,
      "volume": 0.32,
      "lead": 2.6
     },
     {
      "kind": "impact",
-     "at": 23.32,
+     "at": 23.42,
      "volume": 0.55,
      "lead": 0.0
     },
@@ -419,7 +419,7 @@
     },
     {
      "kind": "riser",
-     "at": 37.86,
+     "at": 37.64,
      "volume": 0.24,
      "lead": 2.0
     },
@@ -498,7 +498,6 @@
    ],
    "credits": [
     "JPL",
-    "JPL / MDSCC/INTA, Francisco \"Paco\" Moreno",
     "JPL / NASA/JPL",
     "JPL / NASA/JPL-Caltech",
     "JPL / NASA/JPL-Caltech/KSC",
@@ -510,17 +509,17 @@
    "phrase_sync": [
     {
      "phrase": "49 saal",
-     "at": 5.74,
+     "at": 5.62,
      "how": "aligned-exact"
     },
     {
      "phrase": "25.9 billion",
-     "at": 12.4,
+     "at": 12.36,
      "how": "aligned-exact"
     },
     {
      "phrase": "14 November se",
-     "at": 23.32,
+     "at": 23.42,
      "how": "aligned-exact"
     },
     {
@@ -530,12 +529,12 @@
     },
     {
      "phrase": "14 November se",
-     "at": 23.32,
+     "at": 23.42,
      "how": "aligned-exact"
     },
     {
      "phrase": "Theek teen saal pehle",
-     "at": 39.86,
+     "at": 39.64,
      "how": "aligned-exact"
     }
    ],
