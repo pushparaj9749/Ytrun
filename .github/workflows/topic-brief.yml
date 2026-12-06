@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Scan the niche for outliers
+      - name: Scan the niche for outliers (log is committed, secrets are never printed)
         env:
           # Secrets reach the script through the environment only; the script never prints them.
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -25,8 +25,12 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           AUTO_PUBLISH: 'false'
-        run: python scripts/find_topics.py
-      - name: Commit the brief
+        run: |
+          mkdir -p production/topic-briefs
+          python scripts/find_topics.py 2>&1 | tee production/topic-briefs/last-run.log
+          exit "${PIPESTATUS[0]}"
+      - name: Commit the brief and the run log
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
