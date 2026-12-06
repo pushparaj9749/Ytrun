@@ -9,7 +9,7 @@ on:
       whisper_model:
         description: 'faster-whisper model size (tiny, base, small, medium)'
         required: false
-        default: 'small'
+        default: 'medium'
 permissions:
   contents: write
 concurrency:

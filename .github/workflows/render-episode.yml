@@ -68,7 +68,7 @@ jobs:
         if: ${{ inputs.render_long }}
         continue-on-error: true
         env:
-          WHISPER_MODEL: small
+          WHISPER_MODEL: medium
           WHISPER_LANGUAGE: auto
         run: |
           python -m pip install faster-whisper
@@ -80,7 +80,7 @@ jobs:
       - name: Render vertical Shorts
         if: ${{ inputs.render_shorts }}
         env:
-          WHISPER_MODEL: small
+          WHISPER_MODEL: medium
           WHISPER_LANGUAGE: auto
         run: python "$EPISODE/render_shorts.py"   # aligns each Short's own voice track; falls back to estimates
       - name: Report resolved footage
