@@ -15,6 +15,12 @@ environment and are never printed:
     OAuth refresh token, exchanged for an access token in-process).
 Quota is counted on every call: search.list = 100 units, everything else = 1. The run
 refuses to go past quota_budget_units.
+
+When no API credential can read public data (the publisher's OAuth token is upload-only,
+so search.list answers 403), the same scan runs against YouTube's public results and
+channel pages instead: approximate counts as displayed ("1.2M views"), the same ratio
+logic. The report records which source produced it. The API path is the accurate one;
+a free Data API key in the YOUTUBE_API_KEY secret switches it on.
 """
 from __future__ import annotations
 
@@ -226,8 +232,224 @@ def estimate_units(cfg, n_queries):
     return n_queries * SEARCH_UNITS + n_queries * per_channel + channels * per_channel
 
 
+# ------------------------------------------------------------------ page source (no API key)
+UA = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) '
+      'Chrome/124.0 Safari/537.36')
+
+
+def parse_view_text(text):
+    """'1,234,567 views' / '1.2M views' / '12K views' / 'No views' -> int or None."""
+    if not text:
+        return None
+    m = re.search(r'([\d.,]+)\s*([KMB])?', text, re.I)
+    if not m:
+        return None
+    try:
+        value = float(m.group(1).replace(',', ''))
+    except ValueError:
+        return None
+    mult = {'k': 1e3, 'm': 1e6, 'b': 1e9}.get((m.group(2) or '').lower(), 1)
+    return int(value * mult)
+
+
+def parse_age_text(text):
+    """'3 days ago' / '2 weeks ago' / '1 month ago' / '5 hours ago' -> days or None."""
+    if not text:
+        return None
+    m = re.search(r'(\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago', text, re.I)
+    if not m:
+        return None
+    n, unit = int(m.group(1)), m.group(2).lower()
+    return {'second': 1 / 86400, 'minute': 1 / 1440, 'hour': 1 / 24, 'day': 1,
+            'week': 7, 'month': 30, 'year': 365}[unit] * n
+
+
+def parse_clock(text):
+    """'0:45' / '1:02:03' -> seconds or None."""
+    if not text or not re.fullmatch(r'[\d:]+', text):
+        return None
+    secs = 0
+    for part in text.split(':'):
+        secs = secs * 60 + int(part)
+    return secs
+
+
+def initial_data(html):
+    """The ytInitialData JSON object embedded in a YouTube page, or None."""
+    m = re.search(r'ytInitialData\s*=\s*({.+?})\s*;\s*</script>', html, re.S)
+    if not m:
+        m = re.search(r'ytInitialData\s*=\s*({.+?});(?:var\s|</script>)', html, re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except ValueError:
+        return None
+
+
+def _walk(node, key):
+    """Yield every dict value stored under `key` anywhere in a nested JSON tree."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == key and isinstance(v, dict):
+                yield v
+            yield from _walk(v, key)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _walk(v, key)
+
+
+def _text(node, *path):
+    """Dig into ytInitialData text nodes; returns the first plain string found."""
+    cur = node
+    for p in path:
+        if not isinstance(cur, dict) or p not in cur:
+            return ''
+        cur = cur[p]
+    if isinstance(cur, dict):
+        if 'simpleText' in cur:
+            return str(cur['simpleText'])
+        if 'runs' in cur and cur['runs']:
+            return str(cur['runs'][0].get('text', ''))
+        return ''
+    return str(cur or '')
+
+
+def parse_search_page(html):
+    """videoRenderer entries of a results page -> candidate dicts with counts."""
+    data = initial_data(html)
+    if data is None:
+        return None
+    out = []
+    for vr in _walk(data, 'videoRenderer'):
+        vid = vr.get('videoId')
+        if not vid:
+            continue
+        runs = (vr.get('ownerText') or {}).get('runs') or [{}]
+        browse = ((runs[0].get('navigationEndpoint') or {}).get('browseEndpoint')) or {}
+        title = _text(vr, 'title', 'runs') or _text(vr, 'title')
+        out.append({'id': vid, 'title': title.strip(),
+                    'channel_id': browse.get('browseId', ''),
+                    'channel_title': _text(vr, 'ownerText', 'runs') or _text(vr, 'ownerText'),
+                    'views': parse_view_text(_text(vr, 'viewCountText')),
+                    'age_days': parse_age_text(_text(vr, 'publishedTimeText')),
+                    'duration_s': parse_clock(_text(vr, 'lengthText')),
+                    'published_at': '', 'likes': None, 'definition': None})
+    return out
+
+
+def parse_channel_page(html):
+    """richItemRenderer entries of a channel /videos tab -> [(video_id, views, age_days)]."""
+    data = initial_data(html)
+    if data is None:
+        return None
+    out = []
+    for item in _walk(data, 'richItemRenderer'):
+        vr = (item.get('content') or {}).get('videoRenderer') or {}
+        out.append((vr.get('videoId'), parse_view_text(_text(vr, 'viewCountText')),
+                    parse_age_text(_text(vr, 'publishedTimeText'))))
+    return out
+
+
+def _fetch_text(method, url, data=None, headers=None, timeout=60):
+    req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode('utf-8', 'replace')
+
+
+class PageSource:
+    """The same scan without an API key: YouTube's public results and channel pages.
+
+    Counts are as displayed (rounded), ages as displayed ('3 days ago'). Good enough to
+    rank outliers; the report says `source: page` so nobody mistakes it for exact data.
+    """
+    name = 'page'
+    used = 0
+    budget = 0
+
+    def __init__(self, fetch=None):
+        self.fetch = fetch or _fetch_text
+        self.calls = 0
+
+    def _get(self, url):
+        self.calls += 1
+        return self.fetch('GET', url, headers={'User-Agent': UA,
+                                               'Accept-Language': 'en-IN,en;q=0.9',
+                                               'Cookie': 'CONSENT=YES+cb; SOCS=CAI'})
+
+    def search(self, query, cfg, since):
+        # search filter tokens: Shorts only / uploaded this week (YouTube ignores unknown tokens,
+        # so the lookback is applied again below rather than trusted to the token)
+        sp = 'EgIYAQ%3D%3D' if query.get('kind') == 'short' else 'EgIIAw%3D%3D'
+        url = ('https://www.youtube.com/results?search_query=' + urllib.parse.quote(query['q'])
+               + '&sp=' + sp + '&gl=' + cfg.get('region', 'IN') + '&hl=en')
+        found = parse_search_page(self._get(url))
+        if found is None:
+            raise RuntimeError('results page had no ytInitialData for ' + query['q'])
+        now = dt.datetime.now(dt.timezone.utc)
+        lookback = float(cfg.get('lookback_days', 7))
+        kept = []
+        for c in found:
+            c['query'] = query['q']
+            if c['age_days'] is not None:
+                if c['age_days'] > lookback * 1.15:
+                    continue
+                c['published_at'] = (now - dt.timedelta(days=c['age_days'])).strftime('%Y-%m-%dT%H:%M:%SZ')
+            kept.append(c)
+        return kept
+
+    def stats(self, cands):
+        return None   # counts and lengths already came from the results page
+
+    def channel_normal(self, channel_id, cfg, exclude=frozenset()):
+        rows = parse_channel_page(self._get(f'https://www.youtube.com/channel/{channel_id}/videos?hl=en'))
+        if rows is None:
+            return None
+        views = [v for vid, v, _ in rows if vid not in exclude and v is not None]
+        if len(views) < 3:
+            return None
+        return {'median': statistics.median(views), 'n': len(views),
+                'subscribers': 0, 'max': max(views)}
+
+
+class ApiSource:
+    """The Data API behind the same interface as PageSource."""
+    name = 'api'
+
+    def __init__(self, yt):
+        self.yt = yt
+
+    used = property(lambda self: self.yt.used)
+    calls = property(lambda self: self.yt.calls)
+    budget = property(lambda self: self.yt.budget)
+
+    def search(self, query, cfg, since):
+        return search_query(self.yt, query, cfg, since)
+
+    def stats(self, cands):
+        return add_statistics(self.yt, cands)
+
+    def channel_normal(self, channel_id, cfg, exclude=frozenset()):
+        return channel_normal(self.yt, channel_id, cfg, exclude)
+
+
+def make_source(budget):
+    """API key or OAuth token when it can read; otherwise the public pages."""
+    try:
+        yt = YouTube.from_env(budget)
+    except RuntimeError:
+        return PageSource(), 'no YouTube API credentials; used public pages'
+    if yt._key:   # an API key reads public data without any scope question
+        return ApiSource(yt), None
+    try:          # the publisher's token may be upload-only: probe one cheap read first
+        yt.get('/videos', {'part': 'statistics', 'id': 'dQw4w9WgXcQ', 'maxResults': 1})
+        return ApiSource(yt), None
+    except (ApiError, RuntimeError, OSError) as exc:
+        return PageSource(), f'API read unavailable ({str(exc)[:90]}); used public pages'
+
+
 # ------------------------------------------------------------------ scan
-def scan(cfg, yt, now, queries=None):
+def scan(cfg, source, now, queries=None):
     """Run the whole scan. Returns the result dict (also the JSON output)."""
     queries = queries or cfg['queries']
     since = (now - dt.timedelta(days=int(cfg.get('lookback_days', 7)))).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -236,12 +458,17 @@ def scan(cfg, yt, now, queries=None):
     def guard(fn, *args, **kw):
         try:
             return fn(*args, **kw)
-        except ApiError as exc:
-            errors.append(str(exc))
+        except RuntimeError as exc:
+            if str(exc).startswith('quota budget exhausted'):
+                raise            # a half scan would read as "no outliers"; fail instead
+            errors.append(f'{type(exc).__name__}: {str(exc)[:300]}')
+            return None
+        except (ApiError, OSError) as exc:
+            errors.append(f'{type(exc).__name__}: {str(exc)[:300]}')
             return None
 
     for q in queries:
-        found = guard(search_query, yt, q, cfg, since)
+        found = guard(source.search, q, cfg, since)
         for c in found or []:
             candidates.setdefault(c['id'], c)
     if not candidates:
@@ -254,7 +481,7 @@ def scan(cfg, yt, now, queries=None):
                            + '\n  '.join(errors) + hint)
 
     cands = list(candidates.values())
-    guard(add_statistics, yt, cands)
+    guard(source.stats, cands)
 
     kept, skipped = [], {}
     for c in cands:
@@ -274,7 +501,7 @@ def scan(cfg, yt, now, queries=None):
     exclude = frozenset(c['id'] for c in kept)
     channels = {}
     for cid in channel_ids:
-        normal = guard(channel_normal, yt, cid, cfg, exclude)
+        normal = guard(source.channel_normal, cid, cfg, exclude)
         if normal:
             channels[cid] = normal
 
@@ -294,9 +521,11 @@ def scan(cfg, yt, now, queries=None):
     results.sort(key=lambda r: (not r['brand_fit'], -r['ratio']))
 
     return {'generated_at': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'date': now.strftime('%Y-%m-%d'),
+            'source': source.name,
             'config': {k: v for k, v in cfg.items() if k not in ('note', 'queries', 'exclude_terms', 'brand_fit_terms')},
             'queries': [q['q'] for q in queries],
-            'quota': {'used_units': yt.used, 'calls': yt.calls, 'budget_units': yt.budget},
+            'quota': {'used_units': getattr(source, 'used', 0), 'calls': getattr(source, 'calls', 0),
+                      'budget_units': getattr(source, 'budget', 0)},
             'errors': errors, 'candidates_seen': len(cands), 'candidates_kept': len(kept),
             'channels_measured': len(channels), 'outliers': results}
 
@@ -314,8 +543,10 @@ def render_markdown(result, cfg):
              f"brand-fit rows first.", '',
              f"Candidates seen {result['candidates_seen']}, kept after filters {result['candidates_kept']}, "
              f"channels measured {result['channels_measured']}, outliers {len(result['outliers'])}. "
-             f"Quota {result['quota']['used_units']} units in {result['quota']['calls']} calls "
-             f"(budget {result['quota']['budget_units']}).", '']
+             + (f"Quota {result['quota']['used_units']} units in {result['quota']['calls']} calls "
+                f"(budget {result['quota']['budget_units']})." if result.get('source') == 'api'
+                else f"Source: YouTube public pages, {result['quota']['calls']} requests; counts are as "
+                     f"displayed (rounded), not exact."), '']
     if result['errors']:
         lines += ['## API errors', ''] + [f'- {e}' for e in result['errors']] + ['']
     lines += ['How to use: read `brand/raazverse.md` first. Pick one row that passes the topic '
@@ -364,11 +595,14 @@ def main(argv=None):
         raise SystemExit(f'need about {need} units for {len(queries)} queries, budget is '
                          f'{cfg["quota_budget_units"]}: pass --budget or fewer queries')
 
-    yt = YouTube.from_env(cfg['quota_budget_units'])
+    source, note = make_source(cfg['quota_budget_units'])
+    if note:
+        print(note)
     now = dt.datetime.now(dt.timezone.utc)
-    result = scan(cfg, yt, now, queries)
+    result = scan(cfg, source, now, queries)
     path = write_outputs(result, cfg, Path(args.out_dir))
-    print(f'quota used {yt.used} units in {yt.calls} calls; '
+    print(f'source {source.name}; {result["quota"]["calls"]} requests, '
+          f'{result["quota"]["used_units"]} quota units; '
           f'{result["candidates_seen"]} candidates, {result["candidates_kept"]} kept, '
           f'{len(result["outliers"])} outliers -> {path}')
     for r in result['outliers'][:12]:

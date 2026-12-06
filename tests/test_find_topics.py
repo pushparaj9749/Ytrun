@@ -110,7 +110,7 @@ class FindTopicsTests(unittest.TestCase):
 
     def test_scan_ranks_outliers_with_brand_fit_first(self):
         yt = FakeYouTube()
-        res = FT.scan(CFG, yt, NOW)
+        res = FT.scan(CFG, FT.ApiSource(yt), NOW)
         ids = [r['id'] for r in res['outliers']]
         # v-big is 1.2x its channel's normal: not an outlier. v-nasa is 145x.
         self.assertEqual(ids, ['v-nasa'])
@@ -124,21 +124,21 @@ class FindTopicsTests(unittest.TestCase):
 
     def test_candidate_is_excluded_from_its_own_channel_median(self):
         yt = FakeYouTube()
-        res = FT.scan(CFG, yt, NOW)
+        res = FT.scan(CFG, FT.ApiSource(yt), NOW)
         # SmallSpace's other uploads are 2000, 3000, 4000, 2500 -> median 2750.
         self.assertEqual(res['outliers'][0]['channel_median'], 2750)
         self.assertEqual(res['outliers'][0]['channel_recent_n'], 4)
 
     def test_duplicate_hits_across_queries_are_merged(self):
         yt = FakeYouTube()
-        res = FT.scan(CFG, yt, NOW)
+        res = FT.scan(CFG, FT.ApiSource(yt), NOW)
         nasa = [r for r in res['outliers'] if r['id'] == 'v-nasa']
         self.assertEqual(len(nasa), 1)
         self.assertEqual(nasa[0]['query'], 'space mystery hindi')
 
     def test_quota_is_counted_and_within_budget(self):
         yt = FakeYouTube()
-        res = FT.scan(CFG, yt, NOW)
+        res = FT.scan(CFG, FT.ApiSource(yt), NOW)
         # 2 searches (100 each) + 1 statistics batch + 3 channels x 3 calls.
         self.assertEqual(yt.used, 100 + 100 + 1 + 9)
         self.assertEqual(res['quota']['used_units'], yt.used)
@@ -147,15 +147,15 @@ class FindTopicsTests(unittest.TestCase):
     def test_budget_is_enforced(self):
         yt = FakeYouTube(budget=150)
         with self.assertRaises(RuntimeError):
-            FT.scan(CFG, yt, NOW)
+            FT.scan(CFG, FT.ApiSource(yt), NOW)
 
     def test_every_search_failing_is_loud(self):
         yt = FakeYouTube(fail_search=True)
         with self.assertRaises(RuntimeError):
-            FT.scan(CFG, yt, NOW)
+            FT.scan(CFG, FT.ApiSource(yt), NOW)
 
     def test_markdown_lists_rows_and_links(self):
-        res = FT.scan(CFG, FakeYouTube(), NOW)
+        res = FT.scan(CFG, FT.ApiSource(FakeYouTube()), NOW)
         md = FT.render_markdown(res, CFG)
         self.assertIn('[NASA ne Mars par kya dekha?](https://youtu.be/v-nasa)', md)
         self.assertIn('145.4x', md)
@@ -174,3 +174,83 @@ class FindTopicsTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class PageSourceTests(unittest.TestCase):
+    """The no-API fallback parses YouTube's public results and channel pages."""
+
+    def _page(self, payload):
+        return '<html><script>var ytInitialData = ' + json.dumps(payload) + ';</script></html>'
+
+    def _video(self, vid, title, channel, cid, views, age, length):
+        return {'videoRenderer': {'videoId': vid,
+                                  'title': {'runs': [{'text': title}]},
+                                  'ownerText': {'runs': [{'text': channel,
+                                                          'navigationEndpoint': {'browseEndpoint': {'browseId': cid}}}]},
+                                  'viewCountText': {'simpleText': views},
+                                  'publishedTimeText': {'simpleText': age},
+                                  'lengthText': {'simpleText': length}}}
+
+    def test_text_parsers(self):
+        self.assertEqual(FT.parse_view_text('1,234,567 views'), 1234567)
+        self.assertEqual(FT.parse_view_text('1.2M views'), 1200000)
+        self.assertEqual(FT.parse_view_text('12K views'), 12000)
+        self.assertIsNone(FT.parse_view_text('No views'))
+        self.assertEqual(FT.parse_age_text('3 days ago'), 3)
+        self.assertEqual(FT.parse_age_text('2 weeks ago'), 14)
+        self.assertAlmostEqual(FT.parse_age_text('5 hours ago'), 5 / 24)
+        self.assertIsNone(FT.parse_age_text('premiered'))
+        self.assertEqual(FT.parse_clock('0:45'), 45)
+        self.assertEqual(FT.parse_clock('1:02:03'), 3723)
+        self.assertIsNone(FT.parse_clock(''))
+
+    def test_search_page_and_channel_page_parsing(self):
+        payload = {'contents': {'twoColumnSearchResultsRenderer': {'primaryContents': {'sectionListRenderer': {'contents': [
+            {'itemSectionRenderer': {'contents': [
+                self._video('v1', 'NASA ne kya dekha', 'SmallSpace', 'C-small', '400K views', '2 days ago', '0:58'),
+                self._video('v2', 'Daily upload', 'BigDaily', 'C-big', '120K views', '1 day ago', '12:00'),
+            ]}}]}}}}}
+        rows = FT.parse_search_page(self._page(payload))
+        self.assertEqual([r['id'] for r in rows], ['v1', 'v2'])
+        self.assertEqual(rows[0]['views'], 400000)
+        self.assertEqual(rows[0]['channel_id'], 'C-small')
+        self.assertEqual(rows[0]['duration_s'], 58)
+        self.assertEqual(rows[0]['age_days'], 2)
+        self.assertIsNone(FT.parse_search_page('<html>consent</html>'))
+
+        chan = {'contents': {'richGridRenderer': {'contents': [
+            {'richItemRenderer': {'content': {'videoRenderer': {'videoId': f'c{i}', 'viewCountText': {'simpleText': f'{v} views'}}}}}
+            for i, v in enumerate([2000, 3000, 4000, 2500])]}}}
+        self.assertEqual(FT.parse_channel_page(self._page(chan)),
+                         [('c0', 2000, None), ('c1', 3000, None), ('c2', 4000, None), ('c3', 2500, None)])
+
+    def test_page_source_scan_finds_the_same_outlier(self):
+        calls = []
+
+        def fetch(method, url, headers=None, timeout=60):
+            calls.append(url)
+            if 'results?' in url:
+                payload = {'x': [{'itemSectionRenderer': {'contents': [
+                    self._video('v-nasa', 'NASA ne Mars par kya dekha?', 'SmallSpace', 'C-small', '400K views', '2 days ago', '0:58'),
+                    self._video('v-big', 'Big channel daily upload', 'BigDaily', 'C-big', '120K views', '1 day ago', '3:00'),
+                ]}}]}
+                return self._page(payload)
+            if '/channel/C-small/' in url:
+                return self._page({'x': [{'richItemRenderer': {'content': {'videoRenderer': {'videoId': f's{i}', 'viewCountText': {'simpleText': f'{v} views'}}}}}
+                                          for i, v in enumerate([2000, 3000, 4000, 2500, 5000])]})
+            if '/channel/C-big/' in url:
+                return self._page({'x': [{'richItemRenderer': {'content': {'videoRenderer': {'videoId': f'b{i}', 'viewCountText': {'simpleText': '100K views'}}}}}
+                                          for i in range(8)]})
+            raise AssertionError(url)
+
+        src = FT.PageSource(fetch=fetch)
+        cfg = dict(CFG, queries=[{'q': 'space mystery hindi', 'kind': 'any'}])
+        res = FT.scan(cfg, src, NOW)
+        self.assertEqual(res['source'], 'page')
+        self.assertEqual([r['id'] for r in res['outliers']], ['v-nasa'])
+        self.assertEqual(res['outliers'][0]['ratio'], 133.33)
+        self.assertEqual(res['outliers'][0]['channel_median'], 3000)
+        self.assertEqual(res['quota']['used_units'], 0)
+        self.assertEqual(len(calls), 3)   # one search + two channel pages
+        md = FT.render_markdown(res, cfg)
+        self.assertIn('Source: YouTube public pages, 3 requests', md)
