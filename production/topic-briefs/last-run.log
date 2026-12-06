@@ -2,9 +2,17 @@ API read unavailable (YouTube API HTTP 403: {
   "error": {
     "code": 403,
     "message": "Request had insuffic); used public pages
-source page; 25 requests, 0 quota units; 95 candidates, 16 kept, 0 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
-  CHANNEL {"channel": "UCmphdqZNmqL72WJ2uyiNw5w", "kinds": {"lockupViewModel": 30}, "rows": 30, "with_views": 0, "note": "fewer than 3 items with view counts"}
-  CHANNEL {"channel": "UCBrugoOcfpAucH30XW6YmSA", "kinds": {"lockupViewModel": 6}, "rows": 6, "with_views": 0, "note": "fewer than 3 items with view counts"}
-  CHANNEL {"channel": "UCsX9i_NJVtpjnEPsnDzwpWg", "kinds": {"lockupViewModel": 30}, "rows": 30, "with_views": 0, "note": "fewer than 3 items with view counts"}
-  CHANNEL {"channel": "UC-SMWDydAGeo_bd9NV8Nd3A", "kinds": {"lockupViewModel": 20}, "rows": 20, "with_views": 0, "note": "fewer than 3 items with view counts"}
-  CHANNEL {"channel": "UC9xzW0eiLURYPPZTKRIHttw", "kinds": {"lockupViewModel": 1}, "rows": 1, "with_views": 0, "note": "fewer than 3 items with view counts"}
+source page; 29 requests, 0 quota units; 124 candidates, 18 kept, 15 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
+  172577.0x     345,154 views  [{'text': 'ANKIT AVASTHI', '  [{'text': 'SpaceX Starship: Elon Musk’s Mars Mission & The Future of S
+  7501.1x      67,510 views  [{'text': 'Quera Official',   [{'text': 'Planets BETTER Than Earth | हिंदी'}]
+   92.3x     115,436 views  [{'text': 'TV9 Bharatvarsh',  [{'text': 'Voyager 1: NASA ने रचा इतिहास! 2,590 करोड़ KM दूर, अब सिग्न
+   47.1x     658,862 views  [{'text': 'Indilinks News',   [{'text': 'SpaceX के स्टारशिप से जीत से isro की लगी लॉटरी, दुनिया का प
+   46.6x   1,165,873 views  [{'text': 'BBC News', 'navig  [{'text': 'Up close with a human brain - BBC News'}]
+   15.4x     215,126 views  [{'text': 'Indilinks News',   [{'text': 'शक्तिशाली Engine टेस्ट के बाद 13 दिन क्यों चुप रहा ISRO? खु
+   14.7x      21,969 views  [{'text': 'The Study Bro', '  [{'text': 'The making of a scientist class 10 in hindi | Full (हिंदी म
+    6.6x     118,747 views  [{'text': 'BHARAT Affairs',   [{'text': "ISRO's Answer to SpaceX? | SpaceX Makes History! | ISRO's R
+    4.7x      12,400 views  [{'text': 'Ultimate Fact', '  [{'text': 'Most Amazing Facts About Human Brain in Hindi'}]
+    3.3x      20,277 views  [{'text': 'ORBIS SPACE', 'na  [{'text': 'When Will Humans Actually Land on Mars? | हिंदी'}]
+  220115.1x     990,518 views  [{'text': 'FAKE HISTORY ', '  [{'text': '6 Sisters Found a 1000 Year Old Private Jet Buried in Snow 
+  79706.5x   1,195,598 views  [{'text': 'Zem TV', 'navigat  [{'text': 'Why Russia Sealed the Deepest Hole on Earth'}]
+  WARN RuntimeError: results page had no ytInitialData for black hole hindi
