@@ -99,9 +99,11 @@ def main() -> int:
     results = []
     for it in items:
         path = (ROOT / it['path']) if not Path(it['path']).is_absolute() else Path(it['path'])
-        record = {'key': it['key'], 'title': it['title'], 'requested_privacy': args.privacy}
+        record = {'key': it['key'], 'title': it['title'], 'requested_privacy': args.privacy,
+                  'publish_at': it.get('publish_at')}
         try:
-            video_id = pub.upload(dict(it, path=str(path)), args.privacy)
+            # a scheduled item is private until its time, whatever --privacy says
+            video_id = pub.upload(dict(it, path=str(path)), args.privacy, it.get('publish_at'))
             privacy = pub.verify_public(video_id)
             record.update(video_id=video_id, privacy=privacy, url='https://youtu.be/' + video_id,
                           status='UPLOADED' if privacy in (None, args.privacy) else 'UPLOADED_WRONG_PRIVACY')

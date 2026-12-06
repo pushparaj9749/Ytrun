@@ -53,7 +53,9 @@ import align_captions as AC  # noqa: E402
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 ROOT = Path(__file__).resolve().parent.parent
-BED_AUDIO = ROOT / 'production' / '01-m87-black-hole' / 'audio'
+# Original music and effects, synthesised by scripts/make_audio.py (zero budget, no
+# third-party audio). The directory is generated, not committed: run the script first.
+AUDIO = ROOT / 'audio'
 FONTS_DIR = ROOT / 'production' / '01-m87-black-hole' / 'fonts'
 DEJAVU = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 FONT = DEJAVU if Path(DEJAVU).exists() else str(FONTS_DIR / 'NotoSansDevanagari-Bold.ttf')
@@ -64,7 +66,17 @@ MOVES = ('push', 'pull', 'panl', 'panr', 'tiltup', 'tiltdown', 'punch', 'drift')
 TRANSITIONS = ('cut', 'fade', 'wipeleft', 'wiperight', 'wipeup', 'slideup', 'slidedown',
                'zoomin', 'circleopen', 'radial', 'hblur', 'pixelize', 'smoothup', 'smoothleft')
 EXPLAINERS = ('lightday', 'silence', 'fivemonths', 'roundtrip')
-SFX_FILES = {'whoosh': 'whoosh.mp3', 'impact': 'soft-impact.mp3', 'riser': 'riser.wav'}
+SFX_FILES = {'whoosh': 'whoosh.wav', 'whoosh-up': 'whoosh-up.wav', 'impact': 'impact.wav',
+             'riser': 'riser.wav', 'ding': 'ding.wav', 'swell': 'swell.wav', 'tick': 'tick.wav'}
+BED_MOODS = ('mystery', 'tense', 'hope', 'dark', 'upbeat')
+
+# The effect that matches the motion of each transition: a dissolve grows (swell), a lateral
+# move carries air (whoosh), an opening or a zoom pulls the other way (whoosh-up), a pixel
+# effect clicks. A hard cut gets nothing - see the sound-design note in build_short().
+TRANSITION_SFX = {'fade': 'swell', 'wipeleft': 'whoosh', 'wiperight': 'whoosh', 'wipeup': 'whoosh',
+                  'slideup': 'whoosh', 'slidedown': 'whoosh', 'smoothup': 'whoosh',
+                  'smoothleft': 'whoosh', 'hblur': 'whoosh', 'zoomin': 'whoosh-up',
+                  'circleopen': 'whoosh-up', 'radial': 'whoosh-up', 'pixelize': 'tick'}
 NAVY, GOLD_RGB, WHITE_RGB, SKY_RGB, RED_RGB = (8, 13, 28), (242, 184, 75), (250, 250, 252), (171, 217, 234), (214, 69, 48)
 
 
@@ -92,6 +104,8 @@ def load_plan(episode: Path) -> list[dict]:
     if len(set(keys)) != len(keys):
         raise RuntimeError('duplicate short keys in shorts.json')
     for spec in specs:
+        if spec.get('mood', 'mystery') not in BED_MOODS:
+            raise RuntimeError(f"unknown mood {spec.get('mood')!r}; choose from {', '.join(BED_MOODS)}")
         for shot in spec['shots']:
             if 'explainer' in shot:
                 if shot['explainer'] not in EXPLAINERS:
@@ -318,6 +332,25 @@ def time_of_phrase(cues: list, phrase: str, text: str | None = None,
     raise RuntimeError(f'{phrase!r} does not occur in the narration captions or the script')
 
 
+def emphasise_keyword(line: str) -> str:
+    """Gold on exactly one keyword per caption: a number if the line has one, else the
+    longest word. Emphasising everything emphasises nothing (playbook section 3)."""
+    if not line.startswith('Dialogue:') or ',Cap,' not in line:
+        return line
+    parts = line.split(',', 9)
+    if len(parts) < 10 or '\\pos' in parts[9]:
+        return line
+    words = parts[9].split(' ')
+    idx = next((i for i, w in enumerate(words) if any(c.isdigit() for c in w)), None)
+    if idx is None:
+        idx = max(range(len(words)), key=lambda i: len(words[i]))
+        if len(words[idx].strip('.,!?')) < 6:
+            return line
+    words[idx] = '{\\c&H004BB4F2&}' + words[idx] + '{\\c&H00FFFFFF&}'
+    parts[9] = ' '.join(words)
+    return ','.join(parts[:9]) + ',' + parts[9]
+
+
 def compose_captions(cues_ass: Path, cues: list, callouts: list, out: Path,
                      script: str | None = None, total: float | None = None) -> list[dict]:
     """Captions plus kinetic callouts (an ASS event each, popped in and faded out).
@@ -330,6 +363,7 @@ def compose_captions(cues_ass: Path, cues: list, callouts: list, out: Path,
              '-1,0,0,0,100,100,0,0,1,9,3,5,40,40,0,1')
     sub_style = ('Style: Sub,DejaVu Sans,46,&H004BB4F2,&H004BB4F2,&H001C0D08,&H00000000,'
                  '-1,0,0,0,100,100,0,0,1,5,2,5,40,40,0,1')
+    text = '\n'.join(emphasise_keyword(ln) for ln in text.split('\n'))
     text = text.replace('\n[Events]', f'\n{style}\n{sub_style}\n\n[Events]', 1)
     lines = []
     placed = []
@@ -767,9 +801,9 @@ def build_short(episode: Path, spec: dict, text: str, slots: dict) -> dict:
         f"drawbox=x=0:y=0:w=iw:h=190:color=0x101B31@0.74:t=fill",
         f"drawtext=fontfile={FONT}:text='RAAZVERSE':fontsize=56:fontcolor={GOLD}:x=48:y=40",
         f"drawbox=x=0:y=1490:w=iw:h=430:color=0x101B31@0.80:t=fill:enable='lt(t,{title_until})'",
-        f"drawbox=x=48:y=1530:w='420*min(1,max(0,(t-0.2)/0.7))':h=9:color={GOLD}:t=fill:enable='lt(t,{title_until})'",
+        f"drawbox=x=48:y=1530:w='420*min(1,max(0,t/0.22))':h=9:color={GOLD}:t=fill:enable='lt(t,{title_until})'",
         f"drawtext=fontfile={FONT}:text='{title}':fontsize=76:fontcolor=white:x=48:y=1570:"
-        f"alpha='min(1,max(0,(t-0.25)/0.8))*max(0,min(1,({title_until}-t)/0.4))':enable='lt(t,{title_until})'",
+        f"alpha='max(0,min(1,({title_until}-t)/0.4))':enable='lt(t,{title_until})'",
         "vignette=PI/5,noise=alls=5:allf=t+u",
     ]
     for st, cr, lab, dd, s in zip(starts, credits, labels, durs, shots):
@@ -778,7 +812,9 @@ def build_short(episode: Path, spec: dict, text: str, slots: dict) -> dict:
         safe = re.sub(r"[:'\\%]", ' ', f'FOOTAGE  /  {cr}' + (f'  -  {lab}' if lab else '')).replace('FOOTAGE  /', 'FOOTAGE /')
         chrome.append(f"drawtext=fontfile={FONT}:text='{safe}':fontsize=28:fontcolor={SKY}:"
                       f"x=w-tw-48:y=118:enable='between(t,{st:.3f},{st + dd:.3f})'")
-    chrome.append('fade=t=in:st=0:d=0.30,fade=t=out:st=%.3f:d=0.5,format=yuv420p[v]' % max(0.0, total - 0.5))
+    # No fade in and no fade out: the hook must be on screen on frame one, and the last
+    # frame has to flow straight back into the first so the Short loops.
+    chrome.append('format=yuv420p[v]')
     fl.append(f"{prev}{','.join(chrome)}")
     plate = tmp / 'plate.mp4'
     cmd += ['-filter_complex', ';'.join(fl), '-map', '[v]', '-an', '-t', f'{total:.3f}',
@@ -786,21 +822,37 @@ def build_short(episode: Path, spec: dict, text: str, slots: dict) -> dict:
             '-pix_fmt', 'yuv420p', str(plate)]
     run(cmd)
 
-    # ---- audio: whoosh on every cut, planned sfx, mystery bed ducked under the voice, -14 LUFS
-    cut_times = [st for st, s in zip(starts[1:], shots[1:]) if st > 0.3]
-    sfx_all = [{'kind': 'whoosh', 'at': round(max(0.0, st - 0.12), 3), 'volume': 0.3, 'lead': 0.0}
-               for st in cut_times]
+    # ---- audio: the mood bed ducked under the voice, effects only where the picture moves, -14 LUFS
+    # Sound design (owner, 2026-12-06: "har jagah whoosh ajeeb lag raha hai, su su su kar
+    # raha hai"). A whoosh on every cut stops being an accent and becomes a continuous hiss,
+    # so it is spent only where the picture actually travels: a moving transition gets air, a
+    # hard cut stays silent, the opening gets a swell that grows into the first cut, and a
+    # callout gets a hit. The bed carries the rhythm in between.
+    mood = spec.get('mood', 'mystery')
+    if mood not in BED_MOODS:
+        raise RuntimeError(f'unknown mood {mood!r}; choose from {", ".join(BED_MOODS)}')
+    sfx_all = []
+    cuts = [(st, sh) for st, sh in zip(starts[1:], shots[1:]) if st > 0.3]
+    for st, sh in cuts:
+        kind = TRANSITION_SFX.get(sh.get('x', 'cut'))
+        if kind:
+            sfx_all.append({'kind': kind, 'at': round(max(0.0, st - 0.16), 3),
+                            'volume': 0.34 if kind != 'swell' else 0.30, 'lead': 0.0})
+    if cuts:
+        sfx_all.append({'kind': 'swell', 'at': round(max(0.0, cuts[0][0] - 1.45), 3), 'volume': 0.42, 'lead': 0.0})
     sfx_all += sfx_plan
-    sfx_all += [{'kind': 'whoosh', 'at': 0.0, 'volume': 0.5, 'lead': 0.0}]
     for c in callouts:
-        sfx_all.append({'kind': 'impact', 'at': c['at'], 'volume': 0.55, 'lead': 0.0})
+        sfx_all.append({'kind': 'impact', 'at': c['at'], 'volume': 0.5, 'lead': 0.0})
     sfx_all.sort(key=lambda e: e['at'])
     for kind, fname in SFX_FILES.items():
         if kind not in SFX_LEN:
-            SFX_LEN[kind] = dur_of(BED_AUDIO / fname)
-    acmd = [FF, '-v', 'error', '-y', '-i', str(voice), '-stream_loop', '-1', '-i', str(BED_AUDIO / 'mystery-bed.mp3')]
+            SFX_LEN[kind] = dur_of(AUDIO / fname)
+    bed_file = AUDIO / f'bed-{mood}.mp3'
+    if not bed_file.exists():
+        raise RuntimeError(f'{bed_file} is missing: run `python scripts/make_audio.py --out audio` first')
+    acmd = [FF, '-v', 'error', '-y', '-i', str(voice), '-stream_loop', '-1', '-i', str(bed_file)]
     for e in sfx_all:
-        acmd += ['-i', str(BED_AUDIO / SFX_FILES[e['kind']])]
+        acmd += ['-i', str(AUDIO / SFX_FILES[e['kind']])]
     af = ['[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0[voice]', '[1:a]aresample=48000,volume=0.24[bed]',
           '[bed][voice]sidechaincompress=threshold=0.028:ratio=9:attack=12:release=380[duck]']
     labels_in = ['[voice]', '[duck]']
@@ -856,8 +908,8 @@ def build_short(episode: Path, spec: dict, text: str, slots: dict) -> dict:
     print(f'  {key} {total:.2f}s, {len(shots)} shots (longest still {max_still:.2f}s), '
           f'captions {cap_source}, {len(callouts)} callouts, {len(sfx_all)} sfx -> {out.name} {out.stat().st_size} bytes', flush=True)
     return {'key': key, 'output': str(out.relative_to(ROOT)), 'duration_s': round(total, 2),
-            'captions': cap_source, 'shots': report_shots, 'max_still_s': round(max_still, 2),
-            'missing_slots': missing, 'callouts': callouts, 'sfx': sfx_all,
+            'captions': cap_source, 'mood': mood, 'shots': report_shots,
+            'max_still_s': round(max_still, 2), 'missing_slots': missing, 'callouts': callouts, 'sfx': sfx_all,
             'credits': sorted(set(credits)), 'words': len(text.split()),
             'phrase_sync': list(PHRASE_METHODS), 'captions_source': cap_source}
 
