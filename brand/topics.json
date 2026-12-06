@@ -1,36 +1,108 @@
 {
-  "note": "Niche definition for scripts/find_topics.py, the daily outlier scan. Each query is a YouTube search term; a video is an outlier when its views are at least ratio_min times the median views of its own channel's recent uploads (the candidate itself excluded). kind=short restricts to videos under 4 minutes. Quota: search.list costs 100 units, every other call 1; the run refuses to exceed quota_budget_units.",
+  "note": "Niche definition for scripts/find_topics.py, the daily outlier scan. Each query is a YouTube search term; a video is an outlier when its views are at least ratio_min times the median views of its own channel's recent uploads (the candidate itself excluded). kind=short restricts the search to Shorts. Topics matter, not format: the duration cap only removes podcasts and movie recaps. quota_budget_units caps the Data API path (search.list = 100 units, other calls = 1); without a readable API credential the scan uses YouTube's public pages with counts as displayed.",
   "language": "hi",
   "region": "IN",
-  "lookback_days": 7,
+  "lookback_days": 14,
   "ratio_min": 3.0,
-  "views_min": 20000,
-  "max_duration_s": 180,
+  "views_min": 5000,
+  "max_duration_s": 1200,
   "max_channels": 40,
   "channel_recent_n": 50,
   "quota_budget_units": 6000,
   "queries": [
-    {"q": "space mystery hindi", "kind": "any"},
-    {"q": "nasa discovery hindi", "kind": "any"},
-    {"q": "black hole hindi", "kind": "any"},
-    {"q": "mars hindi", "kind": "any"},
-    {"q": "universe facts hindi shorts", "kind": "short"},
-    {"q": "unsolved mystery hindi", "kind": "any"},
-    {"q": "scientists discovered hindi", "kind": "any"},
-    {"q": "ocean mystery hindi", "kind": "any"},
-    {"q": "ancient mystery hindi", "kind": "any"},
-    {"q": "human brain facts hindi", "kind": "short"},
-    {"q": "james webb telescope hindi", "kind": "any"},
-    {"q": "isro mission hindi", "kind": "any"}
+    {
+      "q": "space mystery hindi",
+      "kind": "any"
+    },
+    {
+      "q": "nasa discovery hindi",
+      "kind": "any"
+    },
+    {
+      "q": "black hole hindi",
+      "kind": "any"
+    },
+    {
+      "q": "mars hindi",
+      "kind": "any"
+    },
+    {
+      "q": "universe facts hindi shorts",
+      "kind": "short"
+    },
+    {
+      "q": "unsolved mystery hindi",
+      "kind": "any"
+    },
+    {
+      "q": "scientists discovered hindi",
+      "kind": "any"
+    },
+    {
+      "q": "ocean mystery hindi",
+      "kind": "any"
+    },
+    {
+      "q": "ancient mystery hindi",
+      "kind": "any"
+    },
+    {
+      "q": "human brain facts hindi",
+      "kind": "short"
+    },
+    {
+      "q": "james webb telescope hindi",
+      "kind": "any"
+    },
+    {
+      "q": "isro mission hindi",
+      "kind": "any"
+    }
   ],
   "exclude_terms": [
-    "movie", "trailer", "song", "motivation", "astrology", "horoscope",
-    "kavya", "podcast", "comedy", "roast", "reaction", "gaming", "web series"
+    "movie",
+    "trailer",
+    "song",
+    "motivation",
+    "astrology",
+    "horoscope",
+    "kavya",
+    "podcast",
+    "comedy",
+    "roast",
+    "reaction",
+    "gaming",
+    "web series"
   ],
   "brand_fit_terms": [
-    "nasa", "isro", "esa", "scientist", "study", "research", "galaxy", "mars",
-    "black hole", "jupiter", "webb", "ocean", "brain", "dinosaur", "fossil",
-    "alien", "signal", "pharaoh", "pyramid", "volcano", "telescope", "planet",
-    "exoplanet", "quantum", "virus", "bacteria", "mummy", "cave", "wreck"
+    "nasa",
+    "isro",
+    "esa",
+    "scientist",
+    "study",
+    "research",
+    "galaxy",
+    "mars",
+    "black hole",
+    "jupiter",
+    "webb",
+    "ocean",
+    "brain",
+    "dinosaur",
+    "fossil",
+    "alien",
+    "signal",
+    "pharaoh",
+    "pyramid",
+    "volcano",
+    "telescope",
+    "planet",
+    "exoplanet",
+    "quantum",
+    "virus",
+    "bacteria",
+    "mummy",
+    "cave",
+    "wreck"
   ]
 }
