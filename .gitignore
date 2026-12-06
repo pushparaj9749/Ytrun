@@ -19,3 +19,11 @@ production/02-mars-life/broll/*.mp4
 production/02-mars-life/broll/*.jpg
 production/02-mars-life/broll/_raw/
 production/02-mars-life/final/_work/
+
+# Standalone Shorts (production/<NN>-<slug>/): clips are re-downloaded by scripts/fetch_broll.py,
+# finals live in the workflow artifact; previews, manifest, captions, QC sheet and voice are committed.
+production/*/broll/*.mp4
+production/*/broll/*.jpg
+production/*/broll/_raw/
+production/*/final/*.mp4
+production/*/final/_*/

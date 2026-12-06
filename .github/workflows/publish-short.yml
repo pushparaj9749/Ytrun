@@ -1,0 +1,71 @@
+name: Publish Short to YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Episode directory inside production/ (its publish.json names the items)'
+        required: true
+      render_run_id:
+        description: 'Run id of the "Render Short" workflow that produced the final'
+        required: true
+      confirm:
+        description: Must be exactly PUBLISH (fail-closed gate)
+        required: true
+      privacy:
+        description: 'private = the YouTube version of a draft: only you can see it until you flip it'
+        type: choice
+        options: [private, unlisted, public]
+        default: private
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EPISODE: ${{ inputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download rendered finals from the render run
+        uses: actions/download-artifact@v4
+        with:
+          name: short-renders
+          run-id: ${{ inputs.render_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          # the artifact's paths are relative to the episode's final/ directory
+          path: ${{ env.EPISODE }}/final
+      - name: Show render sizes (fails loudly if the artifact landed elsewhere)
+        run: ls -la "$EPISODE"/final/*.mp4 || { echo "NO FINALS DOWNLOADED"; exit 1; }
+      - name: Publish (secrets via env only, never printed; every gate is fail-closed)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          AUTO_PUBLISH: 'false'
+          PUBLISH_RESULTS: production/publish-results/$(basename "$EPISODE")-render-${{ inputs.render_run_id }}.json
+        run: |
+          NAME=$(basename "$EPISODE")
+          python scripts/publish_items.py --manifest "$EPISODE/publish.json" \
+            --confirm "${{ inputs.confirm }}" --privacy "${{ inputs.privacy }}" \
+            | tee "production/publish-results/$NAME-render-${{ inputs.render_run_id }}.log"
+          test "${PIPESTATUS[0]}" -eq 0
+      - name: Commit results and the duplicate registry
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p production/publish-results
+          git add -A production/publish-results
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Publish results: $EPISODE render ${{ inputs.render_run_id }} [skip ci]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+            git push
+          fi

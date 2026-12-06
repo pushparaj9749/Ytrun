@@ -23,6 +23,28 @@ then autopilot, metadata hygiene). The central brain is this file; the page brai
 | 12 | **Verify** | oEmbed for every id; record URLs in the quality report and the brain | `oembed-verification-ep<N>.json` |
 | 13 | **Learn** | append the row to the performance log; note what to repeat and what to avoid | `brand/raazverse.md` |
 
+## The standalone Short (the daily Katran unit)
+
+A Short is produced on its own, not cut from a long: one outlier row, one dedicated 30-60 s
+script, one narration clip, its own shot list. Directory `production/<NN>-<slug>/` holds
+`research.md`, `script.md`, `voice/`, `slots.json`, `shorts.json`, `publish.json`,
+`thumbnail.jpg`, `asset-rights.md`.
+
+| # | Step | Tool | Output |
+|---|---|---|---|
+| S1 | **Pick** | the agent reads the brief row, applies the brain's filters, checks for duplicates | row copied to the top of `research.md` |
+| S2 | **Research** | primary sources, every claim labelled, status date for news-dependent topics | `research.md` |
+| S3 | **Script** | one `[NARRATOR]` block, hedges spoken out loud, callout phrases chosen | `script.md`, `shorts.json` |
+| S4 | **Voice** | AI narration clip | `voice/short-01.mp3` |
+| S5 | **Footage** | `slots.json` queries checked against the NASA library | `broll/manifest.json`, previews |
+| S6 | **Render** | `render-short.yml`: fetch, word-time captions, render, QC contact sheet | `final/short-01-FINAL-1080x1920.mp4` (artifact), `final/qc/*-sheet.jpg` (committed) |
+| S7 | **QC** | inspect the contact sheet and full frames: cuts every <= 3 s, credits per shot, captions readable, callouts land on the spoken phrase, no plate where footage was expected | `quality-report.md` |
+| S8 | **Publish** | `publish-short.yml` with `confirm=PUBLISH`; default `privacy=private`, which is YouTube's draft: the owner reviews and flips it public | `production/publish-results/<slug>-render-<id>.json` |
+
+Pace rule (owner, 2026-12-06): no still image stays on screen longer than 3 seconds and the
+edit must not be boring. `scripts/render_short.py` refuses to render a plan that would break
+the 3-second rule; explainers are moving pictures and may run longer.
+
 ## Gates (fail closed)
 
 - Research: no claim without a source label; load-bearing claims need two independent sources.
@@ -48,4 +70,8 @@ Every publish so far passed a manual QC gate. If the owner explicitly switches t
 autopilot, record it here with the date; until then the QC gate is mandatory.
 
 Topic choice is ask-first too: the daily brief lands in the open `topic-brief` issue and
-nothing is produced until the owner comments a row number there.
+nothing is produced until the owner comments a row number there. Owner's instruction of
+2026-12-06 ("tu bhi mere niche ke reels dekh aur bana reels aur upload kar jaisa wo karta
+hai"): the agent may pick the row itself from the brief for standalone Shorts and upload
+them, Katran-style, as private drafts that the owner reviews before they go public. The QC
+pass stays mandatory for every item.
