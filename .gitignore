@@ -27,3 +27,6 @@ production/*/broll/*.jpg
 production/*/broll/_raw/
 production/*/final/*.mp4
 production/*/final/_*/
+
+# Original music beds and SFX are synthesised on demand (scripts/make_audio.py), never committed.
+/audio/

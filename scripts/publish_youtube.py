@@ -10,6 +10,7 @@ stops remaining items. The workflow dispatch input must equal PUBLISH.
 """
 import argparse
 import json
+from datetime import datetime, timezone
 import mimetypes
 import os
 import re
@@ -157,7 +158,8 @@ def check_metadata(title, description, tags):
     return title
 
 
-def build_metadata(item, privacy='public'):
+def build_metadata(item, privacy='public', publish_at=None):
+    """Metadata for one upload. `publish_at` schedules it (YouTube needs a private video)."""
     title = check_metadata(item['title'], item['description'], item.get('tags', []))
     description = item['description']
     return {
@@ -168,14 +170,29 @@ def build_metadata(item, privacy='public'):
             'categoryId': '28',
             'defaultLanguage': 'hi',
         },
-        'status': {
-            'privacyStatus': privacy,
-            'selfDeclaredMadeForKids': False,
-            'embeddable': True,
-            'publicStatsViewable': True,
-            'license': 'youtube',
-        },
+        'status': _status(privacy, publish_at),
     }
+
+
+def _status(privacy, publish_at=None):
+    status = {
+        'privacyStatus': privacy,
+        'selfDeclaredMadeForKids': False,
+        'embeddable': True,
+        'publicStatsViewable': True,
+        'license': 'youtube',
+    }
+    if not publish_at:
+        return status
+    dt = datetime.fromisoformat(str(publish_at))
+    if dt.tzinfo is None:
+        raise ValueError('publish_at must carry a timezone, e.g. 2026-12-09T16:00:00+05:30')
+    if dt <= datetime.now(timezone.utc):
+        raise ValueError(f'publish_at is in the past ({publish_at}); scheduling would publish now')
+    # YouTube only schedules a private video: publishAt with any other status is rejected.
+    status['privacyStatus'] = 'private'
+    status['publishAt'] = dt.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    return status
 
 
 def is_duplicate(existing_titles, title):
@@ -256,8 +273,8 @@ class Publisher:
             print('WARN playlistItems network error:', exc)
         return titles
 
-    def upload(self, item, privacy='public'):
-        metadata = build_metadata(item, privacy)
+    def upload(self, item, privacy='public', publish_at=None):
+        metadata = build_metadata(item, privacy, publish_at)
         path = item['path']
         size = os.path.getsize(path)
         init_url = API + '/videos?uploadType=resumable&part=snippet,status'

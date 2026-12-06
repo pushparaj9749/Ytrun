@@ -16,6 +16,10 @@ on:
         type: choice
         options: [private, unlisted, public]
         default: private
+      artifact_name:
+        description: 'Artifact of the render run: short-renders (Render Short) or unit-renders (Render unit)'
+        type: string
+        default: 'short-renders'
 permissions:
   contents: write
   actions: read
@@ -35,13 +39,15 @@ jobs:
       - name: Download rendered finals from the render run
         uses: actions/download-artifact@v4
         with:
-          name: short-renders
+          name: ${{ inputs.artifact_name || 'short-renders' }}
           run-id: ${{ inputs.render_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           # the artifact's paths are relative to the episode's final/ directory
           path: ${{ env.EPISODE }}/final
       - name: Show render sizes (fails loudly if the artifact landed elsewhere)
         run: ls -la "$EPISODE"/final/*.mp4 || { echo "NO FINALS DOWNLOADED"; exit 1; }
+      - name: Packaging check (title, description, hashtags, schedule; fail-closed)
+        run: python scripts/packaging.py --episode "$EPISODE"
       - name: Publish (secrets via env only, never printed; every gate is fail-closed)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}

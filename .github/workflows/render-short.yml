@@ -35,6 +35,8 @@ jobs:
           python-version: '3.11'
       - name: Install render and alignment dependencies
         run: python -m pip install --upgrade pip && python -m pip install Pillow imageio-ffmpeg numpy faster-whisper
+      - name: Synthesise the original music beds and effects (audio/ is generated, never committed)
+        run: python scripts/make_audio.py --out audio
       - name: Fetch licensed B-roll (manifest records every item; unresolved slots become labelled plates)
         if: ${{ inputs.fetch_broll }}
         continue-on-error: true

@@ -10,13 +10,13 @@
     {
      "i": 0,
      "slot": "voyager-deep-space",
-     "nasa_id": "PIA17049",
+     "nasa_id": "",
      "still": true,
      "move": "punch",
      "dur": 1.83,
      "x": "cut",
-     "credit": "JPL / NASA/JPL-Caltech",
-     "label": "ARTIST CONCEPT"
+     "credit": "ORIGINAL GRAPHIC",
+     "label": ""
     },
     {
      "i": 1,
@@ -28,23 +28,23 @@
     {
      "i": 2,
      "slot": "voyager-launch-pad",
-     "nasa_id": "PIA21746",
+     "nasa_id": "",
      "still": true,
      "move": "pull",
      "dur": 1.83,
      "x": "wipeleft",
-     "credit": "JPL / NASA/JPL-Caltech/KSC",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
      "i": 3,
      "slot": "jupiter-red-spot",
-     "nasa_id": "PIA00022",
+     "nasa_id": "",
      "still": true,
      "move": "push",
      "dur": 1.62,
      "x": "cut",
-     "credit": "JPL / NASA/JPL",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
@@ -57,23 +57,23 @@
     {
      "i": 5,
      "slot": "voyager-antenna-earth",
-     "nasa_id": "PIA04495",
+     "nasa_id": "",
      "still": true,
      "move": "panl",
      "dur": 2.21,
      "x": "fade",
-     "credit": "JPL / NASA/JPL",
-     "label": "ARTIST CONCEPT"
+     "credit": "ORIGINAL GRAPHIC",
+     "label": ""
     },
     {
      "i": 6,
      "slot": "dsn-canberra",
-     "nasa_id": "PIA23797",
+     "nasa_id": "",
      "still": true,
      "move": "tiltup",
      "dur": 2.04,
      "x": "cut",
-     "credit": "JPL / NASA/JPL-Caltech",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
@@ -86,67 +86,67 @@
     {
      "i": 8,
      "slot": "dsn-dish",
-     "nasa_id": "PIA13277",
+     "nasa_id": "",
      "still": true,
      "move": "punch",
      "dur": 1.83,
      "x": "hblur",
-     "credit": "JPL / NASA/JPL-Caltech",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
      "i": 9,
      "slot": "earth-from-voyager",
-     "nasa_id": "PIA01967",
+     "nasa_id": "",
      "still": true,
      "move": "drift",
      "dur": 2.04,
      "x": "cut",
-     "credit": "JPL / NASA/JPL",
-     "label": "ARCHIVAL 1977"
+     "credit": "ORIGINAL GRAPHIC",
+     "label": ""
     },
     {
      "i": 10,
      "slot": "iss-message-voyager",
-     "nasa_id": "jsc2026m000957_From_the_International_Space_Station_to_Interstellar_Space_A_Message_for_Voyager_1_261119",
-     "still": false,
+     "nasa_id": "",
+     "still": true,
      "move": null,
      "dur": 2.62,
      "x": "fade",
-     "credit": "JSC",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
      "i": 11,
      "slot": "voyager-antenna-earth",
-     "nasa_id": "PIA04495",
+     "nasa_id": "",
      "still": true,
      "move": "tiltdown",
      "dur": 2.04,
      "x": "cut",
-     "credit": "JPL / NASA/JPL",
-     "label": "ARTIST CONCEPT"
+     "credit": "ORIGINAL GRAPHIC",
+     "label": ""
     },
     {
      "i": 12,
      "slot": "dsn-canberra",
-     "nasa_id": "PIA23797",
+     "nasa_id": "",
      "still": true,
      "move": "panr",
      "dur": 1.83,
      "x": "pixelize",
-     "credit": "JPL / NASA/JPL-Caltech",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
      "i": 13,
      "slot": "voyager-team-2024",
-     "nasa_id": "JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft",
-     "still": false,
+     "nasa_id": "",
+     "still": true,
      "move": null,
      "dur": 2.83,
      "x": "fade",
-     "credit": "JPL",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
@@ -159,127 +159,150 @@
     {
      "i": 15,
      "slot": "voyager-team-2024",
-     "nasa_id": "JPL-20240425-VOYAGEf-0001-Voyager 1 Team Reacts to Receiving Engineering Data From Spacecraft",
-     "still": false,
+     "nasa_id": "",
+     "still": true,
      "move": null,
      "dur": 2.42,
      "x": "cut",
-     "credit": "JPL",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
      "i": 16,
      "slot": "voyager-deep-space",
-     "nasa_id": "PIA17049",
+     "nasa_id": "",
      "still": true,
      "move": "pull",
      "dur": 2.04,
      "x": "cut",
-     "credit": "JPL / NASA/JPL-Caltech",
-     "label": "ARTIST CONCEPT"
+     "credit": "ORIGINAL GRAPHIC",
+     "label": ""
     },
     {
      "i": 17,
      "slot": "goldstone-antenna",
-     "nasa_id": "PIA26456",
+     "nasa_id": "",
      "still": true,
      "move": "panl",
      "dur": 2.21,
      "x": "slideup",
-     "credit": "JPL / NASA/JPL-Caltech",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
      "i": 18,
      "slot": "voyager-saturn-1980",
-     "nasa_id": "8109363",
+     "nasa_id": "",
      "still": true,
      "move": "push",
      "dur": 2.04,
      "x": "cut",
-     "credit": "MSFC",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
      "i": 19,
      "slot": "dsn-dish",
-     "nasa_id": "PIA13277",
+     "nasa_id": "",
      "still": true,
      "move": "punch",
      "dur": 1.83,
      "x": "zoomin",
-     "credit": "JPL / NASA/JPL-Caltech",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
      "i": 20,
      "slot": "earth-from-voyager",
-     "nasa_id": "PIA01967",
+     "nasa_id": "",
      "still": true,
      "move": "drift",
      "dur": 2.04,
      "x": "cut",
-     "credit": "JPL / NASA/JPL",
-     "label": "ARCHIVAL 1977"
+     "credit": "ORIGINAL GRAPHIC",
+     "label": ""
     },
     {
      "i": 21,
      "slot": "iss-message-voyager",
-     "nasa_id": "jsc2026m000957_From_the_International_Space_Station_to_Interstellar_Space_A_Message_for_Voyager_1_261119",
-     "still": false,
+     "nasa_id": "",
+     "still": true,
      "move": null,
      "dur": 2.42,
      "x": "fade",
-     "credit": "JSC",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
      "i": 22,
      "slot": "golden-record",
-     "nasa_id": "PIA21741",
+     "nasa_id": "",
      "still": true,
      "move": "push",
      "dur": 2.21,
      "x": "circleopen",
-     "credit": "JPL / NASA/JPL-Caltech",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
      "i": 23,
      "slot": "voyager-launch-pad",
-     "nasa_id": "PIA21746",
+     "nasa_id": "",
      "still": true,
      "move": "tiltup",
      "dur": 1.83,
      "x": "cut",
-     "credit": "JPL / NASA/JPL-Caltech/KSC",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     },
     {
      "i": 24,
      "slot": "voyager-antenna-earth",
-     "nasa_id": "PIA04495",
+     "nasa_id": "",
      "still": true,
      "move": "drift",
      "dur": 2.04,
      "x": "smoothleft",
-     "credit": "JPL / NASA/JPL",
-     "label": "ARTIST CONCEPT"
+     "credit": "ORIGINAL GRAPHIC",
+     "label": ""
     },
     {
      "i": 25,
      "slot": "pale-blue-dot",
-     "nasa_id": "PIA23645",
+     "nasa_id": "",
      "still": true,
      "move": "pull",
      "dur": 2.62,
      "x": "fade",
-     "credit": "JPL / NASA/JPL-Caltech",
+     "credit": "ORIGINAL GRAPHIC",
      "label": ""
     }
    ],
-   "max_still_s": 2.62,
-   "missing_slots": [],
+   "max_still_s": 2.83,
+   "missing_slots": [
+    "voyager-deep-space",
+    "voyager-launch-pad",
+    "jupiter-red-spot",
+    "voyager-antenna-earth",
+    "dsn-canberra",
+    "dsn-dish",
+    "earth-from-voyager",
+    "iss-message-voyager",
+    "voyager-antenna-earth",
+    "dsn-canberra",
+    "voyager-team-2024",
+    "voyager-team-2024",
+    "voyager-deep-space",
+    "goldstone-antenna",
+    "voyager-saturn-1980",
+    "dsn-dish",
+    "earth-from-voyager",
+    "iss-message-voyager",
+    "golden-record",
+    "voyager-launch-pad",
+    "voyager-antenna-earth",
+    "pale-blue-dot"
+   ],
    "callouts": [
     {
      "text": "49 SAAL",
@@ -304,62 +327,32 @@
    ],
    "sfx": [
     {
-     "kind": "whoosh",
-     "at": 0.0,
-     "volume": 0.5,
+     "kind": "swell",
+     "at": 0.3,
+     "volume": 0.42,
      "lead": 0.0
     },
     {
      "kind": "whoosh",
-     "at": 1.63,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 4.922,
-     "volume": 0.3,
+     "at": 4.882,
+     "volume": 0.34,
      "lead": 0.0
     },
     {
      "kind": "impact",
      "at": 5.62,
-     "volume": 0.55,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 6.672,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 8.213,
-     "volume": 0.3,
+     "volume": 0.5,
      "lead": 0.0
     },
     {
      "kind": "impact",
      "at": 12.36,
-     "volume": 0.55,
+     "volume": 0.5,
      "lead": 0.0
     },
     {
-     "kind": "whoosh",
-     "at": 14.13,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 16.255,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 18.213,
+     "kind": "swell",
+     "at": 14.09,
      "volume": 0.3,
      "lead": 0.0
     },
@@ -372,49 +365,37 @@
     {
      "kind": "impact",
      "at": 23.42,
-     "volume": 0.55,
+     "volume": 0.5,
      "lead": 0.0
     },
     {
      "kind": "whoosh",
-     "at": 23.713,
+     "at": 23.673,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "swell",
+     "at": 27.132,
+     "volume": 0.3,
+     "lead": 0.0
+    },
+    {
+     "kind": "tick",
+     "at": 31.382,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "swell",
+     "at": 32.882,
      "volume": 0.3,
      "lead": 0.0
     },
     {
      "kind": "whoosh",
-     "at": 25.463,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 27.172,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 29.713,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 31.422,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 32.922,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 35.422,
-     "volume": 0.3,
+     "at": 35.382,
+     "volume": 0.34,
      "lead": 0.0
     },
     {
@@ -425,85 +406,50 @@
     },
     {
      "kind": "whoosh",
-     "at": 41.172,
-     "volume": 0.3,
+     "at": 45.173,
+     "volume": 0.34,
      "lead": 0.0
     },
     {
-     "kind": "whoosh",
-     "at": 43.505,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 45.213,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 47.338,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 49.047,
-     "volume": 0.3,
+     "kind": "whoosh-up",
+     "at": 49.007,
+     "volume": 0.34,
      "lead": 0.0
     },
     {
      "kind": "impact",
      "at": 49.76,
-     "volume": 0.55,
+     "volume": 0.5,
      "lead": 0.0
     },
     {
-     "kind": "whoosh",
-     "at": 50.797,
+     "kind": "swell",
+     "at": 52.465,
      "volume": 0.3,
      "lead": 0.0
     },
     {
-     "kind": "whoosh",
-     "at": 52.505,
-     "volume": 0.3,
+     "kind": "whoosh-up",
+     "at": 54.548,
+     "volume": 0.34,
      "lead": 0.0
     },
     {
      "kind": "whoosh",
-     "at": 54.588,
-     "volume": 0.3,
+     "at": 58.173,
+     "volume": 0.34,
      "lead": 0.0
     },
     {
-     "kind": "whoosh",
-     "at": 56.713,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 58.213,
-     "volume": 0.3,
-     "lead": 0.0
-    },
-    {
-     "kind": "whoosh",
-     "at": 59.922,
+     "kind": "swell",
+     "at": 59.882,
      "volume": 0.3,
      "lead": 0.0
     }
    ],
    "credits": [
-    "JPL",
-    "JPL / NASA/JPL",
-    "JPL / NASA/JPL-Caltech",
-    "JPL / NASA/JPL-Caltech/KSC",
-    "JSC",
-    "MSFC",
-    "ORIGINAL ANIMATION"
+    "ORIGINAL ANIMATION",
+    "ORIGINAL GRAPHIC"
    ],
    "words": 200,
    "phrase_sync": [

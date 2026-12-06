@@ -11,4 +11,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest discover -s tests -v
+      # the same render dependencies the render workflows install; the renderer tests import
+      # them at module level (the long-renderer smoke test additionally needs RAAZ_SMOKE=1)
+      - run: python -m pip install --upgrade pip && python -m pip install Pillow imageio-ffmpeg numpy pyyaml pytest
+      # pytest runs the unittest-style modules too; the long-renderer smoke test needs RAAZ_SMOKE=1
+      - run: python -m pytest tests -q
