@@ -5,6 +5,7 @@ on:
     - cron: '30 2 * * *'   # 02:30 UTC = 08:00 IST, daily
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: topic-brief
   cancel-in-progress: false
@@ -41,4 +42,24 @@ jobs:
             git commit -m "Topic brief $(date -u +%F): outlier scan [skip ci]"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
             git push
+          fi
+
+      - name: Put the brief in front of the owner (one rolling issue; comment "row N" to approve)
+        if: always() && hashFiles('production/topic-briefs/latest.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "Updated daily at 08:00 IST by \`topic-brief.yml\` (this body is replaced, comments stay)."
+            echo
+            echo "**To approve a topic, comment \`row N\` (or \`none\`).** The agent reads this issue before it starts an episode and closes it once a row is picked."
+            echo
+            cat production/topic-briefs/latest.md
+          } > /tmp/brief-body.md
+          gh label create topic-brief --color 1D76DB --description "Rolling daily outlier brief" 2>/dev/null || true
+          N=$(gh issue list --label topic-brief --state open --limit 1 --json number -q '.[0].number // empty')
+          if [ -n "$N" ]; then
+            gh issue edit "$N" --body-file /tmp/brief-body.md && echo "updated issue #$N"
+          else
+            gh issue create --title "Topic brief (rolling): approve a row by commenting" --label topic-brief --body-file /tmp/brief-body.md
           fi

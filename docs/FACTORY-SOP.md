@@ -9,8 +9,8 @@ then autopilot, metadata hygiene). The central brain is this file; the page brai
 
 | # | Step | Who / what | Output |
 |---|---|---|---|
-| 1 | **Scan** | `topic-brief.yml` runs daily (02:30 UTC, 08:00 IST) on `main`: `scripts/find_topics.py` | `production/topic-briefs/<date>.md`, `latest.md` |
-| 2 | **Pick** | the agent reads `latest.md` and `brand/raazverse.md`, applies the topic filters, checks the channel's uploads for duplicates | one topic, written at the top of `research.md` with the brief row it came from |
+| 1 | **Scan** | `topic-brief.yml` runs daily (02:30 UTC, 08:00 IST) on `main`: `scripts/find_topics.py`; the brief is also written into the open issue labelled `topic-brief` | `production/topic-briefs/<date>.md`, `latest.md`, the rolling `topic-brief` issue |
+| 2 | **Pick** | the owner comments `row N` on the `topic-brief` issue (or `none`); the agent reads that comment, `latest.md` and `brand/raazverse.md`, applies the topic filters, checks the channel's uploads for duplicates, closes the issue once a row is picked | one topic, written at the top of `research.md` with the brief row it came from |
 | 3 | **Research** | primary sources first; every claim labelled; two independent sources for load-bearing claims | `production/<ep>/research.md` |
 | 4 | **Script** | `script.md` with `[NARRATOR]` blocks, fact-check notes, Shorts beats | `script.md`, `scenes.json` |
 | 5 | **Voice** | AI narration, one clip per scene, under the per-turn clip cap | `voice/*.mp3` |
@@ -46,3 +46,6 @@ then autopilot, metadata hygiene). The central brain is this file; the page brai
 
 Every publish so far passed a manual QC gate. If the owner explicitly switches to
 autopilot, record it here with the date; until then the QC gate is mandatory.
+
+Topic choice is ask-first too: the daily brief lands in the open `topic-brief` issue and
+nothing is produced until the owner comments a row number there.
