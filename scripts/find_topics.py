@@ -375,7 +375,7 @@ def parse_channel_page(html, debug=None):
             views = None
             texts = [t for t in _strings(lv) if ':' not in t]
             if debug is not None and 'lockup_sample' not in debug:
-                debug['lockup_sample'] = json.dumps(lv, ensure_ascii=False)[:1200]
+                debug['lockup_sample'] = json.dumps({k: v for k, v in lv.items() if k != 'contentImage'}, ensure_ascii=False)[:1400]
                 debug['lockup_texts'] = texts[:12]
             for txt in texts:                   # "1.2M views" / "1.2M बार देखा गया" / "कोई व्यू नहीं"
                 if any(k in txt.lower() for k in ('view', 'देख', 'व्यू')):
@@ -677,7 +677,7 @@ def main(argv=None):
         print('  WARN', e)
     if not result['outliers']:
         for d in result.get('channel_debug', [])[:5]:
-            print('  CHANNEL', json.dumps(d, ensure_ascii=False)[:400])
+            print('  CHANNEL', json.dumps(d, ensure_ascii=False)[:1700])
     return 0
 
 
