@@ -39,5 +39,6 @@ jobs:
             echo "nothing to commit"
           else
             git commit -m "Topic brief $(date -u +%F): outlier scan [skip ci]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
             git push
           fi

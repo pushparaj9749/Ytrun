@@ -111,5 +111,6 @@ jobs:
             echo "nothing to commit"
           else
             git commit -m "Episode render provenance: B-roll manifest, previews, captions, QC frames [skip ci]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
             git push
           fi
