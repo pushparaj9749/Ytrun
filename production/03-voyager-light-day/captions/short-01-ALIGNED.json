@@ -1,0 +1,21 @@
+{
+ "key": "short-01",
+ "episode": "03-voyager-light-day",
+ "generated_at": "2026-12-06T13:57:03Z",
+ "model": "medium",
+ "languages": [
+  "en",
+  "hi"
+ ],
+ "min_coverage": 0.25,
+ "episode_hash": "9149487ca2b3",
+ "ok": true,
+ "coverage": 0.805,
+ "anchors": 161,
+ "tokens": 200,
+ "language": "hi",
+ "voice_dur": 62.68,
+ "mode": "aligned",
+ "cues": 26,
+ "cues_aligned": 26
+}
