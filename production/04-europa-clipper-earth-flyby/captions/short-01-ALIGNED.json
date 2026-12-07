@@ -1,0 +1,21 @@
+{
+ "key": "short-01",
+ "episode": "04-europa-clipper-earth-flyby",
+ "generated_at": "2026-12-07T00:34:05Z",
+ "model": "medium",
+ "languages": [
+  "en",
+  "hi"
+ ],
+ "min_coverage": 0.25,
+ "episode_hash": "44222f9bed40",
+ "ok": true,
+ "coverage": 0.265,
+ "anchors": 30,
+ "tokens": 113,
+ "language": "en",
+ "voice_dur": 44.36,
+ "mode": "aligned",
+ "cues": 16,
+ "cues_aligned": 16
+}

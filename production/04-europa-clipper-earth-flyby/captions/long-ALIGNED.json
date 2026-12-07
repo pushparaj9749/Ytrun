@@ -1,0 +1,97 @@
+{
+ "episode": "04-europa-clipper-earth-flyby",
+ "generated_at": "2026-12-07T00:33:49Z",
+ "model": "medium",
+ "languages": [
+  "en",
+  "hi"
+ ],
+ "min_coverage": 0.25,
+ "episode_hash": "0d30440d47dc",
+ "ok": true,
+ "aligned_scenes": 6,
+ "hybrid_scenes": 1,
+ "scenes": 6,
+ "overall_coverage": 0.719,
+ "cues": 77,
+ "per_scene": [
+  {
+   "scene": 0,
+   "voice": "01-pass.mp3",
+   "mode": "aligned",
+   "cues": 11,
+   "cues_aligned": 11,
+   "coverage": 0.766,
+   "anchors": 59,
+   "tokens": 77,
+   "heard": 85,
+   "language": "hi",
+   "voice_dur": 29.88
+  },
+  {
+   "scene": 1,
+   "voice": "02-what.mp3",
+   "mode": "aligned",
+   "cues": 12,
+   "cues_aligned": 12,
+   "coverage": 0.805,
+   "anchors": 91,
+   "tokens": 113,
+   "heard": 115,
+   "language": "hi",
+   "voice_dur": 37.32
+  },
+  {
+   "scene": 2,
+   "voice": "03-gravity.mp3",
+   "mode": "hybrid",
+   "cues": 15,
+   "cues_aligned": 9,
+   "coverage": 0.447,
+   "anchors": 68,
+   "tokens": 152,
+   "heard": 109,
+   "language": "hi",
+   "voice_dur": 46.0
+  },
+  {
+   "scene": 3,
+   "voice": "04-thepass.mp3",
+   "mode": "aligned",
+   "cues": 13,
+   "cues_aligned": 13,
+   "coverage": 0.829,
+   "anchors": 121,
+   "tokens": 146,
+   "heard": 150,
+   "language": "hi",
+   "voice_dur": 50.76
+  },
+  {
+   "scene": 4,
+   "voice": "05-europa.mp3",
+   "mode": "aligned",
+   "cues": 13,
+   "cues_aligned": 13,
+   "coverage": 0.815,
+   "anchors": 97,
+   "tokens": 119,
+   "heard": 121,
+   "language": "hi",
+   "voice_dur": 43.2
+  },
+  {
+   "scene": 5,
+   "voice": "06-next.mp3",
+   "mode": "aligned",
+   "cues": 13,
+   "cues_aligned": 13,
+   "coverage": 0.721,
+   "anchors": 75,
+   "tokens": 104,
+   "heard": 105,
+   "language": "hi",
+   "voice_dur": 37.6
+  }
+ ]
+}
