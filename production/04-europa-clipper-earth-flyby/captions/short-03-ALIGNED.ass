@@ -12,16 +12,16 @@ Style: Cap,Noto Sans Devanagari,68,&H00FFFFFF,&H00FFFFFF,&H96000000,&H96000000,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:00:03.28,Cap,,0,0,0,,Ek spacecraft ko Jupiter jaana hai.
-Dialogue: 0,0:00:03.32,0:00:04.85,Cap,,0,0,0,,2.9 billion kilometre.
-Dialogue: 0,0:00:04.89,0:00:06.18,Cap,,0,0,0,,Lekin fuel kam hai.
-Dialogue: 0,0:00:06.22,0:00:08.18,Cap,,0,0,0,,To NASA ne ek loop banaya.
-Dialogue: 0,0:00:08.22,0:00:10.54,Cap,,0,0,0,,October 2024: launch.
-Dialogue: 0,0:00:10.74,0:00:17.15,Cap,,0,0,0,,March 2025: Mars ke 884 kilometre upar se guzra, brake lagaya, orbit Earth ki
-Dialogue: 0,0:00:17.19,0:00:17.64,Cap,,0,0,0,,taraf mod di.
-Dialogue: 0,0:00:17.68,0:00:23.34,Cap,,0,0,0,,December 2026: Earth ke 3,228 kilometre upar se guzra, speed liye.
-Dialogue: 0,0:00:23.38,0:00:25.62,Cap,,0,0,0,,April 2030: Jupiter ki orbit.
-Dialogue: 0,0:00:25.66,0:00:31.25,Cap,,0,0,0,,2031 se: Europa ke 49 flybys, kuch sirf 25 kilometre upar se.
-Dialogue: 0,0:00:31.29,0:00:36.16,Cap,,0,0,0,,Chaar saal ka safar, teen planets ka khel, aur ek chaand jiske andar do Earth
-Dialogue: 0,0:00:36.20,0:00:37.87,Cap,,0,0,0,,jitna paani ho sakta hai.
-Dialogue: 0,0:00:37.91,0:00:39.45,Cap,,0,0,0,,Ye ek line mein nahi jaata.
-Dialogue: 0,0:00:39.49,0:00:40.84,Cap,,0,0,0,,Ye loop mein jaata hai.
+Dialogue: 0,0:00:03.32,0:00:04.86,Cap,,0,0,0,,2.9 billion kilometre.
+Dialogue: 0,0:00:04.90,0:00:06.16,Cap,,0,0,0,,Lekin fuel kam hai.
+Dialogue: 0,0:00:06.20,0:00:07.78,Cap,,0,0,0,,To NASA ne ek loop banaya.
+Dialogue: 0,0:00:07.82,0:00:10.30,Cap,,0,0,0,,October 2024: launch.
+Dialogue: 0,0:00:10.34,0:00:17.32,Cap,,0,0,0,,March 2025: Mars ke 884 kilometre upar se guzra, brake lagaya, orbit Earth ki
+Dialogue: 0,0:00:17.36,0:00:17.76,Cap,,0,0,0,,taraf mod di.
+Dialogue: 0,0:00:17.34,0:00:23.02,Cap,,0,0,0,,December 2026: Earth ke 3,228 kilometre upar se guzra, speed liye.
+Dialogue: 0,0:00:23.06,0:00:25.52,Cap,,0,0,0,,April 2030: Jupiter ki orbit.
+Dialogue: 0,0:00:25.56,0:00:31.23,Cap,,0,0,0,,2031 se: Europa ke 49 flybys, kuch sirf 25 kilometre upar se.
+Dialogue: 0,0:00:31.27,0:00:36.90,Cap,,0,0,0,,Chaar saal ka safar, teen planets ka khel, aur ek chaand jiske andar do Earth
+Dialogue: 0,0:00:36.94,0:00:37.99,Cap,,0,0,0,,jitna paani ho sakta hai.
+Dialogue: 0,0:00:38.03,0:00:39.51,Cap,,0,0,0,,Ye ek line mein nahi jaata.
+Dialogue: 0,0:00:39.55,0:00:40.84,Cap,,0,0,0,,Ye loop mein jaata hai.

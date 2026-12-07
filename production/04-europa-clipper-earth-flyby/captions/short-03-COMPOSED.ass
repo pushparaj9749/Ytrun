@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Noto Sans Devanagari,68,&H00FFFFFF,&H00FFFFFF,&H96000000,&H96000000,1,0,0,0,100,100,0,0,1,3.0,1.4,2,60,60,450,1
+
+Style: Call,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H001C0D08,&H78000000,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,0,1
+Style: Sub,DejaVu Sans,46,&H004BB4F2,&H004BB4F2,&H001C0D08,&H00000000,-1,0,0,0,100,100,0,0,1,5,2,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.28,Cap,,0,0,0,,Ek {\c&H004BB4F2&}spacecraft{\c&H00FFFFFF&} ko Jupiter jaana hai.
+Dialogue: 0,0:00:03.32,0:00:04.86,Cap,,0,0,0,,{\c&H004BB4F2&}2.9{\c&H00FFFFFF&} billion kilometre.
+Dialogue: 0,0:00:04.90,0:00:06.16,Cap,,0,0,0,,Lekin fuel kam hai.
+Dialogue: 0,0:00:06.20,0:00:07.78,Cap,,0,0,0,,To NASA ne ek loop {\c&H004BB4F2&}banaya.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.82,0:00:10.30,Cap,,0,0,0,,October {\c&H004BB4F2&}2024:{\c&H00FFFFFF&} launch.
+Dialogue: 0,0:00:10.34,0:00:17.32,Cap,,0,0,0,,March {\c&H004BB4F2&}2025:{\c&H00FFFFFF&} Mars ke 884 kilometre upar se guzra, brake lagaya, orbit Earth ki
+Dialogue: 0,0:00:17.36,0:00:17.76,Cap,,0,0,0,,taraf mod di.
+Dialogue: 0,0:00:17.34,0:00:23.02,Cap,,0,0,0,,December {\c&H004BB4F2&}2026:{\c&H00FFFFFF&} Earth ke 3,228 kilometre upar se guzra, speed liye.
+Dialogue: 0,0:00:23.06,0:00:25.52,Cap,,0,0,0,,April {\c&H004BB4F2&}2030:{\c&H00FFFFFF&} Jupiter ki orbit.
+Dialogue: 0,0:00:25.56,0:00:31.23,Cap,,0,0,0,,{\c&H004BB4F2&}2031{\c&H00FFFFFF&} se: Europa ke 49 flybys, kuch sirf 25 kilometre upar se.
+Dialogue: 0,0:00:31.27,0:00:36.90,Cap,,0,0,0,,Chaar saal ka safar, teen {\c&H004BB4F2&}planets{\c&H00FFFFFF&} ka khel, aur ek chaand jiske andar do Earth
+Dialogue: 0,0:00:36.94,0:00:37.99,Cap,,0,0,0,,jitna paani ho sakta hai.
+Dialogue: 0,0:00:38.03,0:00:39.51,Cap,,0,0,0,,Ye ek line mein nahi jaata.
+Dialogue: 0,0:00:39.55,0:00:40.84,Cap,,0,0,0,,Ye loop mein jaata hai.
+Dialogue: 1,0:00:10.34,0:00:12.14,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}884 KM
+Dialogue: 1,0:00:10.49,0:00:12.14,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}Mars, March 2025
+Dialogue: 1,0:00:17.34,0:00:19.14,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}3,228 KM
+Dialogue: 1,0:00:17.49,0:00:19.14,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}Earth, December 2026
+Dialogue: 1,0:00:25.56,0:00:27.96,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}49 FLYBYS
+Dialogue: 1,0:00:25.71,0:00:27.96,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}2031 se, 25 km upar se

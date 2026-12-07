@@ -1,0 +1,1416 @@
+{
+ "episode": "04-europa-clipper-earth-flyby",
+ "shorts": [
+  {
+   "key": "short-01",
+   "output": "production/04-europa-clipper-earth-flyby/final/short-01-FINAL-1080x1920.mp4",
+   "duration_s": 44.36,
+   "captions": "aligned",
+   "mood": "tense",
+   "shots": [
+    {
+     "i": 0,
+     "slot": "clipper-earth-flyby-art",
+     "nasa_id": "KSC-20241013-PH-SPX03_0005",
+     "still": true,
+     "move": "push",
+     "dur": 2.54,
+     "x": "cut",
+     "credit": "KSC / SpaceX",
+     "label": ""
+    },
+    {
+     "i": 1,
+     "slot": "clipper-video",
+     "nasa_id": "JPL-20220811-Europa Clipper Arrives in its New Home-UHD_wMetadata",
+     "still": false,
+     "move": null,
+     "dur": 2.42,
+     "x": "cut",
+     "credit": "JPL / NASA's Jet Propulsion Laboratory",
+     "label": ""
+    },
+    {
+     "i": 2,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "panl",
+     "dur": 2.12,
+     "x": "wipeleft",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 3,
+     "slot": "clipper-spacecraft-art",
+     "nasa_id": "PIA24321",
+     "still": true,
+     "move": "pull",
+     "dur": 2.33,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 4,
+     "slot": "europa-ocean",
+     "nasa_id": "PIA26239",
+     "still": true,
+     "move": "panr",
+     "dur": 1.96,
+     "x": "fade",
+     "credit": "JPL / NASA/JPL-Caltech/SWRI/PU",
+     "label": ""
+    },
+    {
+     "i": 5,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "tiltup",
+     "dur": 2.42,
+     "x": "cut",
+     "credit": "JPL",
+     "label": ""
+    },
+    {
+     "i": 6,
+     "slot": "clipper-earth-flyby-art",
+     "nasa_id": "KSC-20241013-PH-SPX03_0005",
+     "still": true,
+     "move": "drift",
+     "dur": 2.33,
+     "x": "cut",
+     "credit": "KSC / SpaceX",
+     "label": ""
+    },
+    {
+     "i": 7,
+     "slot": "clipper-video",
+     "nasa_id": "JPL-20220811-Europa Clipper Arrives in its New Home-UHD_wMetadata",
+     "still": false,
+     "move": null,
+     "dur": 2.54,
+     "x": "slideup",
+     "credit": "JPL / NASA's Jet Propulsion Laboratory",
+     "label": ""
+    },
+    {
+     "i": 8,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "push",
+     "dur": 1.75,
+     "x": "cut",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 9,
+     "slot": "clipper-spacecraft-art",
+     "nasa_id": "PIA24321",
+     "still": true,
+     "move": "punch",
+     "dur": 2.33,
+     "x": "zoomin",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 10,
+     "slot": "europa-ocean",
+     "nasa_id": "PIA26239",
+     "still": true,
+     "move": "panl",
+     "dur": 2.54,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech/SWRI/PU",
+     "label": ""
+    },
+    {
+     "i": 11,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "pull",
+     "dur": 2.42,
+     "x": "cut",
+     "credit": "JPL",
+     "label": ""
+    },
+    {
+     "i": 12,
+     "slot": "clipper-earth-flyby-art",
+     "nasa_id": "KSC-20241013-PH-SPX03_0005",
+     "still": true,
+     "move": "panr",
+     "dur": 2.12,
+     "x": "wipeleft",
+     "credit": "KSC / SpaceX",
+     "label": ""
+    },
+    {
+     "i": 13,
+     "slot": "clipper-video",
+     "nasa_id": "JPL-20220811-Europa Clipper Arrives in its New Home-UHD_wMetadata",
+     "still": false,
+     "move": null,
+     "dur": 2.33,
+     "x": "cut",
+     "credit": "JPL / NASA's Jet Propulsion Laboratory",
+     "label": ""
+    },
+    {
+     "i": 14,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "drift",
+     "dur": 1.96,
+     "x": "fade",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 15,
+     "slot": "clipper-spacecraft-art",
+     "nasa_id": "PIA24321",
+     "still": true,
+     "move": "tiltdown",
+     "dur": 2.42,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 16,
+     "slot": "europa-ocean",
+     "nasa_id": "PIA26239",
+     "still": true,
+     "move": "push",
+     "dur": 2.33,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech/SWRI/PU",
+     "label": ""
+    },
+    {
+     "i": 17,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "punch",
+     "dur": 2.54,
+     "x": "slideup",
+     "credit": "JPL",
+     "label": ""
+    },
+    {
+     "i": 18,
+     "slot": "clipper-earth-flyby-art",
+     "nasa_id": "KSC-20241013-PH-SPX03_0005",
+     "still": true,
+     "move": "panl",
+     "dur": 1.75,
+     "x": "cut",
+     "credit": "KSC / SpaceX",
+     "label": ""
+    },
+    {
+     "i": 19,
+     "slot": "clipper-video",
+     "nasa_id": "JPL-20220811-Europa Clipper Arrives in its New Home-UHD_wMetadata",
+     "still": false,
+     "move": null,
+     "dur": 2.33,
+     "x": "zoomin",
+     "credit": "JPL / NASA's Jet Propulsion Laboratory",
+     "label": ""
+    },
+    {
+     "i": 20,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "panr",
+     "dur": 2.54,
+     "x": "cut",
+     "credit": "GSFC",
+     "label": ""
+    }
+   ],
+   "max_still_s": 2.54,
+   "missing_slots": [],
+   "callouts": [
+    {
+     "text": "3,228 KM",
+     "at": 9.1,
+     "dur": 2.2
+    },
+    {
+     "text": "6,000 KG",
+     "at": 11.21,
+     "dur": 2.2
+    },
+    {
+     "text": "DO EARTH JITNA PAANI",
+     "at": 39.42,
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": 1.008,
+     "volume": 0.42,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 4.382,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "swell",
+     "at": 8.423,
+     "volume": 0.3,
+     "lead": 0.0
+    },
+    {
+     "kind": "impact",
+     "at": 9.1,
+     "volume": 0.5,
+     "lead": 0.0
+    },
+    {
+     "kind": "impact",
+     "at": 11.21,
+     "volume": 0.5,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 14.632,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "riser",
+     "at": 14.76,
+     "volume": 0.3,
+     "lead": 1.6
+    },
+    {
+     "kind": "whoosh-up",
+     "at": 18.507,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 25.298,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "swell",
+     "at": 29.34,
+     "volume": 0.3,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 35.548,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "impact",
+     "at": 39.42,
+     "volume": 0.5,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh-up",
+     "at": 39.423,
+     "volume": 0.34,
+     "lead": 0.0
+    }
+   ],
+   "credits": [
+    "GSFC",
+    "JPL",
+    "JPL / NASA's Jet Propulsion Laboratory",
+    "JPL / NASA/JPL-Caltech",
+    "JPL / NASA/JPL-Caltech/SWRI/PU",
+    "KSC / SpaceX"
+   ],
+   "words": 113,
+   "phrase_sync": [
+    {
+     "phrase": "Sirf 3,228 kilometre",
+     "at": 9.1,
+     "how": "aligned-exact"
+    },
+    {
+     "phrase": "6,000 kilogram wala",
+     "at": 11.21,
+     "how": "aligned-exact"
+    },
+    {
+     "phrase": "do Earth jitna paani",
+     "at": 39.424,
+     "how": "script-word-index"
+    },
+    {
+     "phrase": "Takkar nahi hui",
+     "at": 16.36,
+     "how": "aligned-exact"
+    }
+   ],
+   "captions_source": "aligned"
+  },
+  {
+   "key": "short-02",
+   "output": "production/04-europa-clipper-earth-flyby/final/short-02-FINAL-1080x1920.mp4",
+   "duration_s": 45.48,
+   "captions": "aligned",
+   "mood": "mystery",
+   "shots": [
+    {
+     "i": 0,
+     "slot": "clipper-spacecraft-art",
+     "nasa_id": "PIA24321",
+     "still": true,
+     "move": "push",
+     "dur": 2.58,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 1,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "punch",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 2,
+     "slot": "clipper-trajectory",
+     "nasa_id": "PIA26435",
+     "still": true,
+     "move": "panl",
+     "dur": 2.21,
+     "x": "wipeleft",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 3,
+     "slot": "mars-infrared",
+     "nasa_id": "PIA22294",
+     "still": true,
+     "move": "pull",
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech/ASU",
+     "label": ""
+    },
+    {
+     "i": 4,
+     "slot": "clipper-video",
+     "nasa_id": "JPL-20220811-Europa Clipper Arrives in its New Home-UHD_wMetadata",
+     "still": false,
+     "move": null,
+     "dur": 2.0,
+     "x": "fade",
+     "credit": "JPL / NASA's Jet Propulsion Laboratory",
+     "label": ""
+    },
+    {
+     "i": 5,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "tiltup",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "JPL",
+     "label": ""
+    },
+    {
+     "i": 6,
+     "slot": "clipper-spacecraft-art",
+     "nasa_id": "PIA24321",
+     "still": true,
+     "move": "drift",
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 7,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "tiltdown",
+     "dur": 2.58,
+     "x": "slideup",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 8,
+     "slot": "clipper-trajectory",
+     "nasa_id": "PIA26435",
+     "still": true,
+     "move": "push",
+     "dur": 1.79,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 9,
+     "slot": "mars-infrared",
+     "nasa_id": "PIA22294",
+     "still": true,
+     "move": "punch",
+     "dur": 2.38,
+     "x": "zoomin",
+     "credit": "JPL / NASA/JPL-Caltech/ASU",
+     "label": ""
+    },
+    {
+     "i": 10,
+     "slot": "clipper-video",
+     "nasa_id": "JPL-20220811-Europa Clipper Arrives in its New Home-UHD_wMetadata",
+     "still": false,
+     "move": null,
+     "dur": 2.58,
+     "x": "cut",
+     "credit": "JPL / NASA's Jet Propulsion Laboratory",
+     "label": ""
+    },
+    {
+     "i": 11,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "pull",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "JPL",
+     "label": ""
+    },
+    {
+     "i": 12,
+     "slot": "clipper-spacecraft-art",
+     "nasa_id": "PIA24321",
+     "still": true,
+     "move": "panr",
+     "dur": 2.21,
+     "x": "wipeleft",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 13,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "tiltup",
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 14,
+     "slot": "clipper-trajectory",
+     "nasa_id": "PIA26435",
+     "still": true,
+     "move": "drift",
+     "dur": 2.0,
+     "x": "fade",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 15,
+     "slot": "mars-infrared",
+     "nasa_id": "PIA22294",
+     "still": true,
+     "move": "tiltdown",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech/ASU",
+     "label": ""
+    },
+    {
+     "i": 16,
+     "slot": "clipper-video",
+     "nasa_id": "JPL-20220811-Europa Clipper Arrives in its New Home-UHD_wMetadata",
+     "still": false,
+     "move": null,
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "JPL / NASA's Jet Propulsion Laboratory",
+     "label": ""
+    },
+    {
+     "i": 17,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "punch",
+     "dur": 2.58,
+     "x": "slideup",
+     "credit": "JPL",
+     "label": ""
+    },
+    {
+     "i": 18,
+     "slot": "clipper-spacecraft-art",
+     "nasa_id": "PIA24321",
+     "still": true,
+     "move": "panl",
+     "dur": 1.79,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 19,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "pull",
+     "dur": 2.38,
+     "x": "zoomin",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 20,
+     "slot": "clipper-trajectory",
+     "nasa_id": "PIA26435",
+     "still": true,
+     "move": "panr",
+     "dur": 2.58,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    }
+   ],
+   "max_still_s": 2.58,
+   "missing_slots": [],
+   "callouts": [
+    {
+     "text": "30 KM/S",
+     "at": 25.36,
+     "dur": 2.4
+    },
+    {
+     "text": "MARS: BRAKE",
+     "at": 34.24,
+     "dur": 1.6
+    },
+    {
+     "text": "2.9 BILLION KM",
+     "at": 41.59,
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": 1.05,
+     "volume": 0.42,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 4.507,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "swell",
+     "at": 8.673,
+     "volume": 0.3,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 15.048,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh-up",
+     "at": 18.97,
+     "volume": 0.4,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh-up",
+     "at": 19.007,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "impact",
+     "at": 25.36,
+     "volume": 0.5,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 25.965,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "swell",
+     "at": 30.132,
+     "volume": 0.3,
+     "lead": 0.0
+    },
+    {
+     "kind": "impact",
+     "at": 34.24,
+     "volume": 0.5,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 36.507,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh-up",
+     "at": 40.465,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "impact",
+     "at": 41.59,
+     "volume": 0.5,
+     "lead": 0.0
+    }
+   ],
+   "credits": [
+    "GSFC",
+    "JPL",
+    "JPL / NASA's Jet Propulsion Laboratory",
+    "JPL / NASA/JPL-Caltech",
+    "JPL / NASA/JPL-Caltech/ASU"
+   ],
+   "words": 140,
+   "phrase_sync": [
+    {
+     "phrase": "30 kilometre per second",
+     "at": 25.36,
+     "how": "aligned-exact"
+    },
+    {
+     "phrase": "Mars par",
+     "at": 34.24,
+     "how": "aligned-exact"
+    },
+    {
+     "phrase": "2.9 billion kilometre",
+     "at": 41.59,
+     "how": "aligned-exact"
+    },
+    {
+     "phrase": "bahar nikal jaata hai",
+     "at": 18.97,
+     "how": "aligned-exact"
+    }
+   ],
+   "captions_source": "aligned"
+  },
+  {
+   "key": "short-03",
+   "output": "production/04-europa-clipper-earth-flyby/final/short-03-FINAL-1080x1920.mp4",
+   "duration_s": 40.84,
+   "captions": "aligned",
+   "mood": "hope",
+   "shots": [
+    {
+     "i": 0,
+     "slot": "clipper-launch",
+     "nasa_id": "KSC-20241012-PH-SPX01_0004",
+     "still": true,
+     "move": "push",
+     "dur": 2.54,
+     "x": "cut",
+     "credit": "KSC / SpaceX",
+     "label": ""
+    },
+    {
+     "i": 1,
+     "slot": "mars-infrared",
+     "nasa_id": "PIA22294",
+     "still": true,
+     "move": "punch",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech/ASU",
+     "label": ""
+    },
+    {
+     "i": 2,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "panl",
+     "dur": 2.17,
+     "x": "wipeleft",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 3,
+     "slot": "clipper-trajectory",
+     "nasa_id": "PIA26435",
+     "still": true,
+     "move": "pull",
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 4,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "panr",
+     "dur": 2.0,
+     "x": "fade",
+     "credit": "JPL",
+     "label": ""
+    },
+    {
+     "i": 5,
+     "slot": "europa-clipper-at-europa",
+     "nasa_id": "PIA25236",
+     "still": true,
+     "move": "tiltup",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech/Johns Hopkins APL/Ed Whitman",
+     "label": ""
+    },
+    {
+     "i": 6,
+     "slot": "europa-surface",
+     "nasa_id": "PIA17658",
+     "still": true,
+     "move": "drift",
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 7,
+     "slot": "clipper-launch",
+     "nasa_id": "KSC-20241012-PH-SPX01_0004",
+     "still": true,
+     "move": "tiltdown",
+     "dur": 2.58,
+     "x": "slideup",
+     "credit": "KSC / SpaceX",
+     "label": ""
+    },
+    {
+     "i": 8,
+     "slot": "mars-infrared",
+     "nasa_id": "PIA22294",
+     "still": true,
+     "move": "push",
+     "dur": 1.79,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech/ASU",
+     "label": ""
+    },
+    {
+     "i": 9,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "punch",
+     "dur": 2.38,
+     "x": "zoomin",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 10,
+     "slot": "clipper-trajectory",
+     "nasa_id": "PIA26435",
+     "still": true,
+     "move": "panl",
+     "dur": 2.58,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 11,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "pull",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "JPL",
+     "label": ""
+    },
+    {
+     "i": 12,
+     "slot": "europa-clipper-at-europa",
+     "nasa_id": "PIA25236",
+     "still": true,
+     "move": "panr",
+     "dur": 2.17,
+     "x": "wipeleft",
+     "credit": "JPL / NASA/JPL-Caltech/Johns Hopkins APL/Ed Whitman",
+     "label": ""
+    },
+    {
+     "i": 13,
+     "slot": "europa-surface",
+     "nasa_id": "PIA17658",
+     "still": true,
+     "move": "tiltup",
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 14,
+     "slot": "clipper-launch",
+     "nasa_id": "KSC-20241012-PH-SPX01_0004",
+     "still": true,
+     "move": "drift",
+     "dur": 2.0,
+     "x": "fade",
+     "credit": "KSC / SpaceX",
+     "label": ""
+    },
+    {
+     "i": 15,
+     "slot": "mars-infrared",
+     "nasa_id": "PIA22294",
+     "still": true,
+     "move": "tiltdown",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech/ASU",
+     "label": ""
+    },
+    {
+     "i": 16,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "push",
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 17,
+     "slot": "clipper-trajectory",
+     "nasa_id": "PIA26435",
+     "still": true,
+     "move": "punch",
+     "dur": 2.58,
+     "x": "slideup",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 18,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "panl",
+     "dur": 1.79,
+     "x": "cut",
+     "credit": "JPL",
+     "label": ""
+    }
+   ],
+   "max_still_s": 2.58,
+   "missing_slots": [],
+   "callouts": [
+    {
+     "text": "884 KM",
+     "at": 10.34,
+     "dur": 1.8
+    },
+    {
+     "text": "3,228 KM",
+     "at": 17.34,
+     "dur": 1.8
+    },
+    {
+     "text": "49 FLYBYS",
+     "at": 25.56,
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "swell",
+     "at": 1.008,
+     "volume": 0.42,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 4.465,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "swell",
+     "at": 8.59,
+     "volume": 0.3,
+     "lead": 0.0
+    },
+    {
+     "kind": "impact",
+     "at": 10.34,
+     "volume": 0.5,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 14.965,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "impact",
+     "at": 17.34,
+     "volume": 0.5,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh-up",
+     "at": 18.923,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "ding",
+     "at": 23.06,
+     "volume": 0.45,
+     "lead": 0.0
+    },
+    {
+     "kind": "impact",
+     "at": 25.56,
+     "volume": 0.5,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 25.882,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "swell",
+     "at": 30.007,
+     "volume": 0.3,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 36.382,
+     "volume": 0.34,
+     "lead": 0.0
+    }
+   ],
+   "credits": [
+    "GSFC",
+    "JPL",
+    "JPL / NASA/JPL-Caltech",
+    "JPL / NASA/JPL-Caltech/ASU",
+    "JPL / NASA/JPL-Caltech/Johns Hopkins APL/Ed Whitman",
+    "KSC / SpaceX"
+   ],
+   "words": 98,
+   "phrase_sync": [
+    {
+     "phrase": "884 kilometre upar",
+     "at": 10.34,
+     "how": "aligned-exact"
+    },
+    {
+     "phrase": "3,228 kilometre upar",
+     "at": 17.34,
+     "how": "aligned-exact"
+    },
+    {
+     "phrase": "49 flybys",
+     "at": 25.56,
+     "how": "aligned-exact"
+    },
+    {
+     "phrase": "April 2030",
+     "at": 23.06,
+     "how": "aligned-exact"
+    }
+   ],
+   "captions_source": "aligned"
+  },
+  {
+   "key": "short-04",
+   "output": "production/04-europa-clipper-earth-flyby/final/short-04-FINAL-1080x1920.mp4",
+   "duration_s": 40.92,
+   "captions": "aligned",
+   "mood": "dark",
+   "shots": [
+    {
+     "i": 0,
+     "slot": "europa-surface",
+     "nasa_id": "PIA17658",
+     "still": true,
+     "move": "push",
+     "dur": 2.54,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 1,
+     "slot": "europa-ocean",
+     "nasa_id": "PIA26239",
+     "still": true,
+     "move": "punch",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech/SWRI/PU",
+     "label": ""
+    },
+    {
+     "i": 2,
+     "slot": "europa-clipper-at-europa",
+     "nasa_id": "PIA25236",
+     "still": true,
+     "move": "panl",
+     "dur": 2.21,
+     "x": "wipeleft",
+     "credit": "JPL / NASA/JPL-Caltech/Johns Hopkins APL/Ed Whitman",
+     "label": ""
+    },
+    {
+     "i": 3,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "pull",
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "JPL",
+     "label": ""
+    },
+    {
+     "i": 4,
+     "slot": "clipper-video",
+     "nasa_id": "JPL-20220811-Europa Clipper Arrives in its New Home-UHD_wMetadata",
+     "still": false,
+     "move": null,
+     "dur": 2.0,
+     "x": "fade",
+     "credit": "JPL / NASA's Jet Propulsion Laboratory",
+     "label": ""
+    },
+    {
+     "i": 5,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "tiltup",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 6,
+     "slot": "europa-surface",
+     "nasa_id": "PIA17658",
+     "still": true,
+     "move": "drift",
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 7,
+     "slot": "europa-ocean",
+     "nasa_id": "PIA26239",
+     "still": true,
+     "move": "tiltdown",
+     "dur": 2.58,
+     "x": "slideup",
+     "credit": "JPL / NASA/JPL-Caltech/SWRI/PU",
+     "label": ""
+    },
+    {
+     "i": 8,
+     "slot": "europa-clipper-at-europa",
+     "nasa_id": "PIA25236",
+     "still": true,
+     "move": "push",
+     "dur": 1.79,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech/Johns Hopkins APL/Ed Whitman",
+     "label": ""
+    },
+    {
+     "i": 9,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "punch",
+     "dur": 2.38,
+     "x": "zoomin",
+     "credit": "JPL",
+     "label": ""
+    },
+    {
+     "i": 10,
+     "slot": "clipper-video",
+     "nasa_id": "JPL-20220811-Europa Clipper Arrives in its New Home-UHD_wMetadata",
+     "still": false,
+     "move": null,
+     "dur": 2.58,
+     "x": "cut",
+     "credit": "JPL / NASA's Jet Propulsion Laboratory",
+     "label": ""
+    },
+    {
+     "i": 11,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "pull",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 12,
+     "slot": "europa-surface",
+     "nasa_id": "PIA17658",
+     "still": true,
+     "move": "panr",
+     "dur": 2.21,
+     "x": "wipeleft",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    },
+    {
+     "i": 13,
+     "slot": "europa-ocean",
+     "nasa_id": "PIA26239",
+     "still": true,
+     "move": "tiltup",
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech/SWRI/PU",
+     "label": ""
+    },
+    {
+     "i": 14,
+     "slot": "europa-clipper-at-europa",
+     "nasa_id": "PIA25236",
+     "still": true,
+     "move": "drift",
+     "dur": 2.0,
+     "x": "fade",
+     "credit": "JPL / NASA/JPL-Caltech/Johns Hopkins APL/Ed Whitman",
+     "label": ""
+    },
+    {
+     "i": 15,
+     "slot": "jupiter-juno",
+     "nasa_id": "PIA21389",
+     "still": true,
+     "move": "tiltdown",
+     "dur": 2.5,
+     "x": "cut",
+     "credit": "JPL",
+     "label": ""
+    },
+    {
+     "i": 16,
+     "slot": "clipper-video",
+     "nasa_id": "JPL-20220811-Europa Clipper Arrives in its New Home-UHD_wMetadata",
+     "still": false,
+     "move": null,
+     "dur": 2.38,
+     "x": "cut",
+     "credit": "JPL / NASA's Jet Propulsion Laboratory",
+     "label": ""
+    },
+    {
+     "i": 17,
+     "slot": "earth-from-space",
+     "nasa_id": "GSFC_20171208_Archive_e002012",
+     "still": true,
+     "move": "punch",
+     "dur": 2.58,
+     "x": "slideup",
+     "credit": "GSFC",
+     "label": ""
+    },
+    {
+     "i": 18,
+     "slot": "europa-surface",
+     "nasa_id": "PIA17658",
+     "still": true,
+     "move": "panl",
+     "dur": 1.79,
+     "x": "cut",
+     "credit": "JPL / NASA/JPL-Caltech",
+     "label": ""
+    }
+   ],
+   "max_still_s": 2.58,
+   "missing_slots": [],
+   "callouts": [
+    {
+     "text": "DO EARTH JITNA PAANI",
+     "at": 0.0,
+     "dur": 2.4
+    },
+    {
+     "text": "49 BAAR",
+     "at": 37.0,
+     "dur": 2.0
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "impact",
+     "at": 0.0,
+     "volume": 0.5,
+     "lead": 0.0
+    },
+    {
+     "kind": "swell",
+     "at": 1.008,
+     "volume": 0.42,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 4.465,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "swell",
+     "at": 8.632,
+     "volume": 0.3,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 15.007,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh-up",
+     "at": 18.965,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 25.923,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "swell",
+     "at": 30.09,
+     "volume": 0.3,
+     "lead": 0.0
+    },
+    {
+     "kind": "whoosh",
+     "at": 36.465,
+     "volume": 0.34,
+     "lead": 0.0
+    },
+    {
+     "kind": "riser",
+     "at": 36.98,
+     "volume": 0.3,
+     "lead": 1.5
+    },
+    {
+     "kind": "impact",
+     "at": 37.0,
+     "volume": 0.5,
+     "lead": 0.0
+    }
+   ],
+   "credits": [
+    "GSFC",
+    "JPL",
+    "JPL / NASA's Jet Propulsion Laboratory",
+    "JPL / NASA/JPL-Caltech",
+    "JPL / NASA/JPL-Caltech/Johns Hopkins APL/Ed Whitman",
+    "JPL / NASA/JPL-Caltech/SWRI/PU"
+   ],
+   "words": 105,
+   "phrase_sync": [
+    {
+     "phrase": "do Earth jitna paani",
+     "at": 0.0,
+     "how": "aligned-exact"
+    },
+    {
+     "phrase": "49 baar",
+     "at": 37.0,
+     "how": "aligned-exact"
+    },
+    {
+     "phrase": "Jawab?",
+     "at": 38.48,
+     "how": "aligned-exact"
+    }
+   ],
+   "captions_source": "aligned"
+  }
+ ]
+}

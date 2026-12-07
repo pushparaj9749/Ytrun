@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Noto Sans Devanagari,68,&H00FFFFFF,&H00FFFFFF,&H96000000,&H96000000,1,0,0,0,100,100,0,0,1,3.0,1.4,2,60,60,450,1
+
+Style: Call,DejaVu Sans,96,&H00FFFFFF,&H00FFFFFF,&H001C0D08,&H78000000,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,0,1
+Style: Sub,DejaVu Sans,46,&H004BB4F2,&H004BB4F2,&H001C0D08,&H00000000,-1,0,0,0,100,100,0,0,1,5,2,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.30,Cap,,0,0,0,,NASA ka sabse bada {\c&H004BB4F2&}deep-space{\c&H00FFFFFF&} spacecraft Earth ke itne paas se guzra ki GPS
+Dialogue: 0,0:00:05.34,0:00:07.42,Cap,,0,0,0,,{\c&H004BB4F2&}satellites{\c&H00FFFFFF&} uske upar reh gaye.
+Dialogue: 0,0:00:07.46,0:00:09.06,Cap,,0,0,0,,{\c&H004BB4F2&}3{\c&H00FFFFFF&} December 2026.
+Dialogue: 0,0:00:09.10,0:00:11.17,Cap,,0,0,0,,Sirf {\c&H004BB4F2&}3,228{\c&H00FFFFFF&} kilometre upar.
+Dialogue: 0,0:00:11.21,0:00:16.32,Cap,,0,0,0,,Ek basketball court jitna barra, {\c&H004BB4F2&}6,000{\c&H00FFFFFF&} kilogram wala Europa Clipper.
+Dialogue: 0,0:00:16.36,0:00:17.79,Cap,,0,0,0,,{\c&H004BB4F2&}Takkar{\c&H00FFFFFF&} nahi hui.
+Dialogue: 0,0:00:17.83,0:00:18.76,Cap,,0,0,0,,Ye plan tha.
+Dialogue: 0,0:00:18.80,0:00:23.16,Cap,,0,0,0,,NASA ne isse wapas bulaya taaki Earth ki {\c&H004BB4F2&}gravity{\c&H00FFFFFF&} isse aage phenk de, Jupiter
+Dialogue: 0,0:00:23.20,0:00:23.89,Cap,,0,0,0,,ki taraf.
+Dialogue: 0,0:00:23.93,0:00:27.65,Cap,,0,0,0,,Us waqt uske nau {\c&H004BB4F2&}instruments{\c&H00FFFFFF&} on the, Earth ko scan kar rahe the.
+Dialogue: 0,0:00:27.69,0:00:31.18,Cap,,0,0,0,,Pass ke baad NASA ne kaha, {\c&H004BB4F2&}spacecraft{\c&H00FFFFFF&} theek hai, normal chal raha hai.
+Dialogue: 0,0:00:31.22,0:00:34.20,Cap,,0,0,0,,Ab agla stop: April {\c&H004BB4F2&}2030,{\c&H00FFFFFF&} Jupiter.
+Dialogue: 0,0:00:34.24,0:00:40.62,Cap,,0,0,0,,Aur phir {\c&H004BB4F2&}2031{\c&H00FFFFFF&} mein us chaand ke paas, jiske andar ho sakta hai do Earth jitna
+Dialogue: 0,0:00:40.66,0:00:41.22,Cap,,0,0,0,,paani.
+Dialogue: 0,0:00:41.26,0:00:42.98,Cap,,0,0,0,,{\c&H004BB4F2&}3,228{\c&H00FFFFFF&} kilometre.
+Dialogue: 0,0:00:43.02,0:00:44.34,Cap,,0,0,0,,GPS se bhi {\c&H004BB4F2&}neeche.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:09.10,0:00:11.30,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}3,228 KM
+Dialogue: 1,0:00:09.25,0:00:11.30,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}sirf itna upar
+Dialogue: 1,0:00:11.21,0:00:13.41,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}6,000 KG
+Dialogue: 1,0:00:11.36,0:00:13.41,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}basketball court jitna barra
+Dialogue: 1,0:00:39.42,0:00:41.82,Call,,0,0,0,,{\an5\pos(540,1120)\fscx135\fscy135\fad(60,180)\t(0,160,\fscx100\fscy100)}DO EARTH JITNA PAANI
+Dialogue: 1,0:00:39.57,0:00:41.82,Sub,,0,0,0,,{\an5\pos(540,1212)\fad(120,160)}us chaand ke andar, ho sakta hai
