@@ -2,5 +2,18 @@ Granted scopes: https://www.googleapis.com/auth/youtube.upload
 WARN channels.list HTTP 403 - identity check unavailable, continuing
 Authorized channel: (unavailable - upload scope only)
 Existing uploads checked for duplicates: 0
-RESULT {"key": "short-01", "title": "Voyager 1 Ne Bolna Kyun Band Kar Diya?", "requested_privacy": "private", "publish_at": null, "video_id": "TSY1oT_vIGo", "privacy": null, "url": "https://youtu.be/TSY1oT_vIGo", "status": "UPLOADED", "thumbnail": "OK"}
+set_schedule HTTP 403: {
+  "error": {
+    "code": 403,
+    "message": "Request had insufficient authentication scopes.",
+    "errors": [
+      {
+        "message": "Insufficient Permission",
+        "domain": "global",
+        "reason": "insufficientPermissions"
+      }
+    ],
+    "status": "PERMISSION_DENIED",
+    "detai - re-uploading scheduled
+RESULT {"key": "short-01", "title": "Voyager 1 Ne Bolna Kyun Band Kar Diya?", "requested_privacy": "private", "publish_at": "2026-12-07T17:30+05:30", "video_id": "w6v_q5FzRQQ", "privacy": null, "url": "https://youtu.be/w6v_q5FzRQQ", "status": "UPLOADED", "thumbnail": "OK"}
 FINAL-STATUS OK
