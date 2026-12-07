@@ -57,7 +57,7 @@ SFX_FILES = RS.SFX_FILES
 # generated edit from feeling generated.
 # seconds, before scaling. Nothing above 2.8 s: after fit_durations stretches the list to the
 # narration (plus transition overlaps) every shot has to stay under the 3-second rule.
-SHOT_PATTERN = [2.6, 2.4, 2.2, 2.8, 2.0, 2.6, 2.4, 2.2]
+SHOT_PATTERN = [2.5, 2.4, 2.2, 2.5, 2.0, 2.5, 2.4, 2.2]
 MOVE_PATTERN = ['push', 'panl', 'punch', 'pull', 'tiltup', 'drift', 'panr', 'tiltdown']
 TRANSITION_PATTERN = ['cut', 'cut', 'wipeleft', 'cut', 'fade', 'cut', 'slideup', 'cut',
                       'zoomin', 'cut', 'smoothleft', 'cut', 'circleopen', 'cut', 'radial']
@@ -95,7 +95,8 @@ def auto_shots(scene_dur: float, pool: list[str], seed: int, kinds: dict) -> lis
     total = sum(SHOT_PATTERN)
     approx = max(4, int(round(scene_dur / (total / len(SHOT_PATTERN)))))
     # never fewer shots than the 3-second rule allows, with headroom for the stretch
-    approx = max(approx, int(-(-scene_dur // (RS.MAX_STILL * 0.8))))
+    # transitions and xfade slack stretch the list by up to ~10%, so plan for 2.2 s a shot
+    approx = max(approx, int(-(-scene_dur // 2.2)))
     while len(shots) < approx:
         slot = pool[used % len(pool)]
         move = MOVE_PATTERN[(seed + i) % len(MOVE_PATTERN)]

@@ -165,11 +165,13 @@ def frame_plan(shots: list[dict], durs: list[float], total: float) -> tuple[list
     order = sorted(range(len(n)), key=lambda i: -n[i])
     j = 0
     while resid != 0:
-        if j > 4 * len(order):
+        if j > 8 * len(order):
             raise RuntimeError(f'frame plan does not converge (residual {resid})')
         idx = order[j % len(order)]
         step = 1 if resid > 0 else -1
-        if n[idx] + step >= 2:
+        # never push a still past the 3-second rule to absorb rounding; another shot takes it
+        at_limit = step > 0 and 'slot' in shots[idx] and (n[idx] + 1) / FPS > MAX_STILL + 1e-6
+        if n[idx] + step >= 2 and not at_limit:
             n[idx] += step
             resid -= step
         j += 1
@@ -484,7 +486,7 @@ def build_video(tag: str, shot: dict, n: int, src: Path, tmp: Path) -> Path:
 # patterns, so a hundred videos do not need a hundred hand-written shot lists, and no two
 # generated edits repeat the same rhythm. Hard cuts dominate (fast cutting holds attention);
 # a moving transition lands about every fourth shot so the effects have somewhere to be.
-SHORT_SHOT_PATTERN = [2.6, 2.8, 2.2, 2.4, 2.0, 2.8, 2.4, 2.6, 1.8, 2.6]   # all <= 2.8 s
+SHORT_SHOT_PATTERN = [2.6, 2.5, 2.2, 2.4, 2.0, 2.5, 2.4, 2.6, 1.8, 2.4]   # all <= 2.6 s
 SHORT_MOVE_PATTERN = ['push', 'punch', 'panl', 'pull', 'panr', 'tiltup', 'drift', 'tiltdown']
 SHORT_X_PATTERN = ['cut', 'cut', 'wipeleft', 'cut', 'fade', 'cut', 'cut', 'slideup',
                    'cut', 'zoomin']
@@ -496,7 +498,7 @@ def auto_shots_short(spec: dict, total: float, slots: dict) -> list[dict]:
     if not pool:
         raise RuntimeError(f"{spec['key']} has no shots and no resolved pool to edit with")
     count = max(6, int(round(total / (sum(SHORT_SHOT_PATTERN) / len(SHORT_SHOT_PATTERN)))))
-    count = max(count, int(-(-total // (MAX_STILL * 0.8))))      # headroom for the stretch
+    count = max(count, int(-(-total // 2.2)))      # transitions stretch the list; plan for 2.2 s
     shots = []
     for i in range(count):
         slot = pool[i % len(pool)]
