@@ -1,0 +1,151 @@
+{
+ "episode": "04-europa-clipper-earth-flyby",
+ "mood": "mystery",
+ "tail_pad": 0.55,
+ "max_still": 3.0,
+ "note": "Scene i uses narration block i of script.md (the first six). Shots are generated automatically from the pool when absent; the long renderer rotates lengths, moves and transitions. callouts/sfx are placed by spoken phrase.",
+ "pool": [
+  "clipper-earth-flyby-art",
+  "clipper-video",
+  "clipper-spacecraft-art",
+  "earth-from-space",
+  "clipper-launch",
+  "clipper-cleanroom",
+  "jupiter-juno",
+  "europa-surface",
+  "europa-ocean",
+  "clipper-trajectory",
+  "mars-infrared",
+  "dsn-antenna",
+  "lro-spacecraft",
+  "europa-clipper-at-europa",
+  "ganymede"
+ ],
+ "scenes": [
+  {
+   "n": 0,
+   "name": "01-the-pass",
+   "voice": "01-pass.mp3",
+   "heading": "EARTH SE 3,228 KM",
+   "callouts": [
+    {
+     "text": "3,228 KM",
+     "sub": "GPS satellites se bhi neeche",
+     "at_text": "Sirf 3,228 kilometre",
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "impact",
+     "at_text": "Ye plan tha",
+     "lead": 0.0,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "name": "02-what-it-is",
+   "voice": "02-what.mp3",
+   "heading": "EUROPA CLIPPER",
+   "callouts": [
+    {
+     "text": "30 METRE",
+     "sub": "ek basketball court",
+     "at_text": "lagbhag 30 metre",
+     "dur": 2.2
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "n": 2,
+   "name": "03-gravity-assist",
+   "voice": "03-gravity.mp3",
+   "heading": "GRAVITY ASSIST",
+   "callouts": [
+    {
+     "text": "30 KM/S",
+     "sub": "Earth ki raftar Sun ke chaakar mein",
+     "at_text": "30 kilometre per second",
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "swell",
+     "at_text": "gravity well mein girta hai",
+     "lead": 1.2,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "name": "04-the-pass-itself",
+   "voice": "04-thepass.mp3",
+   "heading": "3 DECEMBER, 3:14 PM",
+   "callouts": [
+    {
+     "text": "9 INSTRUMENTS",
+     "sub": "sab on, Earth ko scan kar rahe",
+     "at_text": "nau science instruments",
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "tick",
+     "at_text": "3:14 baje dopahar",
+     "lead": 0.0,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "name": "05-why-europa",
+   "voice": "05-europa.mp3",
+   "heading": "EUROPA",
+   "callouts": [
+    {
+     "text": "49 FLYBYS",
+     "sub": "2031 se, kuch sirf 25 km upar se",
+     "at_text": "49 paas se flybys",
+     "dur": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "riser",
+     "at_text": "Jupiter ki orbit, Europa ki nahi",
+     "lead": 2.0,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "name": "06-next",
+   "voice": "06-next.mp3",
+   "heading": "APRIL 2030",
+   "callouts": [
+    {
+     "text": "2.9 BILLION KM",
+     "sub": "kul safar",
+     "at_text": "2.9 billion kilometre",
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "impact",
+     "at_text": "Plan tha",
+     "lead": 0.0,
+     "volume": 0.5
+    }
+   ]
+  }
+ ]
+}
