@@ -20,7 +20,7 @@ Status date: 2026-12-04 (research.md S1). Scenes 1-6 are the long-form in order;
 ## 1. Long scene 1 - the hook
 
 [NARRATOR]
-20 kilometre upar, jahan hawa baarh patli hoti hai, ek NASA ka plane uda. Uske pankhon par lagayi gayi patli si plates ne aasmaan se dhool pakdi. Baal se bhi zyada pathe kan. Aam baat hai, aisa roz hota hai. Lekin in mein se baarah kanon ke andar kuch aisa mila jo pehle kabhi nahi mila tha. NASA kehti hai in dhool ke kanon mein wo paani hai jo Neptune ke paar, solar system ke sabse thande kone mein, char arab saal pehle bana tha. Aur ye paani Earth tak kabhi nahi pahuncha. Sirf dhool pahunchi. To sawaal ye hai: ye dhool wahan se yahan tak aayi kaise? Aur iske andar wo paani kaise dikhta hai?
+20 kilometre upar, jahan hawa bahut patli hoti hai, ek NASA ka plane uda. Uske pankhon par lagayi gayi patli si plates ne aasmaan se dhool pakdi. Baal se bhi zyada patle kan. Aam baat hai, aisa roz hota hai. Lekin in mein se baarah kanon ke andar kuch aisa mila jo pehle kabhi nahi mila tha. NASA kehti hai in dhool ke kanon mein wo paani hai jo Neptune ke paar, solar system ke sabse thande kone mein, char arab saal pehle bana tha. Aur ye paani Earth tak kabhi nahi pahuncha. Sirf dhool pahunchi. To sawaal ye hai: ye dhool wahan se yahan tak aayi kaise? Aur iske andar wo paani kaise dikhta hai?
 
 [VISUAL]
 1. ER-2 high-altitude aircraft (hook text from frame one).
@@ -31,7 +31,7 @@ Status date: 2026-12-04 (research.md S1). Scenes 1-6 are the long-form in order;
 ## 2. Long scene 2 - the catch
 
 [NARRATOR]
-Pehle samjhiye ye dhool pakdi kaise jaati hai. Space se roz kaafi saari dhool Earth ki atmosphere mein girti hai. Lekin zameen tak pahunchte-pahunchte wo sadaron ki dhool, gaadi ki dhool, pollens se mil jaati hai. Usme kuch khaas nahi bachta. Isliye NASA ka ER-2 plane 65,000 feet, yaani lagbhag 20 kilometre upar udta hai. Wahan abhi wo dhool saaf hai. Plane ke pankhon par silicone oil wali collectors lagte hain, aur dhool ke kan unpar chipak jaate hain. Wapas aakar inhe NASA ke Johnson Space Center mein ek cleanroom mein rakha jaata hai, wahan jahan Chand se laaye pathar aur Mars ke tukde bhi hain. Phir researchers ko thode-thode kan diye jaate hain. Is baar baarah.
+Pehle samjhiye ye dhool pakdi kaise jaati hai. Space se roz kaafi saari dhool Earth ki atmosphere mein girti hai. Lekin zameen tak pahunchte-pahunchte wo sadakon ki dhool, gaadi ki dhool, pollens se mil jaati hai. Usme kuch khaas nahi bachta. Isliye NASA ka ER-2 plane 65,000 feet, yaani lagbhag 20 kilometre upar udta hai. Wahan abhi wo dhool saaf hai. Plane ke pankhon par silicone oil wali collectors lagte hain, aur dhool ke kan unpar chipak jaate hain. Wapas aakar inhe NASA ke Johnson Space Center mein ek cleanroom mein rakha jaata hai, wahan jahan Chand se laaye pathar aur Mars ke tukde bhi hain. Phir researchers ko thode-thode kan diye jaate hain. Is baar baarah.
 
 [VISUAL]
 1. ER-2 on the ground / in flight - "65,000 feet".
@@ -53,7 +53,7 @@ Ab ek kan ko dekhte hain. NASA ke electron microscope mein uske andar ki mineral
 ## 4. Long scene 4 - the fingerprint
 
 [NARRATOR]
-Lekin paani ka pata lagta kaise? Fingerprints se. Oxygen teen tarah ka hota hai. Halka oxygen-16, aur thoda bhaari oxygen-17 aur oxygen-18. Wahi element, bas neutron ka count alag. Tez karne wali baat ye hai ki jagah ke saath ye mixture badalta hai, isliye isse pata chalta hai ki koi cheez kahan bani. NASA ke Genesis mission ne Sun ka naksha nikala tha: Sun mein lagbhag sab halka oxygen-16 hai. Earth par thoda bhaari oxygen zyada hai. Aur is dhool ke andar ke minerals mein bhaari oxygen itna zyada hai ki researchers ka kehna hai, jo paani ne inhe banaya tha, wo bhaari oxygen se bhar tha. Yahan ek baat saaf kar dein: ye reactor wala heavy water nahi hai. Wo deuterium ka hota hai. Yahaan baat oxygen ki hai. Lekin ye bhi ek andaza hai. Clay ke har aath oxygen mein se sirf ek paani se aata hai, baaki dhool se. To scientists ne hisaab lagaya ki paani kaisa hoga. NASA isse ek upper limit batati hai, exact naap nahi.
+Lekin paani ka pata lagta kaise? Fingerprints se. Oxygen teen tarah ka hota hai. Halka oxygen-16, aur thoda bhaari oxygen-17 aur oxygen-18. Wahi element, bas neutron ka count alag. Khaas baat ye hai ki jagah ke saath ye mixture badalta hai, isliye isse pata chalta hai ki koi cheez kahan bani. NASA ke Genesis mission ne Sun ka naksha nikala tha: Sun mein lagbhag sab halka oxygen-16 hai. Earth par thoda bhaari oxygen zyada hai. Aur is dhool ke andar ke minerals mein bhaari oxygen itna zyada hai ki researchers ka kehna hai, jo paani ne inhe banaya tha, wo bhaari oxygen se bhar tha. Yahan ek baat saaf kar dein: ye reactor wala heavy water nahi hai. Wo deuterium ka hota hai. Yahaan baat oxygen ki hai. Lekin ye bhi ek andaza hai. Clay ke har aath oxygen mein se sirf ek paani se aata hai, baaki dhool se. To scientists ne hisaab lagaya ki paani kaisa hoga. NASA isse ek upper limit batati hai, exact naap nahi.
 
 [VISUAL]
 1. Genesis spacecraft - "Sun ka naksha".
@@ -86,7 +86,7 @@ To aaj kya pata chala, aur kya nahi? Ye Kuiper Belt ka ice sample nahi hai. Nept
 ## 7. Short 1 - the finding
 
 [NARRATOR]
-NASA ne aasmaan mein se baarah dhool ke kan pakde. Baal se bhi patle. Aur unke andar wo paani mila jo Neptune ke paar bana tha. 20 kilometre upar ek NASA plane udta hai, ER-2. Wahan dhool abhi saaf hai, sadaron ki dhool se pehle. Baarah kanon ko microscope mein dekha. Andar Sun ke particles ki ghani lakeerein, jo batati hain ki ye Kuiper Belt se aaye hain. Aur aise minerals jo tab bante hain jab paani dhool ko chhoota hai. Char arab saal pehle. Ye ice ka sample nahi hai, ocean nahi hai. Sirf baarah kan hain, aur unka ek signature. Lekin pehli baar, seedha saboot.
+NASA ne aasmaan mein se baarah dhool ke kan pakde. Baal se bhi patle. Aur unke andar wo paani mila jo Neptune ke paar bana tha. 20 kilometre upar ek NASA plane udta hai, ER-2. Wahan dhool abhi saaf hai, sadakon ki dhool se pehle. Baarah kanon ko microscope mein dekha. Andar Sun ke particles ki ghani lakeerein, jo batati hain ki ye Kuiper Belt se aaye hain. Aur aise minerals jo tab bante hain jab paani dhool ko chhoota hai. Char arab saal pehle. Ye ice ka sample nahi hai, ocean nahi hai. Sirf baarah kan hain, aur unka ek signature. Lekin pehli baar, seedha saboot.
 
 [VISUAL]
 Auto-edited; callouts on 12 and 20 KM.
@@ -102,7 +102,7 @@ Auto-edited; callouts on 16/17/18 and GENESIS.
 ## 9. Short 3 - the wall
 
 [NARRATOR]
-Saturn ne ek deewar bana di thi. Kam az kam NASA ke researchers ka andaza yahi hai. Kuiper Belt se aayi dhool mein bhaari oxygen wala paani mila. Lekin Earth par girne wale zyada tar meteorites mein ye signature nahi milta. Matlab outer solar system ka paani andar ki taraf kabhi nahi aaya. Kyun? Researchers kehte hain sabse zyada sambhav hai Saturn ne, ya Saturn aur ice giants ne mil kar, aisi deewar bana di jisne outer material ko andar aane se roka. Agar ye sahi hai, to inner planets aur outer planets alag-alag material se bane. Aur Earth ke mahasaagar us outer paani se nahi aaye. Ye abhi ek andaza hai. Baarah kanon se poora naksha nahi banta. Lekin ye saboot pehli baar mila hai.
+Saturn ne ek deewar bana di thi. Kam se kam NASA ke researchers ka andaza yahi hai. Kuiper Belt se aayi dhool mein bhaari oxygen wala paani mila. Lekin Earth par girne wale zyada tar meteorites mein ye signature nahi milta. Matlab outer solar system ka paani andar ki taraf kabhi nahi aaya. Kyun? Researchers kehte hain sabse zyada sambhav hai Saturn ne, ya Saturn aur ice giants ne mil kar, aisi deewar bana di jisne outer material ko andar aane se roka. Agar ye sahi hai, to inner planets aur outer planets alag-alag material se bane. Aur Earth ke mahasaagar us outer paani se nahi aaye. Ye abhi ek andaza hai. Baarah kanon se poora naksha nahi banta. Lekin ye saboot pehli baar mila hai.
 
 [VISUAL]
 Auto-edited; callouts on SATURN and BAARAH KAN.
@@ -110,7 +110,7 @@ Auto-edited; callouts on SATURN and BAARAH KAN.
 ## 10. Short 4 - the journey of a grain
 
 [NARRATOR]
-Ek dhool ka kan Neptune se Earth tak aata hai, aur usme lakhon saal lagte hain. Kuiper Belt Neptune ke paar hai. Wahan se ek kan chhootta hai. Sun ki roshni use dhire-dhire andar ki taraf kheenchti hai. Har baar jab roshni isse takrati hai aur heat ban ke wapas jaati hai, kan thoda sa slow hota hai, aur thoda sa andar sarakta hai. Lakhon saal mein ye Mars ki orbit tak aa jaata hai. Phir Earth use pakad leti hai. Atmosphere mein girta hai. Lekin zameen tak pahunchne se pehle, 20 kilometre upar, ek NASA ka plane use aasmaan mein hi pakad leta hai. ER-2. Wahan dhool abhi saaf hai. Isi liye ye itne upar udta hai. Char arab saal baad, kai arab kilometre ka safar, aur ek baarah kan. Wahi dhool jisne Neptune ke paar ka paani yaad rakha.
+Ek dhool ka kan Neptune se Earth tak aata hai, aur usme lakhon saal lagte hain. Kuiper Belt Neptune ke paar hai. Wahan se ek kan chhoota hai. Sun ki roshni use dhire-dhire andar ki taraf kheenchti hai. Har baar jab roshni isse takrati hai aur heat ban ke wapas jaati hai, kan thoda sa slow hota hai, aur thoda sa andar sarakta hai. Lakhon saal mein ye Mars ki orbit tak aa jaata hai. Phir Earth use pakad leti hai. Atmosphere mein girta hai. Lekin zameen tak pahunchne se pehle, 20 kilometre upar, ek NASA ka plane use aasmaan mein hi pakad leta hai. ER-2. Wahan dhool abhi saaf hai. Isi liye ye itne upar udta hai. Char arab saal baad, kai arab kilometre ka safar, aur ek baarah kan. Wahi dhool jisne Neptune ke paar ka paani yaad rakha.
 
 [VISUAL]
 Auto-edited; callouts on LAKHON SAAL and 20 KM.

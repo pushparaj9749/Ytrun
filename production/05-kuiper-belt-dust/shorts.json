@@ -81,7 +81,7 @@
    "sfx": [
     {
      "kind": "tick",
-     "at_text": "Radioactive nahi hai",
+     "at_text": "radioactive nahi hai",
      "lead": 0.0,
      "volume": 0.5
     }
