@@ -12,7 +12,7 @@ and descriptions written per video, Shorts edited to hold attention, speed matte
 | 03S | Short 03 v2 | Voyager 1 one light-day, silent since 14 Nov | scheduled | Mon 7 Dec 17:30 | https://youtu.be/w6v_q5FzRQQ |
 | 04 | Europa Clipper | Earth flyby 3 Dec 2026: 3,228 km, gravity assist, Europa | scheduled | long Wed 9 Dec 16:00; Shorts Thu 10 and Fri 11 Dec 17:30/18:30 | long https://youtu.be/mUw2DqextJ8; shorts https://youtu.be/5A5cSnS6w8E https://youtu.be/JpPbx7FUWC8 https://youtu.be/1QzsMUzK-nc https://youtu.be/uThCKHYCfJE |
 | 05 | Kuiper Belt dust | 12 stratospheric grains, heavy-oxygen water beyond Neptune | script + plans + schedule done; voice next | Shorts Wed 9 and Sat 12 Dec; long Sun 13 Dec 10:00 | - |
-| 06 | Hera at Dimorphos | ESA Hera's first close views (25 Nov 2026): DART's crater, a tumbling moonlet | idea | | |
+| 06 | Hera at Dimorphos | ESA Hera's first close views (25 Nov 2026): DART's stadium-sized crater, a tumbling moonlet, a boulder swarm | research + script + plans + schedule done; voice next | shorts Mon 14 Dec 17:30/18:30; long Wed 16 Dec 16:00; shorts Thu 17 Dec 17:30/18:30 | - |
 | 07 | Artemis reshaped | Artemis II flown (Apr 2026), III = LEO lander test 2027, first landing 2028 (IV) | idea | | |
 | 08 | SR-1 Freedom | NASA's nuclear-electric Mars ship (2028) and the SkyFall helicopters (2030) | idea | | |
 | 09 | Dragonfly | Titan rotorcraft: cameras integrated Nov 2026, launch 2028, arrival 2034 | idea | | |

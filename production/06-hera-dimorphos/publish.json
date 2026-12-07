@@ -1,0 +1,110 @@
+{
+ "note": "Items for scripts/publish_items.py; publish_at (IST) set by scripts/schedule.py. publish_at is in IST (Asia/Kolkata): upload 1-2 h before the 19:00-21:00 scroll peak, Thursday/Friday/Saturday first. publish_at is in IST (Asia/Kolkata): upload 1-2 h before the 19:00-21:00 scroll peak, Thursday/Friday/Saturday first.",
+ "items": [
+  {
+   "key": "long-01",
+   "kind": "long",
+   "path": "production/06-hera-dimorphos/final/long-FINAL-1080p.mp4",
+   "subject": "Hera",
+   "title": "Hera Ne DART Ka Crater Dekha: Stadium Jitna Bada 151 m",
+   "description": "ESA ka Hera spacecraft November 2026 mein Didymos-Dimorphos pahuncha, aur DART ki 2022 ki takkar ka nishaan pehli baar paas se dikhaya: Dimorphos ka poora ek side chhota hua hai, crater lagbhag us side jitna chauda, aur uske andar ek aisi structure jo abhi tak samajh nahi aayi. Video mein - 33 minute chhota orbit jab andaza 10 minute ka tha, ab tumbling karta hua Dimorphos, sauon patharon ka jhund, aur Hera ka agla kadam: 13 kilometre tak paas jaana aur January 2027 mein do CubeSats. Dimorphos kabhi Earth ke liye khatra nahi tha - ye ek deflection test tha.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: DART, Dimorphos and Didymos imagery, asteroid surfaces, Hubble's view of the 2022 debris, planetary defence artwork. Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json). ESA's Hera frames are not in the NASA library, so the Hera views described here are shown as labelled schematics.\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every claim is as of 4 December 2026 and follows ESA's 25 November and 3 December 2026 releases, DLR's 25 November note, BBC News and Ars Technica. Dimorphos was never a threat to Earth: DART was a deflection test. The boulder swarm's origin is a hypothesis, and the structure inside the crater is still ambiguous.\n\nSOURCES\nESA, 25 Nov 2026 - Didymos and Dimorphos with DART impact site visible: https://www.esa.int/media/didymos-and-dimorphos-with-dart-impact-site-visible\nESA, 3 Dec 2026 - Hera's asteroid shows its crater face: https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/didymos-and-dimorphos-2\nDLR, 25 Nov 2026 - Asteroid defence: Hera spacecraft reaches its destination: https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination\nBBC News, 25 Nov 2026 - Hera mission images from asteroid crash show stadium-sized crater: https://www.bbc.com/news/articles/cw8dv112r5gmo\nArs Technica, 25 Nov 2026 - European spacecraft finds chaotic scene after asteroid deflection experiment: https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup/\n\n\n#Hera #Dimorphos #DART #Asteroid #RAAZVERSE",
+   "tags": [
+    "Hera",
+    "Dimorphos",
+    "DART",
+    "asteroid",
+    "planetary defence",
+    "ESA",
+    "space facts hindi",
+    "RAAZVERSE"
+   ],
+   "publish_at": "2026-12-16T16:00+05:30",
+   "publish_at_utc": "2026-12-16T10:30+00:00",
+   "publish_at_local": "Wednesday 16 December 2026, 16:00 IST"
+  },
+  {
+   "key": "short-01",
+   "kind": "short",
+   "path": "production/06-hera-dimorphos/final/short-01-FINAL-1080x1920.mp4",
+   "subject": "Dimorphos",
+   "title": "Dimorphos Ka Poora Side Kaise Chhota Hua? Stadium Crater",
+   "description": "NASA ne 2022 mein jaan-boojh kar asteroid Dimorphos se takkar karayi thi. Char saal baad ESA ka Hera spacecraft wahan pahuncha, aur pehli tasveer mein dikh raha hai ki takkar wala poora side chhota hua hai - crater lagbhag us side jitna chauda, aur andar ek cigar jaisi structure jo abhi tak samajh nahi aayi.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: DART, Dimorphos and Didymos imagery, asteroid surfaces, Hubble's view of the 2022 debris, planetary defence artwork. Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json). ESA's Hera frames are not in the NASA library, so the Hera views described here are shown as labelled schematics.\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every claim is as of 4 December 2026 and follows ESA's 25 November and 3 December 2026 releases, DLR's 25 November note, BBC News and Ars Technica. Dimorphos was never a threat to Earth: DART was a deflection test. The boulder swarm's origin is a hypothesis, and the structure inside the crater is still ambiguous.\n\nSOURCES\nESA, 25 Nov 2026 - Didymos and Dimorphos with DART impact site visible: https://www.esa.int/media/didymos-and-dimorphos-with-dart-impact-site-visible\nESA, 3 Dec 2026 - Hera's asteroid shows its crater face: https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/didymos-and-dimorphos-2\nDLR, 25 Nov 2026 - Asteroid defence: Hera spacecraft reaches its destination: https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination\nBBC News, 25 Nov 2026 - Hera mission images from asteroid crash show stadium-sized crater: https://www.bbc.com/news/articles/cw8dv112r5gmo\nArs Technica, 25 Nov 2026 - European spacecraft finds chaotic scene after asteroid deflection experiment: https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup/\n\n\n#Hera #Dimorphos #DART #Asteroid #RAAZVERSE",
+   "tags": [
+    "Hera",
+    "Dimorphos",
+    "DART",
+    "asteroid",
+    "planetary defence",
+    "ESA",
+    "space facts hindi",
+    "RAAZVERSE"
+   ],
+   "publish_at": "2026-12-14T17:30+05:30",
+   "publish_at_utc": "2026-12-14T12:00+00:00",
+   "publish_at_local": "Monday 14 December 2026, 17:30 IST"
+  },
+  {
+   "key": "short-02",
+   "kind": "short",
+   "path": "production/06-hera-dimorphos/final/short-02-FINAL-1080x1920.mp4",
+   "subject": "Asteroid",
+   "title": "Ye Asteroid Pehle Chand Jaisa Tha, Ab Kyun Tumbling?",
+   "description": "Ye asteroid pehle hamare Chand jaisa tha: DART ki takkar se pehle Dimorphos hamesha ek hi chehra Didymos ki taraf dikhata tha, bilkul hamare Chand ki tarah. Hera ki tasveeron mein wo ab ulajh kar ghoom raha hai. Hera science team ne isse aisa samjhaya: sochiye ek drum ko seedhiyon se phenko.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: DART, Dimorphos and Didymos imagery, asteroid surfaces, Hubble's view of the 2022 debris, planetary defence artwork. Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json). ESA's Hera frames are not in the NASA library, so the Hera views described here are shown as labelled schematics.\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every claim is as of 4 December 2026 and follows ESA's 25 November and 3 December 2026 releases, DLR's 25 November note, BBC News and Ars Technica. Dimorphos was never a threat to Earth: DART was a deflection test. The boulder swarm's origin is a hypothesis, and the structure inside the crater is still ambiguous.\n\nSOURCES\nESA, 25 Nov 2026 - Didymos and Dimorphos with DART impact site visible: https://www.esa.int/media/didymos-and-dimorphos-with-dart-impact-site-visible\nESA, 3 Dec 2026 - Hera's asteroid shows its crater face: https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/didymos-and-dimorphos-2\nDLR, 25 Nov 2026 - Asteroid defence: Hera spacecraft reaches its destination: https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination\nBBC News, 25 Nov 2026 - Hera mission images from asteroid crash show stadium-sized crater: https://www.bbc.com/news/articles/cw8dv112r5gmo\nArs Technica, 25 Nov 2026 - European spacecraft finds chaotic scene after asteroid deflection experiment: https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup/\n\n\n#Hera #Dimorphos #DART #Asteroid #RAAZVERSE",
+   "tags": [
+    "Hera",
+    "Dimorphos",
+    "DART",
+    "asteroid",
+    "planetary defence",
+    "ESA",
+    "space facts hindi",
+    "RAAZVERSE"
+   ],
+   "publish_at": "2026-12-14T18:30+05:30",
+   "publish_at_utc": "2026-12-14T13:00+00:00",
+   "publish_at_local": "Monday 14 December 2026, 18:30 IST"
+  },
+  {
+   "key": "short-03",
+   "kind": "short",
+   "path": "production/06-hera-dimorphos/final/short-03-FINAL-1080x1920.mp4",
+   "subject": "Hera",
+   "title": "Sauon Pathar: Hera Ne Asteroid Ke Paas Kya Dekha?",
+   "description": "6 November 2026 ko Hera ke Hyperscout-H camera ne gyarah long-exposure tasveerein li, 29.9 kilometre door se. Dono asteroids ko hataane ke baad jo bacha, wo sauon patharon ka ek jhund hai - football jitne bade se washing machine jitne bade tak. Hera ke log kehte hain ho sakta hai ye DART ki takkar mein ude the, lekin wo saaf kehte hain ki ye abhi sirf ek andaza hai.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: DART, Dimorphos and Didymos imagery, asteroid surfaces, Hubble's view of the 2022 debris, planetary defence artwork. Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json). ESA's Hera frames are not in the NASA library, so the Hera views described here are shown as labelled schematics.\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every claim is as of 4 December 2026 and follows ESA's 25 November and 3 December 2026 releases, DLR's 25 November note, BBC News and Ars Technica. Dimorphos was never a threat to Earth: DART was a deflection test. The boulder swarm's origin is a hypothesis, and the structure inside the crater is still ambiguous.\n\nSOURCES\nESA, 25 Nov 2026 - Didymos and Dimorphos with DART impact site visible: https://www.esa.int/media/didymos-and-dimorphos-with-dart-impact-site-visible\nESA, 3 Dec 2026 - Hera's asteroid shows its crater face: https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/didymos-and-dimorphos-2\nDLR, 25 Nov 2026 - Asteroid defence: Hera spacecraft reaches its destination: https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination\nBBC News, 25 Nov 2026 - Hera mission images from asteroid crash show stadium-sized crater: https://www.bbc.com/news/articles/cw8dv112r5gmo\nArs Technica, 25 Nov 2026 - European spacecraft finds chaotic scene after asteroid deflection experiment: https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup/\n\n\n#Hera #Dimorphos #DART #Asteroid #RAAZVERSE",
+   "tags": [
+    "Hera",
+    "Dimorphos",
+    "DART",
+    "asteroid",
+    "planetary defence",
+    "ESA",
+    "space facts hindi",
+    "RAAZVERSE"
+   ],
+   "publish_at": "2026-12-17T17:30+05:30",
+   "publish_at_utc": "2026-12-17T12:00+00:00",
+   "publish_at_local": "Thursday 17 December 2026, 17:30 IST"
+  },
+  {
+   "key": "short-04",
+   "kind": "short",
+   "path": "production/06-hera-dimorphos/final/short-04-FINAL-1080x1920.mp4",
+   "subject": "NASA",
+   "title": "33 Minute Chhota Orbit: NASA Ne Socha Tha Sirf 10",
+   "description": "NASA ka andaza tha ki DART ki takkar se Dimorphos ka orbit das minute chhota hoga. Hua trentees minute ka - teen guna zyada. Hera ka ab sabse zaroori kaam hai Dimorphos ka mass naapna, kyunki jab tak asteroid kitna bhaari hai ye nahi pata, tab tak ye nahi kaha ja sakta ki kisi aur asteroid ko hatane ke liye kitni takkar chahiye.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: DART, Dimorphos and Didymos imagery, asteroid surfaces, Hubble's view of the 2022 debris, planetary defence artwork. Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json). ESA's Hera frames are not in the NASA library, so the Hera views described here are shown as labelled schematics.\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every claim is as of 4 December 2026 and follows ESA's 25 November and 3 December 2026 releases, DLR's 25 November note, BBC News and Ars Technica. Dimorphos was never a threat to Earth: DART was a deflection test. The boulder swarm's origin is a hypothesis, and the structure inside the crater is still ambiguous.\n\nSOURCES\nESA, 25 Nov 2026 - Didymos and Dimorphos with DART impact site visible: https://www.esa.int/media/didymos-and-dimorphos-with-dart-impact-site-visible\nESA, 3 Dec 2026 - Hera's asteroid shows its crater face: https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/didymos-and-dimorphos-2\nDLR, 25 Nov 2026 - Asteroid defence: Hera spacecraft reaches its destination: https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination\nBBC News, 25 Nov 2026 - Hera mission images from asteroid crash show stadium-sized crater: https://www.bbc.com/news/articles/cw8dv112r5gmo\nArs Technica, 25 Nov 2026 - European spacecraft finds chaotic scene after asteroid deflection experiment: https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup/\n\n\n#Hera #Dimorphos #DART #Asteroid #RAAZVERSE",
+   "tags": [
+    "Hera",
+    "Dimorphos",
+    "DART",
+    "asteroid",
+    "planetary defence",
+    "ESA",
+    "space facts hindi",
+    "RAAZVERSE"
+   ],
+   "publish_at": "2026-12-17T18:30+05:30",
+   "publish_at_utc": "2026-12-17T13:00+00:00",
+   "publish_at_local": "Thursday 17 December 2026, 18:30 IST"
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "episode": "06-hera-dimorphos",
+ "mood": "tense",
+ "tail_pad": 0.55,
+ "max_still": 3.0,
+ "note": "Scene i uses narration block i of script.md (the first six). Shots are generated automatically from the pool when absent.",
+ "pool": [
+  "dart-impact-art",
+  "dimorphos-surface",
+  "didymos",
+  "dart-spacecraft",
+  "hubble-debris",
+  "binary-asteroid",
+  "asteroid-close",
+  "planetary-defense",
+  "hypervelocity",
+  "licia",
+  "telescope",
+  "earth-asteroid",
+  "asteroid-video"
+ ],
+ "scenes": [
+  {
+   "n": 0,
+   "name": "01-hook",
+   "voice": "01-hook.mp3",
+   "heading": "STADIUM JITNA CRATER",
+   "callouts": [
+    {
+     "text": "151 METRE",
+     "sub": "asteroid Dimorphos",
+     "at_text": "151 metre ke asteroid",
+     "dur": 2.4
+    },
+    {
+     "text": "STADIUM JITNA",
+     "sub": "ek poora side chhota",
+     "at_text": "stadium jitna bada",
+     "dur": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "impact",
+     "at_text": "kaise tod sakta tha",
+     "lead": 0.0,
+     "volume": 0.55
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "name": "02-catch",
+   "voice": "02-catch.mp3",
+   "heading": "33 MINUTE, 10 KA ANDAZA",
+   "callouts": [
+    {
+     "text": "22,000 KM/H",
+     "sub": "DART ki raftaar",
+     "at_text": "22,000 kilometre pratinati",
+     "dur": 2.4
+    },
+    {
+     "text": "33 MIN CHHOTA",
+     "sub": "socha tha sirf 10",
+     "at_text": "trentees minute chhota ho gaya",
+     "dur": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "impact",
+     "at_text": "jaan-boojh kar takraya",
+     "lead": 0.0,
+     "volume": 0.5
+    },
+    {
+     "kind": "ding",
+     "at_text": "Teen guna zyada",
+     "lead": 0.2,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "name": "03-grain",
+   "voice": "03-grain.mp3",
+   "heading": "HERA KA PEHLA NAZAR",
+   "callouts": [
+    {
+     "text": "29 KM DOOR",
+     "sub": "2.7 metre har pixel",
+     "at_text": "29 kilometre door se",
+     "dur": 2.4
+    },
+    {
+     "text": "SHAPE BADAL GAYA",
+     "sub": "sirf crater nahi",
+     "at_text": "shape badal gaya",
+     "dur": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "riser",
+     "at_text": "cigar jaisi structure",
+     "lead": 1.6,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "name": "04-fingerprint",
+   "voice": "04-fingerprint.mp3",
+   "heading": "AB WO GHOOMTA HAI",
+   "callouts": [
+    {
+     "text": "TUMBLING",
+     "sub": "pehle ek hi chehra",
+     "at_text": "pagal ho kar gol-ghoomta hua",
+     "dur": 2.6
+    },
+    {
+     "text": "SAB WAISA HI",
+     "sub": "Didymos nahi badla",
+     "at_text": "boulder fields",
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "whoosh",
+     "at_text": "seedhiyon se phenko",
+     "lead": 0.4,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "name": "05-wall",
+   "voice": "05-wall.mp3",
+   "heading": "SAUON PATHAR",
+   "callouts": [
+    {
+     "text": "11 LONG EXPOSURE",
+     "sub": "6 November 2026",
+     "at_text": "29.9 kilometre door se",
+     "dur": 2.4
+    },
+    {
+     "text": "ANDAZA HAI",
+     "sub": "pakka nahi",
+     "at_text": "pakka kehna mushkil hai",
+     "dur": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "swell",
+     "at_text": "sauon patharon ka ek jhund",
+     "lead": 0.8,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "name": "06-payoff",
+   "voice": "06-payoff.mp3",
+   "heading": "HISAAB AB POORA HOGA",
+   "callouts": [
+    {
+     "text": "13 KM TAK",
+     "sub": "agle hafte",
+     "at_text": "13 kilometre tak jaayega",
+     "dur": 2.4
+    },
+    {
+     "text": "PLAN: JAN 2027",
+     "sub": "do CubeSats",
+     "at_text": "January 2027 mein",
+     "dur": 2.4
+    },
+    {
+     "text": "MASS?",
+     "sub": "yahi sabse zaroori",
+     "at_text": "mass naapna hai",
+     "dur": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "swell",
+     "at_text": "Ek test tha wo",
+     "lead": 1.0,
+     "volume": 0.4
+    }
+   ]
+  }
+ ]
+}

@@ -44,7 +44,7 @@ HASHTAG_MAX = 5
 BANNED_HASHTAGS = {'#viral', '#fyp', '#foryou', '#trending', '#short', '#india', '#hindustan'}
 # Agency and mission acronyms are not shouting; "SHOCKING" is.
 ACRONYMS = {'NASA', 'ISRO', 'ESA', 'JPL', 'JWST', 'GPS', 'ISS', 'UFO', 'UFOs', 'FDS', 'DSN', 'AI',
-            'LRO', 'MMX', 'HLS', 'SLS', 'LEO', 'GTO'}
+            'LRO', 'MMX', 'HLS', 'SLS', 'LEO', 'GTO', 'DART', 'HERA'}
 CURIOUS = ('asli wajah', 'koi nahi batata', 'sach', 'raaz', 'kyun', 'kaise', 'kya', 'kitna',
            'the real reason', 'nobody tells you', 'secret', 'truth', 'why', 'how')
 

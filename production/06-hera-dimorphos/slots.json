@@ -1,0 +1,136 @@
+{
+ "note": "NASA Image and Video Library only. Queries are checked at fetch time; broll/manifest.json is the authority for what actually resolved. Unresolved slots become labelled plates and are re-queried before publishing. ESA's Hera frames are not in this library, so Hera's own images are described on screen as schematics and the NASA footage here carries the picture.",
+ "slots": [
+  {
+   "id": "dart-impact-art",
+   "kind": "image",
+   "queries": [
+    "DART asteroid impact",
+    "DART mission Dimorphos impact"
+   ],
+   "note": "the 2022 test",
+   "min_w": 1200
+  },
+  {
+   "id": "dimorphos-surface",
+   "kind": "image",
+   "queries": [
+    "Dimorphos surface",
+    "asteroid surface boulders close up"
+   ],
+   "note": "DART's last view",
+   "min_w": 1200
+  },
+  {
+   "id": "didymos",
+   "kind": "image",
+   "queries": [
+    "Didymos asteroid",
+    "binary asteroid Didymos"
+   ],
+   "note": "the larger body",
+   "min_w": 1200
+  },
+  {
+   "id": "dart-spacecraft",
+   "kind": "image",
+   "queries": [
+    "DART spacecraft",
+    "Double Asteroid Redirection Test"
+   ],
+   "note": "the impactor",
+   "min_w": 1200
+  },
+  {
+   "id": "hubble-debris",
+   "kind": "image",
+   "queries": [
+    "Hubble asteroid impact debris",
+    "asteroid impact tail Hubble"
+   ],
+   "note": "the debris trail",
+   "min_w": 1200
+  },
+  {
+   "id": "binary-asteroid",
+   "kind": "image",
+   "queries": [
+    "binary asteroid",
+    "asteroid moonlet orbit"
+   ],
+   "note": "two bodies, one orbit",
+   "min_w": 1200
+  },
+  {
+   "id": "asteroid-close",
+   "kind": "image",
+   "queries": [
+    "asteroid close approach",
+    "asteroid surface crater"
+   ],
+   "note": "a crater up close",
+   "min_w": 1200
+  },
+  {
+   "id": "planetary-defense",
+   "kind": "image",
+   "queries": [
+    "planetary defense asteroid",
+    "asteroid deflection"
+   ],
+   "note": "why any of this matters",
+   "min_w": 1200
+  },
+  {
+   "id": "hypervelocity",
+   "kind": "image",
+   "queries": [
+    "hypervelocity impact",
+    "impact experiment laboratory"
+   ],
+   "note": "what a strike does",
+   "min_w": 1200
+  },
+  {
+   "id": "licia",
+   "kind": "image",
+   "queries": [
+    "LICIACube asteroid",
+    "asteroid CubeSat"
+   ],
+   "note": "a small observer",
+   "min_w": 1200
+  },
+  {
+   "id": "telescope",
+   "kind": "image",
+   "queries": [
+    "deep space telescope",
+    "telescope night sky"
+   ],
+   "note": "how the orbit was timed",
+   "min_w": 1200
+  },
+  {
+   "id": "earth-asteroid",
+   "kind": "image",
+   "queries": [
+    "asteroid Earth",
+    "near Earth asteroid"
+   ],
+   "note": "the point of the exercise",
+   "min_w": 1200
+  },
+  {
+   "id": "asteroid-video",
+   "kind": "video",
+   "queries": [
+    "asteroid flyby",
+    "asteroid rotation space"
+   ],
+   "note": "moving asteroid footage; audio unused",
+   "min_dur": 8,
+   "max_dur": 900
+  }
+ ]
+}

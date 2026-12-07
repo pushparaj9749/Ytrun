@@ -1,0 +1,199 @@
+{
+ "note": "Four dedicated Shorts for episode 06 (script.md blocks 7-10), auto-edited from their pools.",
+ "shorts": [
+  {
+   "key": "short-01",
+   "voice": "voice/short-01.mp3",
+   "title": "STADIUM JITNA CRATER",
+   "title_until": 4.5,
+   "scene": 6,
+   "mood": "tense",
+   "callouts": [
+    {
+     "text": "STADIUM JITNA",
+     "sub": "poora side chhota",
+     "at_text": "stadium jitna bada",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "29 KM DOOR",
+     "sub": "Hera ki pehli tasveer",
+     "at_text": "29 kilometre door se",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "SAMAJH NAHI AAYI",
+     "sub": "cigar jaisi structure",
+     "at_text": "cigar jaisi structure",
+     "y": 1120,
+     "dur": 2.2
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "impact",
+     "at_text": "wo kisi ne socha nahi tha",
+     "lead": 0.0,
+     "volume": 0.5
+    }
+   ],
+   "pool": [
+    "dimorphos-surface",
+    "asteroid-close",
+    "dart-impact-art",
+    "didymos",
+    "asteroid-video",
+    "hypervelocity"
+   ]
+  },
+  {
+   "key": "short-02",
+   "voice": "voice/short-02.mp3",
+   "title": "YE ASTEROID AB GHOOMTA HAI",
+   "title_until": 4.5,
+   "scene": 7,
+   "mood": "mystery",
+   "callouts": [
+    {
+     "text": "PEHLE EK HI CHEHRA",
+     "sub": "Chand jaisa",
+     "at_text": "Hamesha ek hi chehra",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "TUMBLING",
+     "sub": "sirf chhota asteroid",
+     "at_text": "pagal ho kar gol-ghoom raha hai",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "3 METRE TAK",
+     "sub": "Didymos ki detail",
+     "at_text": "3 metre ke hain",
+     "y": 1120,
+     "dur": 2.2
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "whoosh-up",
+     "at_text": "seedhiyon se phenko",
+     "lead": 0.3,
+     "volume": 0.4
+    }
+   ],
+   "pool": [
+    "binary-asteroid",
+    "didymos",
+    "dimorphos-surface",
+    "asteroid-close",
+    "asteroid-video",
+    "telescope"
+   ]
+  },
+  {
+   "key": "short-03",
+   "voice": "voice/short-03.mp3",
+   "title": "SAUON PATHAR KA JHUND",
+   "title_until": 4.5,
+   "scene": 8,
+   "mood": "dark",
+   "callouts": [
+    {
+     "text": "SAUON PATHAR",
+     "sub": "ek jhund",
+     "at_text": "sauon patharon ka ek jhund",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "ANDAZA HAI",
+     "sub": "pakka nahi",
+     "at_text": "sirf ek andaza hai",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "11 LONG EXPOSURE",
+     "sub": "Hyperscout-H",
+     "at_text": "29.9 kilometre door se",
+     "y": 1120,
+     "dur": 2.2
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "riser",
+     "at_text": "Jo bacha",
+     "lead": 1.4,
+     "volume": 0.3
+    }
+   ],
+   "pool": [
+    "hubble-debris",
+    "asteroid-close",
+    "dimorphos-surface",
+    "binary-asteroid",
+    "asteroid-video",
+    "telescope"
+   ]
+  },
+  {
+   "key": "short-04",
+   "voice": "voice/short-04.mp3",
+   "title": "33 MINUTE, SOCHA THA 10",
+   "title_until": 4.5,
+   "scene": 9,
+   "mood": "hope",
+   "callouts": [
+    {
+     "text": "10 MIN SOCHA",
+     "sub": "hua 33",
+     "at_text": "das minute chhota hoga",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "22,000 KM/H",
+     "sub": "DART ki raftaar",
+     "at_text": "22,000 kilometre pratinati",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "MASS NAAPNA",
+     "sub": "sabse zaroori kaam",
+     "at_text": "Dimorphos ka mass naapna",
+     "y": 1120,
+     "dur": 2.2
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "ding",
+     "at_text": "Teen guna zyada",
+     "lead": 0.2,
+     "volume": 0.35
+    },
+    {
+     "kind": "swell",
+     "at_text": "Ek test tha",
+     "lead": 1.0,
+     "volume": 0.4
+    }
+   ],
+   "pool": [
+    "dart-spacecraft",
+    "dart-impact-art",
+    "binary-asteroid",
+    "planetary-defense",
+    "earth-asteroid",
+    "asteroid-video"
+   ]
+  }
+ ]
+}
