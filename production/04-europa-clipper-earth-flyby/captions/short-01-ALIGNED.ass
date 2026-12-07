@@ -13,17 +13,17 @@ Style: Cap,Noto Sans Devanagari,68,&H00FFFFFF,&H00FFFFFF,&H96000000,&H96000000,1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:00:05.30,Cap,,0,0,0,,NASA ka sabse bada deep-space spacecraft Earth ke itne paas se guzra ki GPS
 Dialogue: 0,0:00:05.34,0:00:07.42,Cap,,0,0,0,,satellites uske upar reh gaye.
-Dialogue: 0,0:00:07.46,0:00:09.06,Cap,,0,0,0,,3 December 2026.
-Dialogue: 0,0:00:09.10,0:00:11.17,Cap,,0,0,0,,Sirf 3,228 kilometre upar.
-Dialogue: 0,0:00:11.21,0:00:16.32,Cap,,0,0,0,,Ek basketball court jitna barra, 6,000 kilogram wala Europa Clipper.
-Dialogue: 0,0:00:16.36,0:00:17.79,Cap,,0,0,0,,Takkar nahi hui.
-Dialogue: 0,0:00:17.83,0:00:18.76,Cap,,0,0,0,,Ye plan tha.
-Dialogue: 0,0:00:18.80,0:00:23.16,Cap,,0,0,0,,NASA ne isse wapas bulaya taaki Earth ki gravity isse aage phenk de, Jupiter
+Dialogue: 0,0:00:07.46,0:00:09.08,Cap,,0,0,0,,3 December 2026.
+Dialogue: 0,0:00:09.12,0:00:11.18,Cap,,0,0,0,,Sirf 3,228 kilometre upar.
+Dialogue: 0,0:00:11.22,0:00:16.32,Cap,,0,0,0,,Ek basketball court jitna barra, 6,000 kilogram wala Europa Clipper.
+Dialogue: 0,0:00:16.36,0:00:17.73,Cap,,0,0,0,,Takkar nahi hui.
+Dialogue: 0,0:00:17.77,0:00:18.74,Cap,,0,0,0,,Ye plan tha.
+Dialogue: 0,0:00:18.78,0:00:23.16,Cap,,0,0,0,,NASA ne isse wapas bulaya taaki Earth ki gravity isse aage phenk de, Jupiter
 Dialogue: 0,0:00:23.20,0:00:23.89,Cap,,0,0,0,,ki taraf.
-Dialogue: 0,0:00:23.93,0:00:27.65,Cap,,0,0,0,,Us waqt uske nau instruments on the, Earth ko scan kar rahe the.
-Dialogue: 0,0:00:27.69,0:00:31.18,Cap,,0,0,0,,Pass ke baad NASA ne kaha, spacecraft theek hai, normal chal raha hai.
-Dialogue: 0,0:00:31.22,0:00:34.20,Cap,,0,0,0,,Ab agla stop: April 2030, Jupiter.
-Dialogue: 0,0:00:34.24,0:00:40.62,Cap,,0,0,0,,Aur phir 2031 mein us chaand ke paas, jiske andar ho sakta hai do Earth jitna
-Dialogue: 0,0:00:40.66,0:00:41.22,Cap,,0,0,0,,paani.
-Dialogue: 0,0:00:41.26,0:00:42.98,Cap,,0,0,0,,3,228 kilometre.
+Dialogue: 0,0:00:23.93,0:00:27.75,Cap,,0,0,0,,Us waqt uske nau instruments on the, Earth ko scan kar rahe the.
+Dialogue: 0,0:00:27.79,0:00:31.19,Cap,,0,0,0,,Pass ke baad NASA ne kaha, spacecraft theek hai, normal chal raha hai.
+Dialogue: 0,0:00:31.23,0:00:34.08,Cap,,0,0,0,,Ab agla stop: April 2030, Jupiter.
+Dialogue: 0,0:00:34.12,0:00:40.52,Cap,,0,0,0,,Aur phir 2031 mein us chaand ke paas, jiske andar ho sakta hai do Earth jitna
+Dialogue: 0,0:00:40.56,0:00:41.28,Cap,,0,0,0,,paani.
+Dialogue: 0,0:00:41.32,0:00:42.98,Cap,,0,0,0,,3,228 kilometre.
 Dialogue: 0,0:00:43.02,0:00:44.34,Cap,,0,0,0,,GPS se bhi neeche.

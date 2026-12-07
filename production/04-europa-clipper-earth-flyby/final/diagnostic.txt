@@ -1,19 +1,19 @@
 Traceback (most recent call last):
-  File "/home/runner/work/Ytrun/Ytrun/scripts/render_long.py", line 416, in main
+  File "/home/runner/work/Ytrun/Ytrun/scripts/render_long.py", line 420, in main
     result = build_long(episode, plan, slots)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Ytrun/Ytrun/scripts/render_long.py", line 246, in build_long
+  File "/home/runner/work/Ytrun/Ytrun/scripts/render_long.py", line 250, in build_long
     return _build_long(episode, plan, slots, key, tmp, outdir, qc)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Ytrun/Ytrun/scripts/render_long.py", line 262, in _build_long
+  File "/home/runner/work/Ytrun/Ytrun/scripts/render_long.py", line 266, in _build_long
     built = [build_scene(episode, plan, s, slots, kinds, pool, tmp, i)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Ytrun/Ytrun/scripts/render_long.py", line 262, in <listcomp>
+  File "/home/runner/work/Ytrun/Ytrun/scripts/render_long.py", line 266, in <listcomp>
     built = [build_scene(episode, plan, s, slots, kinds, pool, tmp, i)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Ytrun/Ytrun/scripts/render_long.py", line 152, in build_scene
-    durs = RS.fit_durations(shots, scene_dur)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Ytrun/Ytrun/scripts/render_short.py", line 139, in fit_durations
+  File "/home/runner/work/Ytrun/Ytrun/scripts/render_long.py", line 157, in build_scene
+    nframes, xframes = RS.frame_plan(shots, durs, scene_dur)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Ytrun/Ytrun/scripts/render_short.py", line 178, in frame_plan
     raise RuntimeError(
-RuntimeError: shot 'clipper-video' would run 3.54s; a still may not exceed 3.0s. Add shots (narration is 30.4s, 10 shots).
+RuntimeError: shot 'clipper-cleanroom' would run 3.04s; a still may not exceed 3.0s. Add shots (narration is 37.9s, 16 shots).
