@@ -42,6 +42,9 @@ FRONT_LOAD = 40          # what the mobile Shorts feed shows before the ellipsis
 DESC_LIMIT_BYTES = 5000
 HASHTAG_MAX = 5
 BANNED_HASHTAGS = {'#viral', '#fyp', '#foryou', '#trending', '#short', '#india', '#hindustan'}
+# Agency and mission acronyms are not shouting; "SHOCKING" is.
+ACRONYMS = {'NASA', 'ISRO', 'ESA', 'JPL', 'JWST', 'GPS', 'ISS', 'UFO', 'UFOs', 'FDS', 'DSN', 'AI',
+            'LRO', 'MMX', 'HLS', 'SLS', 'LEO', 'GTO'}
 CURIOUS = ('asli wajah', 'koi nahi batata', 'sach', 'raaz', 'kyun', 'kaise', 'kya', 'kitna',
            'the real reason', 'nobody tells you', 'secret', 'truth', 'why', 'how')
 
@@ -86,12 +89,12 @@ def check_title(title: str, subject: str) -> list[str]:
     if subject and subject.lower() not in low[:FRONT_LOAD]:
         problems.append(f'the searchable phrase {subject!r} is not inside the first '
                         f'{FRONT_LOAD} characters')
-    caps = [w for w in t.split() if len(w) > 3 and w.isupper()]
+    caps = [w for w in t.split() if len(w) > 3 and w.isupper() and w.strip('?!,.') not in ACRONYMS]
     if caps:
         problems.append(f'ALL CAPS hurts education titles: {", ".join(caps)}')
     if t.count('?') + t.count('!') > 1:
         problems.append('more than one question or exclamation mark')
-    if not any(k in low for k in CURIOUS) and not re.search(r'\d', t):
+    if not any(k in low for k in CURIOUS) and not re.search(r'\d', t) and '?' not in t:
         problems.append('no curiosity signal and no number: give the viewer a reason to click')
     if re.search(r'\b(shocking|unbelievable|you won.?t believe)\b', low):
         problems.append('clickbait phrasing that the video cannot deliver on')

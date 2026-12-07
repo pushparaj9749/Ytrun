@@ -1,0 +1,149 @@
+{
+ "episode": "05-kuiper-belt-dust",
+ "mood": "mystery",
+ "tail_pad": 0.55,
+ "max_still": 3.0,
+ "note": "Scene i uses narration block i of script.md (the first six). Shots are generated automatically from the pool when absent.",
+ "pool": [
+  "er2-aircraft",
+  "er2-flight",
+  "kuiper-belt-art",
+  "neptune",
+  "dust-micrograph",
+  "sun-flare",
+  "protoplanetary-disk",
+  "genesis",
+  "saturn",
+  "meteorite",
+  "earth-ocean",
+  "dust-cleanroom",
+  "lunar-sample-curation",
+  "zodiacal-light"
+ ],
+ "scenes": [
+  {
+   "n": 0,
+   "name": "01-hook",
+   "voice": "01-hook.mp3",
+   "heading": "NEPTUNE KE PAAR KA PAANI",
+   "callouts": [
+    {
+     "text": "12 KAN",
+     "sub": "baal se bhi patle",
+     "at_text": "baarah kanon",
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "impact",
+     "at_text": "kabhi nahi mila tha",
+     "lead": 0.0,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "name": "02-the-catch",
+   "voice": "02-catch.mp3",
+   "heading": "65,000 FEET",
+   "callouts": [
+    {
+     "text": "20 KM UPAR",
+     "sub": "wahan dhool abhi saaf hai",
+     "at_text": "lagbhag 20 kilometre",
+     "dur": 2.4
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "n": 2,
+   "name": "03-reading-a-grain",
+   "voice": "03-grain.mp3",
+   "heading": "LAKEEREIN",
+   "callouts": [
+    {
+     "text": "KUIPER BELT",
+     "sub": "Neptune ke paar se",
+     "at_text": "Kuiper Belt se aaye hain",
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "riser",
+     "at_text": "Liquid paani",
+     "lead": 1.8,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "name": "04-the-fingerprint",
+   "voice": "04-fingerprint.mp3",
+   "heading": "TEEN TARAH KA OXYGEN",
+   "callouts": [
+    {
+     "text": "16 / 17 / 18",
+     "sub": "wahi element, neutron ka count alag",
+     "at_text": "oxygen-17 aur oxygen-18",
+     "dur": 2.6
+    },
+    {
+     "text": "UPPER LIMIT",
+     "sub": "exact naap nahi",
+     "at_text": "upper limit",
+     "dur": 2.2
+    }
+   ],
+   "sfx": []
+  },
+  {
+   "n": 4,
+   "name": "05-the-wall",
+   "voice": "05-wall.mp3",
+   "heading": "EK DEEWAR?",
+   "callouts": [
+    {
+     "text": "SHAYAD SATURN",
+     "sub": "researchers ka andaza",
+     "at_text": "sabse zyada sambhav hai Saturn",
+     "dur": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "swell",
+     "at_text": "ek tarah ki deewar bana di",
+     "lead": 1.2,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "name": "06-payoff",
+   "voice": "06-payoff.mp3",
+   "heading": "JO PAANI NAHI AAYA",
+   "callouts": [
+    {
+     "text": "4.5 BILLION SAAL",
+     "sub": "ek kan ke andar record",
+     "at_text": "char arab saal pehle",
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "ding",
+     "at_text": "dhool ne sab bata diya",
+     "lead": 0.0,
+     "volume": 0.45
+    }
+   ]
+  }
+ ]
+}

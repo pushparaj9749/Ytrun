@@ -1,0 +1,110 @@
+{
+ "note": "Items for scripts/publish_items.py; publish_at (IST) set by scripts/schedule.py. publish_at is in IST (Asia/Kolkata): upload 1-2 h before the 19:00-21:00 scroll peak, Thursday/Friday/Saturday first. publish_at is in IST (Asia/Kolkata): upload 1-2 h before the 19:00-21:00 scroll peak, Thursday/Friday/Saturday first. publish_at is in IST (Asia/Kolkata): upload 1-2 h before the 19:00-21:00 scroll peak, Thursday/Friday/Saturday first.",
+ "items": [
+  {
+   "key": "long-01",
+   "kind": "long",
+   "path": "production/05-kuiper-belt-dust/final/long-FINAL-1080p.mp4",
+   "subject": "Kuiper Belt",
+   "title": "Kuiper Belt Ka Paani Aasmaan Se Kaise Mila? 12 Kan",
+   "description": "Kuiper Belt ke paani ka chemical signature NASA ki ER-2 aircraft ne stratosphere mein pakdi baarah dhool ke kanon mein mila hai, 18 November 2026 ki research ke mutabik. Video mein - dhool stratosphere mein kaise pakdi jaati hai, Sun ke particles ki lakeerein se origin kaise pata chalta hai, bhaari oxygen ka fingerprint (aur \"heavy water\" ka sach), aur NASA ka andaza ki Saturn jaisi giant planets ne outer paani ko andar aane se roka. Ek inference hai, sample nahi.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: ER-2 aircraft (NASA/Armstrong), Sun (NASA/SDO), Saturn (NASA/JPL-Caltech/SSI), Neptune (NASA/JPL), Earth (NASA), Genesis (NASA), curation laboratories (NASA/JSC). Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json).\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every claim is as of 4 December 2026 and follows NASA's 18 November 2026 release and the paper in Science Advances; the reservoir is an inference from twelve stratospheric dust grains, not a sample of Kuiper Belt ice. Footage is NASA's, credited per shot; original animations are labelled as schematics.\n\nSOURCES\nNASA Science, 18 Nov 2026 - NASA Scientists Find Clues to Ancient Ice Beyond Neptune: https://science.nasa.gov/blogs/science-news/2026/11/18/nasa-scientists-find-clues-to-ancient-ice-beyond-neptune/\nKeller, Snead, Liu, McKeegan, Science Advances, 11 Nov 2026 - A primordial heavy water reservoir in the outer solar system\nNASA Science - The Kuiper Belt: https://science.nasa.gov/solar-system/kuiper-belt/\nNASA - Genesis mission: https://science.nasa.gov/mission/genesis/\n\n#KuiperBelt #NASA #SolarSystem #SpaceFacts #RAAZVERSE",
+   "tags": [
+    "Kuiper Belt",
+    "NASA",
+    "heavy oxygen",
+    "interplanetary dust",
+    "solar system",
+    "space facts hindi",
+    "RAAZVERSE",
+    "ER-2"
+   ],
+   "publish_at": "2026-12-13T10:00+05:30",
+   "publish_at_utc": "2026-12-13T04:30+00:00",
+   "publish_at_local": "Sunday 13 December 2026, 10:00 IST"
+  },
+  {
+   "key": "short-01",
+   "kind": "short",
+   "path": "production/05-kuiper-belt-dust/final/short-01-FINAL-1080x1920.mp4",
+   "subject": "Kuiper Belt",
+   "title": "Kuiper Belt Ka Paani 12 Dhool Ke Kanon Mein Kaise Mila?",
+   "description": "NASA ne 20 kilometre upar aasmaan mein se baarah dhool ke kan pakde, aur unke andar Kuiper Belt se aaye paani ka chemical signature mila. Sun ke particles ki lakeerein batati hain ki ye kan Neptune ke paar se aaye the; ye ice ka sample nahi, sirf ek signature hai.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: ER-2 aircraft (NASA/Armstrong), Sun (NASA/SDO), Saturn (NASA/JPL-Caltech/SSI), Neptune (NASA/JPL), Earth (NASA), Genesis (NASA), curation laboratories (NASA/JSC). Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json).\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every claim is as of 4 December 2026 and follows NASA's 18 November 2026 release and the paper in Science Advances; the reservoir is an inference from twelve stratospheric dust grains, not a sample of Kuiper Belt ice. Footage is NASA's, credited per shot; original animations are labelled as schematics.\n\nSOURCES\nNASA Science, 18 Nov 2026 - NASA Scientists Find Clues to Ancient Ice Beyond Neptune: https://science.nasa.gov/blogs/science-news/2026/11/18/nasa-scientists-find-clues-to-ancient-ice-beyond-neptune/\nKeller, Snead, Liu, McKeegan, Science Advances, 11 Nov 2026 - A primordial heavy water reservoir in the outer solar system\nNASA Science - The Kuiper Belt: https://science.nasa.gov/solar-system/kuiper-belt/\nNASA - Genesis mission: https://science.nasa.gov/mission/genesis/\n\n#KuiperBelt #NASA #SolarSystem #SpaceFacts #RAAZVERSE",
+   "tags": [
+    "Kuiper Belt",
+    "NASA",
+    "heavy oxygen",
+    "interplanetary dust",
+    "solar system",
+    "space facts hindi",
+    "RAAZVERSE",
+    "ER-2"
+   ],
+   "publish_at": "2026-12-09T17:30+05:30",
+   "publish_at_utc": "2026-12-09T12:00+00:00",
+   "publish_at_local": "Wednesday 09 December 2026, 17:30 IST"
+  },
+  {
+   "key": "short-02",
+   "kind": "short",
+   "path": "production/05-kuiper-belt-dust/final/short-02-FINAL-1080x1920.mp4",
+   "subject": "Heavy Water",
+   "title": "Heavy Water Ka Sach: Oxygen 16, 17, 18 Ka Raaz",
+   "description": "Heavy oxygen wala paani reactor wala heavy water nahi hai: oxygen teen stable roopon mein aata hai, 16, 17 aur 18, aur unka mixture batata hai ki koi cheez kahan bani. NASA ke Genesis mission ne Sun ka naksha nikala; Kuiper Belt ki dhool ke minerals mein bhaari oxygen ka signature mila.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: ER-2 aircraft (NASA/Armstrong), Sun (NASA/SDO), Saturn (NASA/JPL-Caltech/SSI), Neptune (NASA/JPL), Earth (NASA), Genesis (NASA), curation laboratories (NASA/JSC). Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json).\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every claim is as of 4 December 2026 and follows NASA's 18 November 2026 release and the paper in Science Advances; the reservoir is an inference from twelve stratospheric dust grains, not a sample of Kuiper Belt ice. Footage is NASA's, credited per shot; original animations are labelled as schematics.\n\nSOURCES\nNASA Science, 18 Nov 2026 - NASA Scientists Find Clues to Ancient Ice Beyond Neptune: https://science.nasa.gov/blogs/science-news/2026/11/18/nasa-scientists-find-clues-to-ancient-ice-beyond-neptune/\nKeller, Snead, Liu, McKeegan, Science Advances, 11 Nov 2026 - A primordial heavy water reservoir in the outer solar system\nNASA Science - The Kuiper Belt: https://science.nasa.gov/solar-system/kuiper-belt/\nNASA - Genesis mission: https://science.nasa.gov/mission/genesis/\n\n#KuiperBelt #NASA #SolarSystem #SpaceFacts #RAAZVERSE",
+   "tags": [
+    "Kuiper Belt",
+    "NASA",
+    "heavy oxygen",
+    "interplanetary dust",
+    "solar system",
+    "space facts hindi",
+    "RAAZVERSE",
+    "ER-2"
+   ],
+   "publish_at": "2026-12-09T18:30+05:30",
+   "publish_at_utc": "2026-12-09T13:00+00:00",
+   "publish_at_local": "Wednesday 09 December 2026, 18:30 IST"
+  },
+  {
+   "key": "short-03",
+   "kind": "short",
+   "path": "production/05-kuiper-belt-dust/final/short-03-FINAL-1080x1920.mp4",
+   "subject": "Kuiper Belt",
+   "title": "Saturn Ne Kuiper Belt Ka Paani Roka? NASA Ka Andaza",
+   "description": "Kuiper Belt ke paani ka signature Earth ke zyada tar meteorites mein nahi milta, aur NASA ke researchers ka andaza hai ki Saturn ya ice giants ne ek deewar bana di thi. Agar ye sahi hai to inner aur outer planets alag material se bane; ye abhi ek andaza hai, baarah kanon se poora naksha nahi banta.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: ER-2 aircraft (NASA/Armstrong), Sun (NASA/SDO), Saturn (NASA/JPL-Caltech/SSI), Neptune (NASA/JPL), Earth (NASA), Genesis (NASA), curation laboratories (NASA/JSC). Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json).\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every claim is as of 4 December 2026 and follows NASA's 18 November 2026 release and the paper in Science Advances; the reservoir is an inference from twelve stratospheric dust grains, not a sample of Kuiper Belt ice. Footage is NASA's, credited per shot; original animations are labelled as schematics.\n\nSOURCES\nNASA Science, 18 Nov 2026 - NASA Scientists Find Clues to Ancient Ice Beyond Neptune: https://science.nasa.gov/blogs/science-news/2026/11/18/nasa-scientists-find-clues-to-ancient-ice-beyond-neptune/\nKeller, Snead, Liu, McKeegan, Science Advances, 11 Nov 2026 - A primordial heavy water reservoir in the outer solar system\nNASA Science - The Kuiper Belt: https://science.nasa.gov/solar-system/kuiper-belt/\nNASA - Genesis mission: https://science.nasa.gov/mission/genesis/\n\n#KuiperBelt #NASA #SolarSystem #SpaceFacts #RAAZVERSE",
+   "tags": [
+    "Kuiper Belt",
+    "NASA",
+    "heavy oxygen",
+    "interplanetary dust",
+    "solar system",
+    "space facts hindi",
+    "RAAZVERSE",
+    "ER-2"
+   ],
+   "publish_at": "2026-12-12T17:30+05:30",
+   "publish_at_utc": "2026-12-12T12:00+00:00",
+   "publish_at_local": "Saturday 12 December 2026, 17:30 IST"
+  },
+  {
+   "key": "short-04",
+   "kind": "short",
+   "path": "production/05-kuiper-belt-dust/final/short-04-FINAL-1080x1920.mp4",
+   "subject": "Kuiper Belt",
+   "title": "Kuiper Belt Se Dhool Ka Kan Earth Tak Kaise Aaya?",
+   "description": "Kuiper Belt se ek dhool ka kan Sun ki roshni ke kheenchav se lakhon saal mein andar ki taraf sarakta hai, jab tak Earth use pakad na le. 20 kilometre upar NASA ka ER-2 plane use aasmaan mein hi pakad leta hai, wahan dhool abhi saaf hai.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: ER-2 aircraft (NASA/Armstrong), Sun (NASA/SDO), Saturn (NASA/JPL-Caltech/SSI), Neptune (NASA/JPL), Earth (NASA), Genesis (NASA), curation laboratories (NASA/JSC). Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json).\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every claim is as of 4 December 2026 and follows NASA's 18 November 2026 release and the paper in Science Advances; the reservoir is an inference from twelve stratospheric dust grains, not a sample of Kuiper Belt ice. Footage is NASA's, credited per shot; original animations are labelled as schematics.\n\nSOURCES\nNASA Science, 18 Nov 2026 - NASA Scientists Find Clues to Ancient Ice Beyond Neptune: https://science.nasa.gov/blogs/science-news/2026/11/18/nasa-scientists-find-clues-to-ancient-ice-beyond-neptune/\nKeller, Snead, Liu, McKeegan, Science Advances, 11 Nov 2026 - A primordial heavy water reservoir in the outer solar system\nNASA Science - The Kuiper Belt: https://science.nasa.gov/solar-system/kuiper-belt/\nNASA - Genesis mission: https://science.nasa.gov/mission/genesis/\n\n#KuiperBelt #NASA #SolarSystem #SpaceFacts #RAAZVERSE",
+   "tags": [
+    "Kuiper Belt",
+    "NASA",
+    "heavy oxygen",
+    "interplanetary dust",
+    "solar system",
+    "space facts hindi",
+    "RAAZVERSE",
+    "ER-2"
+   ],
+   "publish_at": "2026-12-12T18:30+05:30",
+   "publish_at_utc": "2026-12-12T13:00+00:00",
+   "publish_at_local": "Saturday 12 December 2026, 18:30 IST"
+  }
+ ]
+}

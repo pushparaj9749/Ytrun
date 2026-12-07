@@ -1,0 +1,143 @@
+{
+ "note": "NASA Image and Video Library only. Queries are checked at fetch time; broll/manifest.json is the authority for what actually resolved. Unresolved slots become labelled plates and are re-queried before publishing.",
+ "slots": [
+  {
+   "id": "er2-aircraft",
+   "kind": "image",
+   "queries": [
+    "ER-2 aircraft",
+    "ER-2 high altitude aircraft Armstrong"
+   ],
+   "note": "the catch: NASA's ER-2",
+   "min_w": 1200
+  },
+  {
+   "id": "er2-flight",
+   "kind": "video",
+   "queries": [
+    "ER-2 aircraft takeoff",
+    "ER-2 high altitude research aircraft"
+   ],
+   "note": "moving footage of the ER-2; audio unused",
+   "min_dur": 8,
+   "max_dur": 900
+  },
+  {
+   "id": "dust-micrograph",
+   "kind": "image",
+   "queries": [
+    "interplanetary dust particle",
+    "cosmic dust particle microscope"
+   ],
+   "note": "a grain under the microscope (verify; otherwise a labelled plate)",
+   "min_w": 800
+  },
+  {
+   "id": "dust-cleanroom",
+   "kind": "image",
+   "queries": [
+    "cosmic dust curation cleanroom",
+    "Johnson Space Center astromaterials curation"
+   ],
+   "note": "the curation lab",
+   "min_w": 1000
+  },
+  {
+   "id": "lunar-sample-curation",
+   "kind": "image",
+   "queries": [
+    "lunar sample curation Johnson Space Center",
+    "Apollo lunar sample laboratory"
+   ],
+   "note": "where Moon rocks live (beat 2)",
+   "min_w": 1000
+  },
+  {
+   "id": "kuiper-belt-art",
+   "kind": "image",
+   "queries": [
+    "Kuiper Belt illustration",
+    "Kuiper Belt artist concept"
+   ],
+   "note": "beyond Neptune",
+   "min_w": 1200
+  },
+  {
+   "id": "neptune",
+   "kind": "image",
+   "queries": [
+    "Neptune Voyager 2"
+   ],
+   "note": "the gatekeeper planet",
+   "min_w": 1000
+  },
+  {
+   "id": "saturn",
+   "kind": "image",
+   "queries": [
+    "Saturn Cassini rings"
+   ],
+   "note": "the wall (hypothesis)",
+   "min_w": 1200
+  },
+  {
+   "id": "sun-flare",
+   "kind": "image",
+   "queries": [
+    "solar flare SDO",
+    "Sun Solar Dynamics Observatory"
+   ],
+   "note": "solar energetic particles",
+   "min_w": 1200
+  },
+  {
+   "id": "genesis",
+   "kind": "image",
+   "queries": [
+    "Genesis spacecraft solar wind",
+    "Genesis mission"
+   ],
+   "note": "the isotope reference",
+   "min_w": 1000
+  },
+  {
+   "id": "protoplanetary-disk",
+   "kind": "image",
+   "queries": [
+    "protoplanetary disk artist concept",
+    "early solar system illustration"
+   ],
+   "note": "4.5 billion years ago (ARTIST CONCEPT)",
+   "min_w": 1200
+  },
+  {
+   "id": "earth-ocean",
+   "kind": "image",
+   "queries": [
+    "Earth Pacific Ocean from space",
+    "Earth ocean ISS"
+   ],
+   "note": "Earth's water",
+   "min_w": 1500
+  },
+  {
+   "id": "meteorite",
+   "kind": "image",
+   "queries": [
+    "meteorite sample",
+    "Antarctic meteorite"
+   ],
+   "note": "what the signature is missing from",
+   "min_w": 1000
+  },
+  {
+   "id": "zodiacal-light",
+   "kind": "image",
+   "queries": [
+    "zodiacal light"
+   ],
+   "note": "dust in the inner solar system",
+   "min_w": 1200
+  }
+ ]
+}
