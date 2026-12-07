@@ -55,7 +55,9 @@ SFX_FILES = RS.SFX_FILES
 
 # Auto-editing patterns. Rotating through these instead of repeating one is what keeps a
 # generated edit from feeling generated.
-SHOT_PATTERN = [2.6, 3.4, 2.2, 3.8, 2.8, 4.2, 2.4, 3.2]      # seconds, before scaling
+# seconds, before scaling. Nothing above 2.8 s: after fit_durations stretches the list to the
+# narration (plus transition overlaps) every shot has to stay under the 3-second rule.
+SHOT_PATTERN = [2.6, 2.4, 2.2, 2.8, 2.0, 2.6, 2.4, 2.2]
 MOVE_PATTERN = ['push', 'panl', 'punch', 'pull', 'tiltup', 'drift', 'panr', 'tiltdown']
 TRANSITION_PATTERN = ['cut', 'cut', 'wipeleft', 'cut', 'fade', 'cut', 'slideup', 'cut',
                       'zoomin', 'cut', 'smoothleft', 'cut', 'circleopen', 'cut', 'radial']
@@ -92,6 +94,8 @@ def auto_shots(scene_dur: float, pool: list[str], seed: int, kinds: dict) -> lis
     # exact narration length; the 3-second rule is re-checked on the final frame counts.
     total = sum(SHOT_PATTERN)
     approx = max(4, int(round(scene_dur / (total / len(SHOT_PATTERN)))))
+    # never fewer shots than the 3-second rule allows, with headroom for the stretch
+    approx = max(approx, int(-(-scene_dur // (RS.MAX_STILL * 0.8))))
     while len(shots) < approx:
         slot = pool[used % len(pool)]
         move = MOVE_PATTERN[(seed + i) % len(MOVE_PATTERN)]
