@@ -1,0 +1,110 @@
+{
+ "note": "Items for scripts/publish_items.py. Every item is scheduled (publish_at, IST) by scripts/schedule.py: private until its slot, then public. publish_at is in IST (Asia/Kolkata): upload 1-2 h before the 19:00-21:00 scroll peak, Thursday/Friday/Saturday first.",
+ "items": [
+  {
+   "key": "long-01",
+   "kind": "long",
+   "path": "production/04-europa-clipper-earth-flyby/final/long-FINAL-1080p.mp4",
+   "subject": "Europa Clipper",
+   "title": "Europa Clipper Earth Ke Itne Paas Se Kyun Guzra?",
+   "description": "Europa Clipper, NASA ka sabse bada deep-space spacecraft, 3 December 2026 ko Earth ke sirf 3,228 kilometre upar se guzra, GPS satellites se bhi neeche. Ye takkar nahi thi, plan tha: Earth ki gravity ne use Jupiter ki taraf phenk diya. Video mein - gravity assist kaise kaam karta hai, March 2025 ka Mars brake, flyby ke waqt nau instruments ki rehearsal, aur Europa ka wo ocean jisme Earth ke saare samundaron se do guna paani ho sakta hai. Jupiter ki orbit April 2030, Europa ke 49 flybys 2031 se.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: Europa Clipper artist concepts and launch photos (NASA/JPL-Caltech, NASA/KSC), Jupiter (NASA/JPL-Caltech/SwRI/MSSS), Europa and Ganymede (NASA/JPL), Earth (NASA). Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json).\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every current claim is as of 4 December 2026 (NASA's post-flyby update); future dates are NASA's stated plans, not guarantees. Footage is NASA's, credited per shot on screen; original animations are labelled as schematics.\n\nSOURCES\nNASA/JPL, 25 Nov 2026 - flyby preview: https://www.jpl.nasa.gov/news/nasas-europa-clipper-zooming-by-earth-on-way-to-jupiters-icy-moon/\nNASA Science, 3 Dec 2026 - flyby completed: https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/\nNASA Science - Europa Clipper mission: https://science.nasa.gov/mission/europa-clipper/\nNASA NSSDCA - Europa Clipper catalog entry: https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=EUROPA-CL\n\n#EuropaClipper #NASA #Jupiter #SpaceFacts #RAAZVERSE",
+   "tags": [
+    "Europa Clipper",
+    "NASA",
+    "Jupiter",
+    "Europa moon",
+    "gravity assist",
+    "space facts hindi",
+    "RAAZVERSE",
+    "NASA mission"
+   ],
+   "publish_at": "2026-12-09T16:00+05:30",
+   "publish_at_utc": "2026-12-09T10:30+00:00",
+   "publish_at_local": "Wednesday 09 December 2026, 16:00 IST"
+  },
+  {
+   "key": "short-01",
+   "kind": "short",
+   "path": "production/04-europa-clipper-earth-flyby/final/short-01-FINAL-1080x1920.mp4",
+   "subject": "Europa Clipper",
+   "title": "Europa Clipper GPS Se Bhi Neeche, 3,228 KM",
+   "description": "Europa Clipper 3 December 2026 ko Earth ke sirf 3,228 kilometre upar se guzra, GPS satellites se bhi neeche. NASA ka 6,000 kilogram wala sabse bada deep-space spacecraft wapas aaya tha speed lene; NASA kehti hai pass ke baad spacecraft theek hai.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: Europa Clipper artist concepts and launch photos (NASA/JPL-Caltech, NASA/KSC), Jupiter (NASA/JPL-Caltech/SwRI/MSSS), Europa and Ganymede (NASA/JPL), Earth (NASA). Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json).\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every current claim is as of 4 December 2026 (NASA's post-flyby update); future dates are NASA's stated plans, not guarantees. Footage is NASA's, credited per shot on screen; original animations are labelled as schematics.\n\nSOURCES\nNASA/JPL, 25 Nov 2026 - flyby preview: https://www.jpl.nasa.gov/news/nasas-europa-clipper-zooming-by-earth-on-way-to-jupiters-icy-moon/\nNASA Science, 3 Dec 2026 - flyby completed: https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/\nNASA Science - Europa Clipper mission: https://science.nasa.gov/mission/europa-clipper/\nNASA NSSDCA - Europa Clipper catalog entry: https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=EUROPA-CL\n\n#EuropaClipper #NASA #Jupiter #SpaceFacts #RAAZVERSE",
+   "tags": [
+    "Europa Clipper",
+    "NASA",
+    "Jupiter",
+    "Europa moon",
+    "gravity assist",
+    "space facts hindi",
+    "RAAZVERSE",
+    "NASA mission"
+   ],
+   "publish_at": "2026-12-10T17:30+05:30",
+   "publish_at_utc": "2026-12-10T12:00+00:00",
+   "publish_at_local": "Thursday 10 December 2026, 17:30 IST"
+  },
+  {
+   "key": "short-02",
+   "kind": "short",
+   "path": "production/04-europa-clipper-earth-flyby/final/short-02-FINAL-1080x1920.mp4",
+   "subject": "Europa Clipper",
+   "title": "Europa Clipper Ki Speed Earth Ne Kaise Di?",
+   "description": "Europa Clipper ki speed rocket ne nahi, Earth ne di: gravity assist mein spacecraft Earth ki gravity well mein utarta hai, curve par phisalta hai aur bahar nikal jaata hai. Earth ke hisaab se speed wahi rehti hai, Sun ke hisaab se badh jaati hai, kyunki Earth khud 30 kilometre per second se Sun ke chaakar mein bhaag raha hai.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: Europa Clipper artist concepts and launch photos (NASA/JPL-Caltech, NASA/KSC), Jupiter (NASA/JPL-Caltech/SwRI/MSSS), Europa and Ganymede (NASA/JPL), Earth (NASA). Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json).\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every current claim is as of 4 December 2026 (NASA's post-flyby update); future dates are NASA's stated plans, not guarantees. Footage is NASA's, credited per shot on screen; original animations are labelled as schematics.\n\nSOURCES\nNASA/JPL, 25 Nov 2026 - flyby preview: https://www.jpl.nasa.gov/news/nasas-europa-clipper-zooming-by-earth-on-way-to-jupiters-icy-moon/\nNASA Science, 3 Dec 2026 - flyby completed: https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/\nNASA Science - Europa Clipper mission: https://science.nasa.gov/mission/europa-clipper/\nNASA NSSDCA - Europa Clipper catalog entry: https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=EUROPA-CL\n\n#EuropaClipper #NASA #Jupiter #SpaceFacts #RAAZVERSE",
+   "tags": [
+    "Europa Clipper",
+    "NASA",
+    "Jupiter",
+    "Europa moon",
+    "gravity assist",
+    "space facts hindi",
+    "RAAZVERSE",
+    "NASA mission"
+   ],
+   "publish_at": "2026-12-10T18:30+05:30",
+   "publish_at_utc": "2026-12-10T13:00+00:00",
+   "publish_at_local": "Thursday 10 December 2026, 18:30 IST"
+  },
+  {
+   "key": "short-03",
+   "kind": "short",
+   "path": "production/04-europa-clipper-earth-flyby/final/short-03-FINAL-1080x1920.mp4",
+   "subject": "Europa Clipper",
+   "title": "Europa Clipper Ka 2.9 Billion KM Ka Loop",
+   "description": "Europa Clipper ka Jupiter tak ka safar 2.9 billion kilometre ka hai, aur ye seedhi line mein nahi, ek loop mein jaata hai. Mars 2025 mein brake, Earth 2026 mein speed, Jupiter April 2030, aur 2031 se Europa ke 49 flybys jo kuch jagah sirf 25 kilometre upar se guzrenge.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: Europa Clipper artist concepts and launch photos (NASA/JPL-Caltech, NASA/KSC), Jupiter (NASA/JPL-Caltech/SwRI/MSSS), Europa and Ganymede (NASA/JPL), Earth (NASA). Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json).\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every current claim is as of 4 December 2026 (NASA's post-flyby update); future dates are NASA's stated plans, not guarantees. Footage is NASA's, credited per shot on screen; original animations are labelled as schematics.\n\nSOURCES\nNASA/JPL, 25 Nov 2026 - flyby preview: https://www.jpl.nasa.gov/news/nasas-europa-clipper-zooming-by-earth-on-way-to-jupiters-icy-moon/\nNASA Science, 3 Dec 2026 - flyby completed: https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/\nNASA Science - Europa Clipper mission: https://science.nasa.gov/mission/europa-clipper/\nNASA NSSDCA - Europa Clipper catalog entry: https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=EUROPA-CL\n\n#EuropaClipper #NASA #Jupiter #SpaceFacts #RAAZVERSE",
+   "tags": [
+    "Europa Clipper",
+    "NASA",
+    "Jupiter",
+    "Europa moon",
+    "gravity assist",
+    "space facts hindi",
+    "RAAZVERSE",
+    "NASA mission"
+   ],
+   "publish_at": "2026-12-11T17:30+05:30",
+   "publish_at_utc": "2026-12-11T12:00+00:00",
+   "publish_at_local": "Friday 11 December 2026, 17:30 IST"
+  },
+  {
+   "key": "short-04",
+   "kind": "short",
+   "path": "production/04-europa-clipper-earth-flyby/final/short-04-FINAL-1080x1920.mp4",
+   "subject": "Europa Clipper",
+   "title": "Europa Ka Ocean: Europa Clipper Kya Dhundhega?",
+   "description": "Europa Clipper Jupiter ke chaand Europa par utarega nahi aur zindagi dhundhega bhi nahi: wo batayega ki barf ke neeche ke ocean mein zindagi ke liye zaroori cheezein hain ya nahi. NASA kehti hai Europa ke ocean mein Earth ke saare samundaron se do guna paani ho sakta hai; spacecraft Jupiter ki radiation se bachne ke liye Europa ki orbit mein nahi rukega.\n\nFOOTAGE AND IMAGERY\nNASA Image and Video Library: Europa Clipper artist concepts and launch photos (NASA/JPL-Caltech, NASA/KSC), Jupiter (NASA/JPL-Caltech/SwRI/MSSS), Europa and Ganymede (NASA/JPL), Earth (NASA). Every shot carries its credit on screen; the full provenance is in this repository (broll/manifest.json).\n\nDISCLOSURE\nNarration is an AI voice reading an original script. Every current claim is as of 4 December 2026 (NASA's post-flyby update); future dates are NASA's stated plans, not guarantees. Footage is NASA's, credited per shot on screen; original animations are labelled as schematics.\n\nSOURCES\nNASA/JPL, 25 Nov 2026 - flyby preview: https://www.jpl.nasa.gov/news/nasas-europa-clipper-zooming-by-earth-on-way-to-jupiters-icy-moon/\nNASA Science, 3 Dec 2026 - flyby completed: https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/\nNASA Science - Europa Clipper mission: https://science.nasa.gov/mission/europa-clipper/\nNASA NSSDCA - Europa Clipper catalog entry: https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=EUROPA-CL\n\n#EuropaClipper #NASA #Jupiter #SpaceFacts #RAAZVERSE",
+   "tags": [
+    "Europa Clipper",
+    "NASA",
+    "Jupiter",
+    "Europa moon",
+    "gravity assist",
+    "space facts hindi",
+    "RAAZVERSE",
+    "NASA mission"
+   ],
+   "publish_at": "2026-12-11T18:30+05:30",
+   "publish_at_utc": "2026-12-11T13:00+00:00",
+   "publish_at_local": "Friday 11 December 2026, 18:30 IST"
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "note": "Four dedicated Shorts for episode 04, one narration block each (script.md blocks 7-10). No shot lists: each Short is auto-edited from its pool with rotating lengths, moves and transitions; hard cuts dominate. Mood bed per Short; callouts and planned effects are placed by spoken phrase.",
+ "shorts": [
+  {
+   "key": "short-01",
+   "voice": "voice/short-01.mp3",
+   "title": "GPS SE BHI NEECHE",
+   "title_until": 4.5,
+   "scene": 6,
+   "mood": "tense",
+   "callouts": [
+    {
+     "text": "3,228 KM",
+     "sub": "sirf itna upar",
+     "at_text": "Sirf 3,228 kilometre",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "6,000 KG",
+     "sub": "basketball court jitna barra",
+     "at_text": "6,000 kilogram wala",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "DO EARTH JITNA PAANI",
+     "sub": "us chaand ke andar, ho sakta hai",
+     "at_text": "do Earth jitna paani",
+     "y": 1120,
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "riser",
+     "at_text": "Takkar nahi hui",
+     "lead": 1.6,
+     "volume": 0.3
+    }
+   ],
+   "pool": [
+    "clipper-earth-flyby-art",
+    "clipper-video",
+    "earth-from-space",
+    "clipper-spacecraft-art",
+    "europa-ocean",
+    "jupiter-juno"
+   ]
+  },
+  {
+   "key": "short-02",
+   "voice": "voice/short-02.mp3",
+   "title": "SPEED EARTH NE DI",
+   "title_until": 4.5,
+   "scene": 7,
+   "mood": "mystery",
+   "callouts": [
+    {
+     "text": "30 KM/S",
+     "sub": "Earth ki raftar, Sun ke chaakar mein",
+     "at_text": "30 kilometre per second",
+     "y": 1120,
+     "dur": 2.4
+    },
+    {
+     "text": "MARS: BRAKE",
+     "sub": "March 2025, 884 km upar",
+     "at_text": "Mars par",
+     "y": 1120,
+     "dur": 1.6
+    },
+    {
+     "text": "2.9 BILLION KM",
+     "sub": "bina itne fuel ke",
+     "at_text": "2.9 billion kilometre",
+     "y": 1120,
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "whoosh-up",
+     "at_text": "bahar nikal jaata hai",
+     "lead": 0.0,
+     "volume": 0.4
+    }
+   ],
+   "pool": [
+    "clipper-spacecraft-art",
+    "earth-from-space",
+    "clipper-trajectory",
+    "mars-infrared",
+    "clipper-video",
+    "jupiter-juno"
+   ]
+  },
+  {
+   "key": "short-03",
+   "voice": "voice/short-03.mp3",
+   "title": "YE LOOP MEIN JAATA HAI",
+   "title_until": 4.5,
+   "scene": 8,
+   "mood": "hope",
+   "callouts": [
+    {
+     "text": "884 KM",
+     "sub": "Mars, March 2025",
+     "at_text": "884 kilometre upar",
+     "y": 1120,
+     "dur": 1.8
+    },
+    {
+     "text": "3,228 KM",
+     "sub": "Earth, December 2026",
+     "at_text": "3,228 kilometre upar",
+     "y": 1120,
+     "dur": 1.8
+    },
+    {
+     "text": "49 FLYBYS",
+     "sub": "2031 se, 25 km upar se",
+     "at_text": "49 flybys",
+     "y": 1120,
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "ding",
+     "at_text": "April 2030",
+     "lead": 0.0,
+     "volume": 0.45
+    }
+   ],
+   "pool": [
+    "clipper-launch",
+    "mars-infrared",
+    "earth-from-space",
+    "clipper-trajectory",
+    "jupiter-juno",
+    "europa-clipper-at-europa",
+    "europa-surface"
+   ]
+  },
+  {
+   "key": "short-04",
+   "voice": "voice/short-04.mp3",
+   "title": "UTAREGA NAHI",
+   "title_until": 4.5,
+   "scene": 9,
+   "mood": "dark",
+   "callouts": [
+    {
+     "text": "DO EARTH JITNA PAANI",
+     "sub": "ho sakta hai, barf ke neeche",
+     "at_text": "do Earth jitna paani",
+     "y": 1120,
+     "dur": 2.4
+    },
+    {
+     "text": "49 BAAR",
+     "sub": "har do-teen hafte mein",
+     "at_text": "49 baar",
+     "y": 1120,
+     "dur": 2.0
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "riser",
+     "at_text": "Jawab?",
+     "lead": 1.5,
+     "volume": 0.3
+    }
+   ],
+   "pool": [
+    "europa-surface",
+    "europa-ocean",
+    "europa-clipper-at-europa",
+    "jupiter-juno",
+    "clipper-video",
+    "earth-from-space"
+   ]
+  }
+ ]
+}

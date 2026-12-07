@@ -1,0 +1,155 @@
+{
+ "note": "NASA Image and Video Library only. Queries are checked at fetch time; broll/manifest.json is the authority for what actually resolved. Unresolved slots become labelled plates and are re-queried before publishing.",
+ "slots": [
+  {
+   "id": "clipper-earth-flyby-art",
+   "kind": "image",
+   "queries": [
+    "Europa Clipper Earth flyby",
+    "Europa Clipper Earth"
+   ],
+   "note": "hook and beat 5: the 16x9 Earth-flyby artist concept (S2 image)",
+   "min_w": 1200
+  },
+  {
+   "id": "clipper-spacecraft-art",
+   "kind": "image",
+   "queries": [
+    "Europa Clipper spacecraft illustration",
+    "Europa Clipper artist concept"
+   ],
+   "note": "beat 2: spacecraft with wings",
+   "min_w": 1200
+  },
+  {
+   "id": "clipper-launch",
+   "kind": "image",
+   "queries": [
+    "Europa Clipper launch Falcon Heavy",
+    "Falcon Heavy Europa Clipper October 2024"
+   ],
+   "note": "beat 2: 14 Oct 2024 launch",
+   "min_w": 1200
+  },
+  {
+   "id": "clipper-cleanroom",
+   "kind": "image",
+   "queries": [
+    "Europa Clipper solar arrays",
+    "Europa Clipper high gain antenna"
+   ],
+   "note": "beat 2: 30 m wings / antenna in the cleanroom",
+   "min_w": 1200
+  },
+  {
+   "id": "clipper-trajectory",
+   "kind": "image",
+   "queries": [
+    "Europa Clipper trajectory"
+   ],
+   "note": "beat 3/6: the looping path diagram (PIA26432)",
+   "min_w": 1200
+  },
+  {
+   "id": "mars-infrared",
+   "kind": "image",
+   "queries": [
+    "Europa Clipper Mars infrared",
+    "Mars E-THEMIS"
+   ],
+   "note": "beat 3: March 2025 Mars pass in infrared",
+   "min_w": 1000
+  },
+  {
+   "id": "europa-surface",
+   "kind": "image",
+   "queries": [
+    "Europa surface Galileo",
+    "Europa moon surface"
+   ],
+   "note": "beat 5: the ice shell",
+   "min_w": 1200
+  },
+  {
+   "id": "europa-ocean",
+   "kind": "image",
+   "queries": [
+    "Europa subsurface ocean illustration",
+    "Europa ocean cutaway"
+   ],
+   "note": "beat 5: artist concept of the ocean under the ice (label ARTIST CONCEPT)",
+   "min_w": 1200
+  },
+  {
+   "id": "europa-clipper-at-europa",
+   "kind": "image",
+   "queries": [
+    "Europa Clipper at Europa",
+    "Europa Clipper Jupiter illustration"
+   ],
+   "note": "beat 5/6: the spacecraft at its target (ARTIST CONCEPT)",
+   "min_w": 1200
+  },
+  {
+   "id": "jupiter-juno",
+   "kind": "image",
+   "queries": [
+    "Jupiter Juno Junocam",
+    "Jupiter Great Red Spot Juno"
+   ],
+   "note": "beat 2/5: Jupiter",
+   "min_w": 1200
+  },
+  {
+   "id": "ganymede",
+   "kind": "image",
+   "queries": [
+    "Ganymede Galileo",
+    "Ganymede surface"
+   ],
+   "note": "beat 6: the April 2030 arrival assist",
+   "min_w": 1000
+  },
+  {
+   "id": "earth-from-space",
+   "kind": "image",
+   "queries": [
+    "Earth full disk",
+    "Blue Marble"
+   ],
+   "note": "beat 1/3/4: Earth",
+   "min_w": 1500
+  },
+  {
+   "id": "dsn-antenna",
+   "kind": "image",
+   "queries": [
+    "Deep Space Network antenna Goldstone",
+    "Deep Space Network dish"
+   ],
+   "note": "beat 4/5: the pass tracked from the ground",
+   "min_w": 1200
+  },
+  {
+   "id": "lro-spacecraft",
+   "kind": "image",
+   "queries": [
+    "Lunar Reconnaissance Orbiter spacecraft",
+    "LRO illustration"
+   ],
+   "note": "beat 4: LRO looked back at Earth",
+   "min_w": 1000
+  },
+  {
+   "id": "clipper-video",
+   "kind": "video",
+   "queries": [
+    "Europa Clipper",
+    "Europa Clipper mission"
+   ],
+   "note": "moving footage of the spacecraft (NASA videos); audio unused",
+   "min_dur": 10,
+   "max_dur": 900
+  }
+ ]
+}
