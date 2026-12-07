@@ -106,7 +106,7 @@ def load_plan(episode: Path) -> list[dict]:
     for spec in specs:
         if spec.get('mood', 'mystery') not in BED_MOODS:
             raise RuntimeError(f"unknown mood {spec.get('mood')!r}; choose from {', '.join(BED_MOODS)}")
-        for shot in spec['shots']:
+        for shot in spec.get('shots') or []:
             if 'explainer' in shot:
                 if shot['explainer'] not in EXPLAINERS:
                     raise RuntimeError(f"unknown explainer {shot['explainer']!r}")
@@ -479,6 +479,38 @@ def build_video(tag: str, shot: dict, n: int, src: Path, tmp: Path) -> Path:
     return out
 
 
+# ------------------------------------------------------------------ automatic shot list
+# A Short without an explicit `shots` list is edited from its `pool` with these rotating
+# patterns, so a hundred videos do not need a hundred hand-written shot lists, and no two
+# generated edits repeat the same rhythm. Hard cuts dominate (fast cutting holds attention);
+# a moving transition lands about every fourth shot so the effects have somewhere to be.
+SHORT_SHOT_PATTERN = [2.6, 3.0, 2.2, 2.8, 2.0, 3.0, 2.4, 2.6, 1.8, 3.0]
+SHORT_MOVE_PATTERN = ['push', 'punch', 'panl', 'pull', 'panr', 'tiltup', 'drift', 'tiltdown']
+SHORT_X_PATTERN = ['cut', 'cut', 'wipeleft', 'cut', 'fade', 'cut', 'cut', 'slideup',
+                   'cut', 'zoomin']
+
+
+def auto_shots_short(spec: dict, total: float, slots: dict) -> list[dict]:
+    """Fill a Short's narration length with varied shots from its pool (see SHORT_* patterns)."""
+    pool = [p for p in (spec.get('pool') or []) if slots.get(p, {}).get('status') == 'ok']
+    if not pool:
+        raise RuntimeError(f"{spec['key']} has no shots and no resolved pool to edit with")
+    count = max(6, int(round(total / (sum(SHORT_SHOT_PATTERN) / len(SHORT_SHOT_PATTERN)))))
+    shots = []
+    for i in range(count):
+        slot = pool[i % len(pool)]
+        shot = {'slot': slot, 'dur': SHORT_SHOT_PATTERN[i % len(SHORT_SHOT_PATTERN)],
+                'move': SHORT_MOVE_PATTERN[i % len(SHORT_MOVE_PATTERN)],
+                'x': SHORT_X_PATTERN[i % len(SHORT_X_PATTERN)]}
+        if slots[slot].get('kind') == 'video':
+            shot.pop('move')
+            shot.update(start=float((i * 7) % 40), speed=1.0,
+                        focus=['center', 'upper', 'left', 'right', 'top'][i % 5], phase=i % 5 * 0.7)
+        shots.append(shot)
+    shots[0]['x'] = 'cut'
+    return shots
+
+
 # ------------------------------------------------------------------ original explainers
 def _font(size: int):
     from PIL import ImageFont
@@ -729,7 +761,7 @@ def build_short(episode: Path, spec: dict, text: str, slots: dict) -> dict:
     if not (20.0 <= total <= 90.0):
         raise RuntimeError(f'{key}: narration is {total:.1f}s; a Short needs 20-90 s')
 
-    shots = spec['shots']
+    shots = spec['shots'] if spec.get('shots') else auto_shots_short(spec, total, slots)
     durs = fit_durations(shots, total)
     nframes, xframes = frame_plan(shots, durs, total)
     PHRASE_METHODS.clear()

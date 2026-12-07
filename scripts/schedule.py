@@ -99,10 +99,10 @@ def plan(items: list[dict], start: date | None = None) -> list[dict]:
             d = cursor + timedelta(days=offset)
             if per_day.get(d, 0) >= SHORTS_PER_DAY:
                 continue
-            # In the first week only the strong days are used (Thu/Fri/Sat); after that any
-            # day is fine, because a week's wait costs more than a weaker weekday.
-            strong_only = d < cursor + timedelta(days=7)
-            if strong_only and d.weekday() not in SHORT_DAYS[:3]:
+            # A strong day (Thu/Fri/Sat) is preferred only when one is within two days; a
+            # longer wait costs more than the weaker weekday (owner: publish fast, on schedule).
+            strong_soon = any((cursor + timedelta(days=k)).weekday() in SHORT_DAYS[:3] for k in range(3))
+            if strong_soon and d.weekday() not in SHORT_DAYS[:3]:
                 continue
             for hh, mm in SHORT_SLOTS:
                 dt = datetime.combine(d, time(hh, mm), IST)

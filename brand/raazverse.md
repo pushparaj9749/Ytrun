@@ -50,6 +50,14 @@ checked against the repo and the channel, not recalled from chat.
   check, metadata hygiene checks, oEmbed verification after upload.
 - Every description discloses AI narration and the AI-generated thumbnail.
 
+## Publishing policy (owner, 2026-12-07)
+
+"Private kyu kar rahe ho, abse schedule karna" - nothing is uploaded as a private draft any
+more. Every finished video is scheduled: private until its IST evening slot, then public on
+its own (`publish.json` `publish_at`, set by `scripts/schedule.py`). The QC gate before the
+dispatch stays; the owner's manual flip does not. Fact re-check for news-dependent topics
+happens before the dispatch, not before the slot.
+
 ## Topic filters
 
 Fits: a specific object, finding or event with primary sources; a "potential / pending"

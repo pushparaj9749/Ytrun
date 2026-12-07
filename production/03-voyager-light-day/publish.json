@@ -1,5 +1,5 @@
 {
- "note": "Items for scripts/publish_items.py. privacy is chosen at dispatch; the factory default is private (YouTube's draft).",
+ "note": "Items for scripts/publish_items.py. privacy is chosen at dispatch; the factory default is private (YouTube's draft). publish_at is in IST (Asia/Kolkata): upload 1-2 h before the 19:00-21:00 scroll peak, Thursday/Friday/Saturday first.",
  "items": [
   {
    "key": "short-01",
@@ -22,8 +22,10 @@
    ],
    "thumbnail": "production/03-voyager-light-day/thumbnail.jpg",
    "kind": "short",
-  "review_draft": true,
-   "subject": "Voyager 1"
+   "subject": "Voyager 1",
+   "publish_at": "2026-12-07T17:30+05:30",
+   "publish_at_utc": "2026-12-07T12:00+00:00",
+   "publish_at_local": "Monday 07 December 2026, 17:30 IST"
   }
  ]
 }
