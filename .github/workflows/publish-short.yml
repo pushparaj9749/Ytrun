@@ -12,10 +12,14 @@ on:
         description: Must be exactly PUBLISH (fail-closed gate)
         required: true
       privacy:
-        description: 'private = the YouTube version of a draft: only you can see it until you flip it'
+        description: 'privacy for items without publish_at; scheduled items are private until their slot, then public'
         type: choice
         options: [private, unlisted, public]
         default: private
+      existing_video_id:
+        description: 'optional: a video already on the channel to schedule in place (one item in publish.json)'
+        type: string
+        default: ''
       artifact_name:
         description: 'Artifact of the render run: short-renders (Render Short) or unit-renders (Render unit)'
         type: string
@@ -62,6 +66,7 @@ jobs:
           export PUBLISH_RESULTS="production/publish-results/$NAME-render-${{ inputs.render_run_id }}.json"
           python scripts/publish_items.py --manifest "$EPISODE/publish.json" \
             --confirm "${{ inputs.confirm }}" --privacy "${{ inputs.privacy }}" \
+            --existing "${{ inputs.existing_video_id }}" \
             | tee "production/publish-results/$NAME-render-${{ inputs.render_run_id }}.log"
           test "${PIPESTATUS[0]}" -eq 0
       - name: Commit results and the duplicate registry

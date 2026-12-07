@@ -40,7 +40,7 @@ def load_registry() -> list:
     return []
 
 
-def validate(manifest: dict, registry: list, existing_titles: list) -> list:
+def validate(manifest: dict, registry: list, existing_titles: list, skip_duplicates=False) -> list:
     items = manifest.get('items') or []
     if not items:
         raise ValueError('manifest has no items')
@@ -59,8 +59,8 @@ def validate(manifest: dict, registry: list, existing_titles: list) -> list:
         if title in seen:
             raise ValueError(f"item {it['key']}: duplicate title inside the manifest")
         seen.add(title)
-        if is_duplicate([r['title'] for r in registry], it['title']) or \
-                is_duplicate(existing_titles, it['title']):
+        if not skip_duplicates and (is_duplicate([r['title'] for r in registry], it['title']) or
+                                    is_duplicate(existing_titles, it['title'])):
             raise ValueError(f"item {it['key']}: title already published: {it['title']}")
     return items
 
@@ -70,6 +70,8 @@ def main() -> int:
     ap.add_argument('--manifest', required=True)
     ap.add_argument('--confirm', required=True)
     ap.add_argument('--privacy', default='private', choices=['private', 'unlisted', 'public'])
+    ap.add_argument('--existing', help='video id of an upload that is already on the channel: '
+                    'schedule it in place; if the token cannot change status, re-upload it scheduled')
     args = ap.parse_args()
     if args.confirm != 'PUBLISH':
         print('Refusing to publish: confirm input was not PUBLISH (fail-closed).')
@@ -91,17 +93,38 @@ def main() -> int:
         print('Authorized channel:', title or '(unavailable - upload scope only)')
         existing = pub.existing_titles(uploads)
         print('Existing uploads checked for duplicates:', len(existing))
-        items = validate(manifest, load_registry(), existing)
+        items = validate(manifest, load_registry(), existing, skip_duplicates=bool(args.existing))
     except Exception as exc:  # noqa: BLE001 - every gate failure is fatal before uploading
         print('REFUSED:', type(exc).__name__, str(exc)[:400], flush=True)
         return 4
 
     results = []
+
+    def registry_add(r):
+        reg = load_registry()
+        reg.append({'title': r['title'], 'video_id': r['video_id'], 'url': r['url'],
+                    'privacy': r.get('privacy') or args.privacy, 'key': r['key'],
+                    'manifest': args.manifest, 'publish_at': r.get('publish_at'),
+                    'published_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
+        REGISTRY.parent.mkdir(parents=True, exist_ok=True)
+        REGISTRY.write_text(json.dumps({'note': 'Every successful upload by this factory; the fail-closed duplicate check reads it.',
+                                        'items': reg}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+
     for it in items:
         path = (ROOT / it['path']) if not Path(it['path']).is_absolute() else Path(it['path'])
         record = {'key': it['key'], 'title': it['title'], 'requested_privacy': args.privacy,
                   'publish_at': it.get('publish_at')}
         try:
+            if args.existing and it.get('publish_at'):
+                http, payload = pub.set_schedule(args.existing, it['publish_at'])
+                if http == 200:
+                    record.update(video_id=args.existing, url='https://youtu.be/' + args.existing,
+                                  privacy='private', status='SCHEDULED', publish_at=it['publish_at'])
+                    print('RESULT', json.dumps(record), flush=True)
+                    results.append(record)
+                    registry_add(record)
+                    continue
+                print(f'set_schedule HTTP {http}: {payload} - re-uploading scheduled', flush=True)
             # a scheduled item is private until its time, whatever --privacy says
             video_id = pub.upload(dict(it, path=str(path)), args.privacy, it.get('publish_at'))
             privacy = pub.verify_public(video_id)
@@ -119,10 +142,11 @@ def main() -> int:
     registry = load_registry()
     for r in results:
         if r['status'].startswith('UPLOADED'):
-            registry.append({'title': r['title'], 'video_id': r['video_id'], 'url': r['url'],
-                             'privacy': r.get('privacy') or args.privacy, 'key': r['key'],
-                             'manifest': args.manifest,
-                             'published_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
+            if r['status'] != 'SCHEDULED':
+                registry.append({'title': r['title'], 'video_id': r['video_id'], 'url': r['url'],
+                                 'privacy': r.get('privacy') or args.privacy, 'key': r['key'],
+                                 'manifest': args.manifest, 'publish_at': r.get('publish_at'),
+                                 'published_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
     REGISTRY.parent.mkdir(parents=True, exist_ok=True)
     REGISTRY.write_text(json.dumps({'note': 'Every successful upload by this factory; the fail-closed duplicate check reads it.',
                                     'items': registry}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')

@@ -255,6 +255,20 @@ class Publisher:
             print('WARN channels.list network error:', exc)
             return None, None
 
+    def set_schedule(self, video_id: str, publish_at) -> tuple[int, str]:
+        """Schedule an existing upload: it stays private until `publish_at`, then goes public.
+        Returns (http status, payload). The upload-only token is usually refused here (403);
+        the caller falls back to a scheduled re-upload."""
+        dt_ = datetime.fromisoformat(str(publish_at))
+        if dt_.tzinfo is None:
+            raise ValueError('publish_at must carry a timezone')
+        body = json.dumps({'id': video_id, 'status': {
+            'privacyStatus': 'private',
+            'publishAt': dt_.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}}).encode()
+        status, _, payload = _request('PUT', REST + '/videos?part=status', body,
+                                      dict(self._auth(), **{'Content-Type': 'application/json'}))
+        return status, payload.decode('utf-8', 'replace')[:300]
+
     def existing_titles(self, uploads_playlist):
         """Best-effort duplicate scan; empty when identity/scope unavailable."""
         titles = []

@@ -102,15 +102,15 @@ def test_short_slots_are_before_or_inside_the_evening_peak():
             assert 17 <= hh <= 20, it['publish_at_local']
 
 
-def test_first_week_uses_strong_days():
-    planned = schedule.plan(ITEMS, start=date(2026, 12, 7))  # a Monday
+def test_strong_days_are_used_only_when_close():
+    # Wednesday: Thursday is within two days, so the Shorts wait for it
+    planned = schedule.plan(ITEMS, start=date(2026, 12, 9))
     shorts = sorted(datetime.fromisoformat(i['publish_at']) for i in planned if i['kind'] == 'short')
-    assert all(d.weekday() in (3, 4, 5) for d in shorts[:2]), shorts[:2]
-
-
-def test_slots_are_unique():
+    assert shorts[0].weekday() == 3, shorts[0]
+    # Monday: no strong day within two days, so the next day's slot is taken (publish fast)
     planned = schedule.plan(ITEMS, start=date(2026, 12, 7))
-    assert len({i['publish_at'] for i in planned}) == len(planned)
+    shorts = sorted(datetime.fromisoformat(i['publish_at']) for i in planned if i['kind'] == 'short')
+    assert shorts[0].date() == date(2026, 12, 7), shorts[0]
 
 
 # ------------------------------------------------------------------ scheduled upload

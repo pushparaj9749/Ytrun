@@ -24,7 +24,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: render-unit
+  group: render-unit-${{ inputs.episode }}
   cancel-in-progress: false
 jobs:
   render:
