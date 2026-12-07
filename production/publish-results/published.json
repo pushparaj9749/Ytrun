@@ -28,6 +28,56 @@
    "manifest": "production/03-voyager-light-day/publish.json",
    "publish_at": "2026-12-07T17:30+05:30",
    "published_at": "2026-12-07T00:16:54Z"
+  },
+  {
+   "title": "Europa Clipper Earth Ke Itne Paas Se Kyun Guzra?",
+   "video_id": "mUw2DqextJ8",
+   "url": "https://youtu.be/mUw2DqextJ8",
+   "privacy": "public",
+   "key": "long-01",
+   "manifest": "production/04-europa-clipper-earth-flyby/publish.json",
+   "publish_at": "2026-12-09T16:00+05:30",
+   "published_at": "2026-12-07T01:16:39Z"
+  },
+  {
+   "title": "Europa Clipper GPS Se Bhi Neeche, 3,228 KM",
+   "video_id": "5A5cSnS6w8E",
+   "url": "https://youtu.be/5A5cSnS6w8E",
+   "privacy": "public",
+   "key": "short-01",
+   "manifest": "production/04-europa-clipper-earth-flyby/publish.json",
+   "publish_at": "2026-12-10T17:30+05:30",
+   "published_at": "2026-12-07T01:16:39Z"
+  },
+  {
+   "title": "Europa Clipper Ki Speed Earth Ne Kaise Di?",
+   "video_id": "JpPbx7FUWC8",
+   "url": "https://youtu.be/JpPbx7FUWC8",
+   "privacy": "public",
+   "key": "short-02",
+   "manifest": "production/04-europa-clipper-earth-flyby/publish.json",
+   "publish_at": "2026-12-10T18:30+05:30",
+   "published_at": "2026-12-07T01:16:39Z"
+  },
+  {
+   "title": "Europa Clipper Ka 2.9 Billion KM Ka Loop",
+   "video_id": "1QzsMUzK-nc",
+   "url": "https://youtu.be/1QzsMUzK-nc",
+   "privacy": "public",
+   "key": "short-03",
+   "manifest": "production/04-europa-clipper-earth-flyby/publish.json",
+   "publish_at": "2026-12-11T17:30+05:30",
+   "published_at": "2026-12-07T01:16:39Z"
+  },
+  {
+   "title": "Europa Ka Ocean: Europa Clipper Kya Dhundhega?",
+   "video_id": "uThCKHYCfJE",
+   "url": "https://youtu.be/uThCKHYCfJE",
+   "privacy": "public",
+   "key": "short-04",
+   "manifest": "production/04-europa-clipper-earth-flyby/publish.json",
+   "publish_at": "2026-12-11T18:30+05:30",
+   "published_at": "2026-12-07T01:16:39Z"
   }
  ]
 }

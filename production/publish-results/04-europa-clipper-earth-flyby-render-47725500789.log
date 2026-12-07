@@ -1,0 +1,10 @@
+Granted scopes: https://www.googleapis.com/auth/youtube.upload
+WARN channels.list HTTP 403 - identity check unavailable, continuing
+Authorized channel: (unavailable - upload scope only)
+Existing uploads checked for duplicates: 0
+RESULT {"key": "long-01", "title": "Europa Clipper Earth Ke Itne Paas Se Kyun Guzra?", "requested_privacy": "public", "publish_at": "2026-12-09T16:00+05:30", "video_id": "mUw2DqextJ8", "privacy": null, "url": "https://youtu.be/mUw2DqextJ8", "status": "UPLOADED"}
+RESULT {"key": "short-01", "title": "Europa Clipper GPS Se Bhi Neeche, 3,228 KM", "requested_privacy": "public", "publish_at": "2026-12-10T17:30+05:30", "video_id": "5A5cSnS6w8E", "privacy": null, "url": "https://youtu.be/5A5cSnS6w8E", "status": "UPLOADED"}
+RESULT {"key": "short-02", "title": "Europa Clipper Ki Speed Earth Ne Kaise Di?", "requested_privacy": "public", "publish_at": "2026-12-10T18:30+05:30", "video_id": "JpPbx7FUWC8", "privacy": null, "url": "https://youtu.be/JpPbx7FUWC8", "status": "UPLOADED"}
+RESULT {"key": "short-03", "title": "Europa Clipper Ka 2.9 Billion KM Ka Loop", "requested_privacy": "public", "publish_at": "2026-12-11T17:30+05:30", "video_id": "1QzsMUzK-nc", "privacy": null, "url": "https://youtu.be/1QzsMUzK-nc", "status": "UPLOADED"}
+RESULT {"key": "short-04", "title": "Europa Ka Ocean: Europa Clipper Kya Dhundhega?", "requested_privacy": "public", "publish_at": "2026-12-11T18:30+05:30", "video_id": "uThCKHYCfJE", "privacy": null, "url": "https://youtu.be/uThCKHYCfJE", "status": "UPLOADED"}
+FINAL-STATUS OK
