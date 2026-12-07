@@ -29,6 +29,8 @@ import json
 from datetime import date, datetime, time, timedelta, timezone, tzinfo
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+
 try:
     from zoneinfo import ZoneInfo
     IST: tzinfo = ZoneInfo('Asia/Kolkata')
@@ -54,11 +56,31 @@ def _next_day(d: date, weekday: int) -> date:
     return d + timedelta(days=(weekday - d.weekday()) % 7)
 
 
-def plan(items: list[dict], start: date | None = None) -> list[dict]:
+def taken_slots(exclude: Path | None = None) -> set[datetime]:
+    """Slots already claimed by other episodes' publish.json files, so two units never
+    land on the same minute (and two longs never on the same afternoon)."""
+    out: set[datetime] = set()
+    for mf in sorted(ROOT.glob('production/*/publish.json')):
+        if exclude and mf.parent.resolve() == exclude.resolve():
+            continue
+        try:
+            for it in json.loads(mf.read_text(encoding='utf-8')).get('items', []):
+                if it.get('publish_at'):
+                    out.add(datetime.fromisoformat(it['publish_at']))
+        except (ValueError, OSError):
+            continue
+    return out
+
+
+def plan(items: list[dict], start: date | None = None, taken: set[datetime] | None = None) -> list[dict]:
     """Return a copy of `items`, each with an ISO `publish_at` in IST."""
     start = start or (datetime.now(IST) + timedelta(days=1)).date()
-    taken: set[datetime] = set()
+    taken: set[datetime] = set(taken or ())
+    # slots claimed by other episodes also count toward the two-Shorts-a-day cap
     per_day: dict[date, int] = {}
+    for dt_ in taken:
+        if dt_.time() in {time(h, m) for h, m in SHORT_SLOTS}:
+            per_day[dt_.date()] = per_day.get(dt_.date(), 0) + 1
     out, cursor, last_long = [], start, None
 
     def take(dt: datetime) -> bool:
@@ -70,12 +92,17 @@ def plan(items: list[dict], start: date | None = None) -> list[dict]:
     shorts = [i for i in items if i.get('kind') != 'long']
     longs = [i for i in items if i.get('kind') == 'long']
 
-    # Long-form first: it anchors the week, and Shorts are placed around it.
+    # Long-form first: it anchors the week, and Shorts are placed around it. The minimum
+    # gap also applies to longs other episodes have already claimed.
+    long_times = {time(hh, mm) for (wd, hh, mm), _ in LONG_SLOTS}
+    claimed_longs = [x for x in taken if x.time() in long_times]
     for item in longs:
         placed = None
         for offset in range(0, 60):
             d = cursor + timedelta(days=offset)
             if last_long and (d - last_long).days < LONG_MIN_GAP_DAYS:
+                continue
+            if any(abs((d - x.date()).days) < LONG_MIN_GAP_DAYS for x in claimed_longs):
                 continue
             for (wd, hh, mm), _why in LONG_SLOTS:
                 if d.weekday() != wd:
@@ -95,14 +122,29 @@ def plan(items: list[dict], start: date | None = None) -> list[dict]:
 
     for item in shorts:
         placed = None
+        # The first day with a free slot, then: if a strong day (Thu/Fri/Sat) with a free slot
+        # falls within the next two days, wait for it; a longer wait costs more than the weaker
+        # weekday (owner: publish fast, on schedule).
+        def first_free(after: date) -> date | None:
+            for k in range(0, 120):
+                d = after + timedelta(days=k)
+                if per_day.get(d, 0) < SHORTS_PER_DAY and any(
+                        take_ok := datetime.combine(d, time(hh, mm), IST) > datetime.now(IST)
+                        and datetime.combine(d, time(hh, mm), IST) not in taken for hh, mm in SHORT_SLOTS):
+                    return d
+            return None
+        start_day = first_free(cursor)
+        if start_day is None:
+            raise RuntimeError('could not place a Short slot in the next 120 days')
+        if start_day.weekday() not in SHORT_DAYS[:3]:
+            for k in (1, 2):
+                d = start_day + timedelta(days=k)
+                if d.weekday() in SHORT_DAYS[:3] and first_free(d) == d:
+                    start_day = d
+                    break
         for offset in range(0, 120):
-            d = cursor + timedelta(days=offset)
+            d = start_day + timedelta(days=offset)
             if per_day.get(d, 0) >= SHORTS_PER_DAY:
-                continue
-            # A strong day (Thu/Fri/Sat) is preferred only when one is within two days; a
-            # longer wait costs more than the weaker weekday (owner: publish fast, on schedule).
-            strong_soon = any((cursor + timedelta(days=k)).weekday() in SHORT_DAYS[:3] for k in range(3))
-            if strong_soon and d.weekday() not in SHORT_DAYS[:3]:
                 continue
             for hh, mm in SHORT_SLOTS:
                 dt = datetime.combine(d, time(hh, mm), IST)
@@ -130,7 +172,7 @@ def main() -> int:
     ep = Path(args.episode)
     manifest = json.loads((ep / 'publish.json').read_text(encoding='utf-8'))
     start = date.fromisoformat(args.start) if args.start else None
-    planned = plan(manifest['items'], start)
+    planned = plan(manifest['items'], start, taken_slots(exclude=ep))
     by_key = {i['key']: i for i in planned}
     for item in sorted(planned, key=lambda i: i['publish_at']):
         print(f"  {item['publish_at_local']:38s} {item['key']:10s} {item.get('kind', 'short'):5s} "

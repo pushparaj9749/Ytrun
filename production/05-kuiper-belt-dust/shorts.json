@@ -1,0 +1,178 @@
+{
+ "note": "Four dedicated Shorts for episode 05 (script.md blocks 7-10), auto-edited from their pools.",
+ "shorts": [
+  {
+   "key": "short-01",
+   "voice": "voice/short-01.mp3",
+   "title": "12 DHOOL KE KAN",
+   "title_until": 4.5,
+   "scene": 6,
+   "mood": "mystery",
+   "callouts": [
+    {
+     "text": "12 KAN",
+     "sub": "baal se bhi patle",
+     "at_text": "baarah dhool ke kan",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "20 KM UPAR",
+     "sub": "NASA ka ER-2 plane",
+     "at_text": "20 kilometre upar",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "SEEDHA SABOOT",
+     "sub": "lekin sample nahi",
+     "at_text": "seedha saboot",
+     "y": 1120,
+     "dur": 2.2
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "riser",
+     "at_text": "Char arab saal pehle",
+     "lead": 1.6,
+     "volume": 0.3
+    }
+   ],
+   "pool": [
+    "er2-flight",
+    "er2-aircraft",
+    "dust-micrograph",
+    "kuiper-belt-art",
+    "neptune",
+    "protoplanetary-disk"
+   ]
+  },
+  {
+   "key": "short-02",
+   "voice": "voice/short-02.mp3",
+   "title": "HEAVY WATER KA SACH",
+   "title_until": 4.5,
+   "scene": 7,
+   "mood": "dark",
+   "callouts": [
+    {
+     "text": "OXYGEN 16",
+     "sub": "halka",
+     "at_text": "Halka oxygen-16",
+     "y": 1120,
+     "dur": 1.6
+    },
+    {
+     "text": "OXYGEN 17 / 18",
+     "sub": "bhaari",
+     "at_text": "oxygen-17",
+     "y": 1120,
+     "dur": 1.8
+    },
+    {
+     "text": "GENESIS",
+     "sub": "Sun ka naksha",
+     "at_text": "Genesis mission",
+     "y": 1120,
+     "dur": 2.0
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "tick",
+     "at_text": "Radioactive nahi hai",
+     "lead": 0.0,
+     "volume": 0.5
+    }
+   ],
+   "pool": [
+    "sun-flare",
+    "genesis",
+    "dust-micrograph",
+    "earth-ocean",
+    "kuiper-belt-art"
+   ]
+  },
+  {
+   "key": "short-03",
+   "voice": "voice/short-03.mp3",
+   "title": "SATURN KI DEEWAR",
+   "title_until": 4.5,
+   "scene": 8,
+   "mood": "tense",
+   "callouts": [
+    {
+     "text": "SATURN?",
+     "sub": "researchers ka andaza",
+     "at_text": "Saturn ne ek deewar",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "ANDAZA HAI",
+     "sub": "baarah kanon se poora naksha nahi banta",
+     "at_text": "Ye abhi ek andaza hai",
+     "y": 1120,
+     "dur": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "swell",
+     "at_text": "deewar bana di",
+     "lead": 1.0,
+     "volume": 0.4
+    }
+   ],
+   "pool": [
+    "saturn",
+    "meteorite",
+    "protoplanetary-disk",
+    "kuiper-belt-art",
+    "earth-ocean",
+    "neptune"
+   ]
+  },
+  {
+   "key": "short-04",
+   "voice": "voice/short-04.mp3",
+   "title": "LAKHON SAAL KA SAFAR",
+   "title_until": 4.5,
+   "scene": 9,
+   "mood": "hope",
+   "callouts": [
+    {
+     "text": "LAKHON SAAL",
+     "sub": "Sun ki roshni ka kheenchav",
+     "at_text": "lakhon saal lagte hain",
+     "y": 1120,
+     "dur": 2.2
+    },
+    {
+     "text": "20 KM",
+     "sub": "plane ne aasmaan mein pakda",
+     "at_text": "20 kilometre upar",
+     "y": 1120,
+     "dur": 2.2
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "whoosh-up",
+     "at_text": "Earth use pakad leti hai",
+     "lead": 0.0,
+     "volume": 0.4
+    }
+   ],
+   "pool": [
+    "kuiper-belt-art",
+    "zodiacal-light",
+    "sun-flare",
+    "earth-ocean",
+    "er2-flight",
+    "dust-micrograph"
+   ]
+  }
+ ]
+}
