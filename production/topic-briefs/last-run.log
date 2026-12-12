@@ -1,14 +1,23 @@
 no YouTube API credentials; used public pages
-source page; 32 requests, 0 quota units; 118 candidates, 23 kept, 13 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
-  940.8x     243,653 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
-  164.6x     116,279 views  TV9 Bharatvarsh               Voyager 1: NASA ने रचा इतिहास! 2,590 करोड़ KM दूर, अब सिग्नल पहुंचने म
-   79.1x      13,565 views  India News                    New Earth In Space: NASA की बड़ी खोज! 330 प्रकाश वर्ष दूर मिला रहस्यमय
-   39.9x      28,619 views  EVER CURIOUS                  Why Interstellar’s Black Hole Was Too Real | Hindi
-   35.7x     659,729 views  Indilinks News                SpaceX के स्टारशिप से जीत से isro की लगी लॉटरी, दुनिया का पहला देश बना
-   19.2x     508,257 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
-   13.2x     118,916 views  BHARAT Affairs                ISRO's Answer to SpaceX? | SpaceX Makes History! | ISRO's Reusable Roc
-   11.7x     216,098 views  Indilinks News                शक्तिशाली Engine टेस्ट के बाद 13 दिन क्यों चुप रहा ISRO? खुलासा हुआ तो
-    9.6x      78,055 views  ORBIS SPACE                   NASA Is Sending a Nuclear Drone to Titan | हिंदी
-    3.8x      24,446 views  Chris Pattison                JWST vs Roman Telescopes: Carina Nebula Comparison
-  100.2x     681,061 views  Digital Discoveries           इतना तेज की 4 घंटों में दुनिया का सफर! Duniya Ke Sabse Tez Aircraft
-   37.7x     347,032 views  Rec truth's Hindi             🚁 Five Sisters Discover a Mysterious Underground World & Ancient Helic
+Traceback (most recent call last):
+  File "/home/runner/work/Ytrun/Ytrun/scripts/find_topics.py", line 739, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/Ytrun/Ytrun/scripts/find_topics.py", line 721, in main
+    result = scan(cfg, source, now, queries)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Ytrun/Ytrun/scripts/find_topics.py", line 584, in scan
+    raise RuntimeError('no candidates: every search failed or returned nothing\n  '
+RuntimeError: no candidates: every search failed or returned nothing
+  HTTPError: HTTP Error 429: Too Many Requests
+  HTTPError: HTTP Error 429: Too Many Requests
+  HTTPError: HTTP Error 429: Too Many Requests
+  HTTPError: HTTP Error 429: Too Many Requests
+  HTTPError: HTTP Error 429: Too Many Requests
+  HTTPError: HTTP Error 429: Too Many Requests
+  HTTPError: HTTP Error 429: Too Many Requests
+  HTTPError: HTTP Error 429: Too Many Requests
+  HTTPError: HTTP Error 429: Too Many Requests
+  HTTPError: HTTP Error 429: Too Many Requests
+  HTTPError: HTTP Error 429: Too Many Requests
+  HTTPError: HTTP Error 429: Too Many Requests
