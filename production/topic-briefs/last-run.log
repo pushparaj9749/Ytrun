@@ -1,23 +1,11 @@
 no YouTube API credentials; used public pages
-Traceback (most recent call last):
-  File "/home/runner/work/Ytrun/Ytrun/scripts/find_topics.py", line 739, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/runner/work/Ytrun/Ytrun/scripts/find_topics.py", line 721, in main
-    result = scan(cfg, source, now, queries)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Ytrun/Ytrun/scripts/find_topics.py", line 584, in scan
-    raise RuntimeError('no candidates: every search failed or returned nothing\n  '
-RuntimeError: no candidates: every search failed or returned nothing
-  HTTPError: HTTP Error 429: Too Many Requests
-  HTTPError: HTTP Error 429: Too Many Requests
-  HTTPError: HTTP Error 429: Too Many Requests
-  HTTPError: HTTP Error 429: Too Many Requests
-  HTTPError: HTTP Error 429: Too Many Requests
-  HTTPError: HTTP Error 429: Too Many Requests
-  HTTPError: HTTP Error 429: Too Many Requests
-  HTTPError: HTTP Error 429: Too Many Requests
-  HTTPError: HTTP Error 429: Too Many Requests
-  HTTPError: HTTP Error 429: Too Many Requests
-  HTTPError: HTTP Error 429: Too Many Requests
-  HTTPError: HTTP Error 429: Too Many Requests
+source page; 29 requests, 0 quota units; 110 candidates, 18 kept, 9 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
+  397.7x     335,894 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
+  117.0x     116,595 views  TV9 Bharatvarsh               Voyager 1: NASA ने रचा इतिहास! 2,590 करोड़ KM दूर, अब सिग्नल पहुंचने म
+   95.8x     306,553 views  NBC News                      NASA releases new images of the universe
+   35.7x     659,962 views  Indilinks News                SpaceX के स्टारशिप से जीत से isro की लगी लॉटरी, दुनिया का पहला देश बना
+   29.4x     602,017 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
+   13.8x     118,940 views  BHARAT Affairs                ISRO's Answer to SpaceX? | SpaceX Makes History! | ISRO's Reusable Roc
+    3.7x      27,204 views  Chris Pattison                JWST vs Roman Telescopes: Carina Nebula Comparison
+   52.7x      14,184 views  SURYA BHAI FILES 📁            7 Unsolved Disappearances That Still Have No Answers | Hindi Documenta
+    3.1x      88,043 views  The file                      दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No An
