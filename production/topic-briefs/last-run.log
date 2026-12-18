@@ -1,14 +1,15 @@
 no YouTube API credentials; used public pages
-source page; 37 requests, 0 quota units; 127 candidates, 26 kept, 15 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
-  467.2x     630,767 views  Happy Learning English        The Human Brain | Educational Videos for Kids
-  549.3x     417,483 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
-  244.0x     117,377 views  TV9 Bharatvarsh               Voyager 1: NASA ने रचा इतिहास! 2,590 करोड़ KM दूर, अब सिग्नल पहुंचने म
-  194.9x      37,219 views  Hspath Study Center           10/20 Lines on Human Brain🔥Human Brain🔥 Essay/Paragraph on Human Brain
-   44.6x      19,123 views  Zee News                      Mars Trees Illusion Explained: क्या मंगल गृह पर मौजूद हैं जंगल? नासा क
-   37.0x      59,182 views  EVER CURIOUS                  Why Interstellar’s Black Hole Was Too Real | Hindi
-   34.0x   1,171,126 views  BBC News                      Up close with a human brain - BBC News
-   26.5x     317,907 views  NBC News                      NASA releases new images of the universe
-   19.5x     673,944 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
-   16.8x     118,967 views  BHARAT Affairs                ISRO's Answer to SpaceX? | SpaceX Makes History! | ISRO's Reusable Roc
-   10.1x     216,461 views  Indilinks News                शक्तिशाली Engine टेस्ट के बाद 13 दिन क्यों चुप रहा ISRO? खुलासा हुआ तो
-    6.1x      79,224 views  ORBIS SPACE                   NASA Is Sending a Nuclear Drone to Titan | हिंदी
+source page; 31 requests, 0 quota units; 110 candidates, 20 kept, 12 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
+  208.7x     563,569 views  Digital Astronaut             The First Images from Roman Space Telescope (4K 60fps)
+  748.0x     426,387 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
+  208.2x     118,575 views  WION                          NASA's Roman Space Telescope Finds Thousands of Alien Worlds, Mysterio
+  187.7x      37,264 views  Hspath Study Center           10/20 Lines on Human Brain🔥Human Brain🔥 Essay/Paragraph on Human Brain
+   36.1x      61,303 views  EVER CURIOUS                  Why Interstellar’s Black Hole Was Too Real | Hindi
+   27.6x     676,478 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
+   16.5x     118,972 views  BHARAT Affairs                ISRO's Answer to SpaceX? | SpaceX Makes History! | ISRO's Reusable Roc
+   13.9x     319,288 views  NBC News                      NASA releases new images of the universe
+    8.7x     216,538 views  Indilinks News                शक्तिशाली Engine टेस्ट के बाद 13 दिन क्यों चुप रहा ISRO? खुलासा हुआ तो
+    6.1x      79,314 views  ORBIS SPACE                   NASA Is Sending a Nuclear Drone to Titan | हिंदी
+  117.7x      33,067 views  SURYA BHAI FILES 📁            7 Unsolved Disappearances That Still Have No Answers | Hindi Documenta
+    3.6x     102,105 views  The file                      दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No An
+  WARN RuntimeError: results page had no ytInitialData for james webb telescope hindi
