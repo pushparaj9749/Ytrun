@@ -1,15 +1,12 @@
 no YouTube API credentials; used public pages
-source page; 31 requests, 0 quota units; 110 candidates, 20 kept, 12 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
-  208.7x     563,569 views  Digital Astronaut             The First Images from Roman Space Telescope (4K 60fps)
-  748.0x     426,387 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
-  208.2x     118,575 views  WION                          NASA's Roman Space Telescope Finds Thousands of Alien Worlds, Mysterio
-  187.7x      37,264 views  Hspath Study Center           10/20 Lines on Human Brain🔥Human Brain🔥 Essay/Paragraph on Human Brain
-   36.1x      61,303 views  EVER CURIOUS                  Why Interstellar’s Black Hole Was Too Real | Hindi
-   27.6x     676,478 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
-   16.5x     118,972 views  BHARAT Affairs                ISRO's Answer to SpaceX? | SpaceX Makes History! | ISRO's Reusable Roc
-   13.9x     319,288 views  NBC News                      NASA releases new images of the universe
-    8.7x     216,538 views  Indilinks News                शक्तिशाली Engine टेस्ट के बाद 13 दिन क्यों चुप रहा ISRO? खुलासा हुआ तो
-    6.1x      79,314 views  ORBIS SPACE                   NASA Is Sending a Nuclear Drone to Titan | हिंदी
-  117.7x      33,067 views  SURYA BHAI FILES 📁            7 Unsolved Disappearances That Still Have No Answers | Hindi Documenta
-    3.6x     102,105 views  The file                      दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No An
-  WARN RuntimeError: results page had no ytInitialData for james webb telescope hindi
+source page; 31 requests, 0 quota units; 111 candidates, 19 kept, 10 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
+  1012.8x     431,967 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
+  206.4x     117,656 views  TV9 Bharatvarsh               Voyager 1: NASA ने रचा इतिहास! 2,590 करोड़ KM दूर, अब सिग्नल पहुंचने म
+  192.7x      37,288 views  Hspath Study Center           10/20 Lines on Human Brain🔥Human Brain🔥 Essay/Paragraph on Human Brain
+   50.2x     678,318 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
+   36.9x      62,733 views  EVER CURIOUS                  Why Interstellar’s Black Hole Was Too Real | Hindi
+   35.2x     320,387 views  NBC News                      NASA releases new images of the universe
+   17.8x     118,978 views  BHARAT Affairs                ISRO's Answer to SpaceX? | SpaceX Makes History! | ISRO's Reusable Roc
+    3.6x      10,405 views  Pratik Reshamwala             ब्लैक होल क्या होता है? 🕳️😱 | What Is A Black Hole In Hindi | Pratik
+  122.7x      35,330 views  SURYA BHAI FILES 📁            7 Unsolved Disappearances That Still Have No Answers | Hindi Documenta
+    3.7x     104,683 views  The file                      दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No An
