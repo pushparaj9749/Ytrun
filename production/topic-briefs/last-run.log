@@ -1,10 +1,13 @@
 no YouTube API credentials; used public pages
-source page; 30 requests, 0 quota units; 109 candidates, 18 kept, 8 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
-  1820.5x     435,103 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
-   35.7x      64,247 views  EVER CURIOUS                  Why Interstellar’s Black Hole Was Too Real | Hindi
-   29.6x     679,916 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
-   24.7x     321,600 views  NBC News                      NASA releases new images of the universe
-    4.6x      14,824 views  Pratik Reshamwala             ब्लैक होल क्या होता है? 🕳️😱 | What Is A Black Hole In Hindi | Pratik
-   70.2x      36,710 views  SURYA BHAI FILES 📁            7 Unsolved Disappearances That Still Have No Answers | Hindi Documenta
-   15.1x      62,504 views  Indian Express Hindi          वो खोज जिसने दुनिया को भूखा मरने से बचाया, आबादी बढ़ाई? Kautuk| Scienc
-    3.8x     107,062 views  The file                      दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No An
+source page; 26 requests, 0 quota units; 82 candidates, 15 kept, 9 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
+  301.2x     436,754 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
+  202.8x      37,317 views  Hspath Study Center           10/20 Lines on Human Brain🔥Human Brain🔥 Essay/Paragraph on Human Brain
+   55.7x      66,862 views  EVER CURIOUS                  Why Interstellar’s Black Hole Was Too Real | Hindi
+   41.3x     681,845 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
+   30.8x     322,836 views  NBC News                      NASA releases new images of the universe
+   17.8x     118,993 views  BHARAT Affairs                ISRO's Answer to SpaceX? | SpaceX Makes History! | ISRO's Reusable Roc
+    8.4x      79,461 views  ORBIS SPACE                   NASA Is Sending a Nuclear Drone to Titan | हिंदी
+   72.5x      37,907 views  SURYA BHAI FILES 📁            7 Unsolved Disappearances That Still Have No Answers | Hindi Documenta
+    3.7x     110,217 views  The file                      दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No An
+  WARN RuntimeError: results page had no ytInitialData for space mystery hindi
+  WARN RuntimeError: results page had no ytInitialData for ocean mystery hindi
