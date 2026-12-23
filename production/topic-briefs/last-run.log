@@ -1,9 +1,11 @@
 no YouTube API credentials; used public pages
-source page; 29 requests, 0 quota units; 104 candidates, 17 kept, 7 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
-  3163.2x     683,263 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
-  579.2x     437,559 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
-   91.4x      69,941 views  EVER CURIOUS                  Why Interstellar’s Black Hole Was Too Real | Hindi
-   20.9x     119,002 views  BHARAT Affairs                ISRO's Answer to SpaceX? | SpaceX Makes History! | ISRO's Reusable Roc
-   73.7x      38,542 views  SURYA BHAI FILES 📁            7 Unsolved Disappearances That Still Have No Answers | Hindi Documenta
-    7.3x      64,493 views  Indian Express Hindi          वो खोज जिसने दुनिया को भूखा मरने से बचाया, आबादी बढ़ाई? Kautuk| Scienc
-    3.8x     113,000 views  The file                      दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No An
+source page; 28 requests, 0 quota units; 100 candidates, 16 kept, 8 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
+  607.1x     438,047 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
+  192.6x      37,372 views  Hspath Study Center           10/20 Lines on Human Brain🔥Human Brain🔥 Essay/Paragraph on Human Brain
+   72.4x      72,189 views  EVER CURIOUS                  Why Interstellar’s Black Hole Was Too Real | Hindi
+   31.9x     684,723 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
+    8.5x      18,223 views  Arun Shiksha                  10 lines on Brain || few lines on Brain in english || 10 lines on Huma
+   74.5x      38,969 views  SURYA BHAI FILES 📁            7 Unsolved Disappearances That Still Have No Answers | Hindi Documenta
+    4.9x      20,512 views  Pratik Reshamwala             खुद को गुदगुदी क्यों नहीं होती? 🤭 | Why Can't You Tickle Yourself In H
+    3.8x     114,746 views  The file                      दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No An
+  WARN RuntimeError: results page had no ytInitialData for mars hindi
