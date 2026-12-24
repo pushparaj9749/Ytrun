@@ -1,11 +1,11 @@
 no YouTube API credentials; used public pages
-source page; 28 requests, 0 quota units; 100 candidates, 16 kept, 8 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
-  607.1x     438,047 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
-  192.6x      37,372 views  Hspath Study Center           10/20 Lines on Human Brain🔥Human Brain🔥 Essay/Paragraph on Human Brain
-   72.4x      72,189 views  EVER CURIOUS                  Why Interstellar’s Black Hole Was Too Real | Hindi
-   31.9x     684,723 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
-    8.5x      18,223 views  Arun Shiksha                  10 lines on Brain || few lines on Brain in english || 10 lines on Huma
-   74.5x      38,969 views  SURYA BHAI FILES 📁            7 Unsolved Disappearances That Still Have No Answers | Hindi Documenta
-    4.9x      20,512 views  Pratik Reshamwala             खुद को गुदगुदी क्यों नहीं होती? 🤭 | Why Can't You Tickle Yourself In H
-    3.8x     114,746 views  The file                      दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No An
-  WARN RuntimeError: results page had no ytInitialData for mars hindi
+source page; 28 requests, 0 quota units; 99 candidates, 16 kept, 9 outliers -> /home/runner/work/Ytrun/Ytrun/production/topic-briefs/latest.md
+  438.4x     438,434 views  IndiaTV                       NASA's Roman 1st Images: सितारों से आगे भी है जहां, NASA की खोज ने चौं
+  134.8x      59,570 views  Unreal&Uncut                  The Mysterious World of the Pacific Ocean | Pacific Ocean: The Biggest
+  202.7x      37,402 views  Hspath Study Center           10/20 Lines on Human Brain🔥Human Brain🔥 Essay/Paragraph on Human Brain
+   64.3x      73,922 views  EVER CURIOUS                  Why Interstellar’s Black Hole Was Too Real | Hindi
+   27.4x     685,952 views  BBC News                      The best images from Nasa’s new space telescope | BBC News
+    4.6x      30,177 views  Chris Pattison                JWST vs Roman Telescopes: Carina Nebula Comparison
+   75.0x      39,273 views  SURYA BHAI FILES 📁            7 Unsolved Disappearances That Still Have No Answers | Hindi Documenta
+    3.9x     116,672 views  The file                      दुनिया के 7 अनसुलझे रहस्य | 7 Unsolved Mysteries That Still Have No An
+    3.3x       8,187 views  Mind Max                      Headless Ghost Baraat Mystery 👻 | 5 Brave Sisters Expose the Truth | H
